@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="高雄美食雷達" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#007AFF" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,16 +22,16 @@
   <style>
     :root {
       --ios-bg: #EEF2F6;
-      --ios-glass: rgba(255, 255, 255, 0.68);
-      --ios-glass-elevated: rgba(255, 255, 255, 0.82);
-      --ios-card-secondary: rgba(242, 244, 248, 0.72);
+      --ios-glass: rgba(255, 255, 255, 0.72);
+      --ios-glass-elevated: rgba(255, 255, 255, 0.86);
+      --ios-card-secondary: rgba(242, 244, 248, 0.75);
       --ios-label: #0B0F19;
       --ios-secondary-label: #5C6470;
       --ios-tertiary-label: #8A93A0;
       --ios-separator: rgba(15, 23, 42, 0.08);
-      --ios-glass-border: rgba(255, 255, 255, 0.75);
-      --ios-glass-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-      --ios-fill: rgba(120, 130, 145, 0.11);
+      --ios-glass-border: rgba(255, 255, 255, 0.78);
+      --ios-glass-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+      --ios-fill: rgba(120, 130, 145, 0.12);
       --ios-blue: #007AFF;
       --ios-red: #FF3B30;
       --ios-orange: #FF9500;
@@ -41,9 +41,9 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --ios-bg: #07090D;
-        --ios-glass: rgba(28, 30, 36, 0.66);
-        --ios-glass-elevated: rgba(38, 41, 49, 0.82);
-        --ios-card-secondary: rgba(44, 47, 56, 0.65);
+        --ios-glass: rgba(28, 30, 36, 0.68);
+        --ios-glass-elevated: rgba(38, 41, 49, 0.84);
+        --ios-card-secondary: rgba(44, 47, 56, 0.68);
         --ios-label: #F8FAFC;
         --ios-secondary-label: #9CA3AF;
         --ios-tertiary-label: #6B7280;
@@ -69,6 +69,15 @@
       -webkit-tap-highlight-color: transparent;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* Liquid Glass 導覽列 */
@@ -79,7 +88,7 @@
       border-bottom: 0.5px solid var(--ios-separator);
     }
 
-    /* Flat HIG 分段控制器 (Segmented Control) */
+    /* Flat HIG 分段控制器 */
     .ios-segmented {
       background-color: var(--ios-fill);
       border-radius: 10px;
@@ -128,11 +137,11 @@
       border: 1px solid var(--ios-glass-border);
       border-radius: 18px;
       box-shadow: var(--ios-glass-shadow);
-      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
     }
 
     .ios-card:active {
-      transform: scale(0.985);
+      transform: scale(0.988);
     }
 
     /* Liquid Glass 浮層面板 */
@@ -143,8 +152,145 @@
       border: 1px solid var(--ios-glass-border);
       box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
     }
-/* ... existing code ... -->
-      <!-- 隱藏的旅程時間模擬器 (iOS Inset Grouped 風格) -->
+
+    /* iOS 原生圓形勾選框 */
+    .ios-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ios-tertiary-label);
+      background-color: transparent;
+      display: inline-grid;
+      place-content: center;
+      transition: all 0.16s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ios-checkbox:checked {
+      background-color: var(--ios-blue);
+      border-color: var(--ios-blue);
+    }
+
+    .ios-checkbox:checked::before {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    /* iPhone 鬧鐘風格滾輪選擇器 */
+    .ios-wheel-container {
+      position: relative;
+      height: 120px;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: var(--ios-fill);
+    }
+
+    .ios-wheel-highlight {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 50%;
+      height: 36px;
+      transform: translateY(-50%);
+      border-radius: 8px;
+      background-color: rgba(120, 120, 128, 0.14);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ios-wheel-fade-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--ios-glass-elevated), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ios-wheel-fade-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      background: linear-gradient(to top, var(--ios-glass-elevated), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ios-wheel-col {
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-top: 42px;
+      padding-bottom: 42px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .ios-wheel-col::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ios-wheel-item {
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      scroll-snap-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ios-secondary-label);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .ios-wheel-item.selected {
+      color: var(--ios-label);
+      font-size: 17px;
+    }
+
+    @keyframes alertPop {
+      0% { opacity: 0; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .ios-alert-box {
+      animation: alertPop 0.2s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- 頂部 Liquid Glass 導覽列與控制區 -->
+  <header class="sticky top-0 z-30 ios-nav-blur">
+    <div class="max-w-lg mx-auto px-4 pt-3 pb-3">
+      <!-- 標題列：主標題 + 已吃過計數 + 模擬時間按鈕 -->
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="min-w-0 flex items-baseline gap-2">
+          <h1 class="text-[20px] font-bold tracking-tight truncate">高雄三日美食雷達</h1>
+          <span class="text-[12px] font-medium text-[var(--ios-secondary-label)] whitespace-nowrap shrink-0">
+            已吃 <strong id="eatenCount" class="text-[var(--ios-blue)]">0</strong>/<span id="totalCount">0</span>
+          </span>
+        </div>
+
+        <button id="toggleSimBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-[var(--ios-fill)] text-[12px] font-semibold text-[var(--ios-orange)] active:opacity-70 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>模擬時間</span>
+        </button>
+      </div>
+
+      <!-- 隱藏的旅程時間模擬器 -->
       <div id="simPanel" class="hidden mb-2.5 p-3 rounded-2xl ios-glass-popover text-xs space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="font-semibold text-[var(--ios-orange)] whitespace-nowrap">旅程時間模擬</span>
@@ -174,9 +320,9 @@
         </div>
       </div>
 
-      <!-- 免授權基準點輸入列：Plus Code 或 附近地標/店名 (具備智慧自動補全) -->
+      <!-- 免授權基準點輸入列：Plus Code 或 附近地標/店名 -->
       <div class="relative mb-2.5">
-        <div class="flex items-center gap-1.5 bg-[var(--ios-glass)] backdrop-blur-xl rounded-xl p-1.5 pl-3 border border-[var(--ios-glass-border)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]">
+        <div class="flex items-center gap-1.5 bg-[var(--ios-glass)] backdrop-blur-xl rounded-xl p-1.5 pl-3 border border-[var(--ios-glass-border)]">
           <svg class="w-4 h-4 text-[var(--ios-blue)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
@@ -223,12 +369,12 @@
           </button>
         </div>
 
-        <!-- 自動補全建議清單 (可即時顯示高鐵站、台鐵站、捷運站、量販店、連鎖店、商圈與餐廳店名) -->
+        <!-- 自動補全建議清單 -->
         <div id="anchorSuggestions" class="hidden absolute left-0 right-0 mt-1.5 rounded-2xl ios-glass-popover overflow-hidden z-40 max-h-72 overflow-y-auto divide-y divide-[var(--ios-separator)]">
         </div>
       </div>
 
-      <!-- 目前基準點狀態標籤 + iOS Segmented Control 排序切換 -->
+      <!-- 目前基準點狀態標籤 + 排序切換 -->
       <div class="flex items-center justify-between gap-2 mb-2.5">
         <div id="activeAnchorBadge" class="text-[12px] font-medium text-[var(--ios-secondary-label)] truncate min-w-0">
           <span>尚未設定位置起點</span>
@@ -244,7 +390,7 @@
         </div>
       </div>
 
-      <!-- 搜尋框 + 雙下拉篩選列 (iOS 原生風格，解決手機端類別過多超出螢幕問題) -->
+      <!-- 搜尋框 + 雙下拉篩選列 -->
       <div class="space-y-2">
         <div class="relative">
           <input id="searchInput" type="search" placeholder="搜尋店名、路名或餐點關鍵字" class="w-full pl-8 pr-3 py-1.5 rounded-[10px] bg-[var(--ios-fill)] focus:outline-none text-[13px] placeholder-[var(--ios-tertiary-label)] transition" />
@@ -255,7 +401,6 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <!-- 價位下拉選單 -->
           <select id="priceSelect" aria-label="篩選消費價位" class="ios-select w-full px-3 py-1.5 text-[13px] font-medium focus:outline-none truncate">
             <option value="ALL">價位：全部區間</option>
             <option value="$">人均 $200 以下 ($)</option>
@@ -263,7 +408,6 @@
             <option value="$$$">人均 $600 以上 ($$$)</option>
           </select>
 
-          <!-- Google Maps 官方類別下拉選單 -->
           <select id="categorySelect" aria-label="篩選餐廳類別" class="ios-select w-full px-3 py-1.5 text-[13px] font-medium focus:outline-none truncate">
             <option value="ALL">類別：全部分類</option>
           </select>
@@ -272,11 +416,11 @@
     </div>
   </header>
 
-  <!-- iOS 風格浮動提示膠囊 (Toast) -->
+  <!-- iOS 風格浮動提示膠囊 -->
   <div id="toastBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1C1C1E]/90 dark:bg-[#2C2C2E]/95 text-white text-[13px] font-medium shadow-lg backdrop-blur-md whitespace-nowrap transition-opacity">
   </div>
 
-  <!-- iOS 原生風格高鐵返程時間警戒視窗 (12/17 17:25 左營發車) -->
+  <!-- 高鐵返程時間警戒視窗 (12/17 17:25 左營發車) -->
   <div id="hsrAlertModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-6 bg-black/40 backdrop-blur-md">
     <div class="ios-alert-box w-full max-w-[300px] rounded-[22px] ios-glass-popover overflow-hidden text-center">
       <div class="p-5 pb-4">
@@ -358,11 +502,6 @@
   </main>
 
   <script>
-    /**
-     * ============================================================================
-     * 1. 動態生成 PWA Web App Manifest (iPhone 16e 全螢幕主畫面體驗)
-     * ============================================================================
-     */
     (function setupPWA() {
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#007AFF"/><circle cx="256" cy="256" r="165" fill="none" stroke="#FFFFFF" stroke-width="22" opacity="0.35"/><circle cx="256" cy="256" r="105" fill="none" stroke="#FFFFFF" stroke-width="22" opacity="0.65"/><circle cx="256" cy="256" r="38" fill="#FFFFFF"/><path d="M256 256 L375 137" stroke="#FFCC00" stroke-width="22" stroke-linecap="round"/></svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
@@ -380,14 +519,7 @@
         display: 'standalone',
         background_color: '#F2F2F7',
         theme_color: '#007AFF',
-        icons: [
-          {
-            src: iconUrl,
-            sizes: '512x512',
-            type: 'image/svg+xml',
-            purpose: 'any maskable'
-          }
-        ]
+        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
       };
       const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
       const manifestLink = document.createElement('link');
@@ -395,21 +527,16 @@
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // 註冊 Service Worker 離線快取（確保高雄捷運站無網路時秒開）
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
         const swCode = `
-          const CACHE_NAME = 'kaohsiung-food-radar-v3';
+          const CACHE_NAME = 'kaohsiung-food-radar-v4';
           self.addEventListener('install', (event) => {
             self.skipWaiting();
-            event.waitUntil(
-              caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
-            );
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {})));
           });
           self.addEventListener('activate', (event) => {
             event.waitUntil(
-              caches.keys().then((keys) =>
-                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-              )
+              caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
             );
             self.clients.claim();
           });
@@ -433,19 +560,11 @@
         `;
         try {
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (err) {
-          // 忽略受限沙盒環境之 SW 註冊限制，仍保有完整 localStorage 本地快取
-        }
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (err) {}
       }
     })();
 
-    /**
-     * ============================================================================
-     * 2. 純本地 Open Location Code (Google Maps Plus Code) 解碼器
-     * ============================================================================
-     */
     const PlusCodeDecoder = (function () {
       const CODE_ALPHABET = '23456789CFGHJMPQRVWX';
       const SEPARATOR = '+';
@@ -469,31 +588,6 @@
         return true;
       }
 
-      function recoverNearest(shortCode, refLat = KAOHSIUNG_REF_LAT, refLng = KAOHSIUNG_REF_LNG) {
-        const token = shortCode.trim().split(/[\s,，]+/)[0].toUpperCase();
-        if (!isValid(token)) return null;
-        const sepIdx = token.indexOf(SEPARATOR);
-        if (sepIdx === SEPARATOR_POSITION) return token;
-
-        const paddingLength = SEPARATOR_POSITION - sepIdx;
-        const resolution = Math.pow(20, 2 - paddingLength / 2);
-        const halfRes = resolution / 2;
-
-        const fullPrefix = encodePrefix(refLat, refLng, paddingLength);
-        const candidate = fullPrefix + token;
-        const area = decodeFull(candidate);
-        if (!area) return null;
-
-        let lat = area.latCenter;
-        let lng = area.lngCenter;
-        if (refLat + halfRes < lat) lat -= resolution;
-        else if (refLat - halfRes > lat) lat += resolution;
-        if (refLng + halfRes < lng) lng -= resolution;
-        else if (refLng - halfRes > lng) lng += resolution;
-
-        return encodePrefix(lat, lng, paddingLength) + token;
-      }
-
       function encodePrefix(lat, lng, length) {
         let adjLat = Math.min(Math.max(lat, -90), 90) + 90;
         let adjLng = ((lng + 180) % 360 + 360) % 360;
@@ -515,7 +609,6 @@
         let west = -180.0;
         let latRes = 400.0;
         let lngRes = 400.0;
-
         for (let i = 0; i < Math.min(clean.length, 10); i += 2) {
           latRes /= 20.0;
           lngRes /= 20.0;
@@ -529,31 +622,39 @@
           south += Math.floor(idx / 4) * latRes;
           west += (idx % 4) * lngRes;
         }
-        return {
-          latCenter: south + latRes / 2,
-          lngCenter: west + lngRes / 2
-        };
+        return { latCenter: south + latRes / 2, lngCenter: west + lngRes / 2 };
+      }
+
+      function recoverNearest(shortCode, refLat = KAOHSIUNG_REF_LAT, refLng = KAOHSIUNG_REF_LNG) {
+        const token = shortCode.trim().split(/[\s,，]+/)[0].toUpperCase();
+        if (!isValid(token)) return null;
+        const sepIdx = token.indexOf(SEPARATOR);
+        if (sepIdx === SEPARATOR_POSITION) return token;
+        const paddingLength = SEPARATOR_POSITION - sepIdx;
+        const resolution = Math.pow(20, 2 - paddingLength / 2);
+        const halfRes = resolution / 2;
+        const candidate = encodePrefix(refLat, refLng, paddingLength) + token;
+        const area = decodeFull(candidate);
+        if (!area) return null;
+        let lat = area.latCenter;
+        let lng = area.lngCenter;
+        if (refLat + halfRes < lat) lat -= resolution;
+        else if (refLat - halfRes > lat) lat += resolution;
+        if (refLng + halfRes < lng) lng -= resolution;
+        else if (refLng - halfRes > lng) lng += resolution;
+        return encodePrefix(lat, lng, paddingLength) + token;
       }
 
       function parseToCoords(inputStr) {
         const full = recoverNearest(inputStr);
         if (!full) return null;
         const decoded = decodeFull(full);
-        return {
-          lat: decoded.latCenter,
-          lng: decoded.lngCenter,
-          normalizedCode: full
-        };
+        return { lat: decoded.latCenter, lng: decoded.lngCenter, normalizedCode: full };
       }
 
       return { parseToCoords };
     })();
 
-    /**
-     * ============================================================================
-     * 3. 高雄交通節點、住宿據點、輕軌、公車、量販店與連鎖品牌地標庫
-     * ============================================================================
-     */
     const HOTEL_LIXIN = {
       name: '秝芯旅店六合館',
       sub: '住宿據點 · 高雄市前金區六合二路161號 (近捷運市議會站 O4)',
@@ -607,69 +708,65 @@
         lat: st.lat,
         lng: st.lng
       })),
-      // 台鐵車站
-      { name: '台鐵新左營車站', sub: '左營區站前北路1號 (共構高鐵左營站)', type: '台鐵車站', lat: 22.6874, lng: 120.3069 },
-      { name: '台鐵左營(舊城)車站', sub: '左營區站前路1號 (近蓮池潭)', type: '台鐵車站', lat: 22.6762, lng: 120.2943 },
+      { name: '台鐵新左營車站', sub: '左營區站前北路1號', type: '台鐵車站', lat: 22.6874, lng: 120.3069 },
+      { name: '台鐵左營(舊城)車站', sub: '左營區站前路1號', type: '台鐵車站', lat: 22.6762, lng: 120.2943 },
       { name: '台鐵內惟車站', sub: '鼓山區翠華路', type: '台鐵車站', lat: 22.6657, lng: 120.2878 },
-      { name: '台鐵美術館車站', sub: '鼓山區翠華路 (轉乘輕軌美術館站)', type: '台鐵車站', lat: 22.6534, lng: 120.2819 },
+      { name: '台鐵美術館車站', sub: '鼓山區翠華路', type: '台鐵車站', lat: 22.6534, lng: 120.2819 },
       { name: '台鐵鼓山車站', sub: '鼓山區鐵路街20巷', type: '台鐵車站', lat: 22.6426, lng: 120.2818 },
-      { name: '台鐵三塊厝車站', sub: '三民區三德西街90巷8號 (近三鳳中街)', type: '台鐵車站', lat: 22.6388, lng: 120.2935 },
-      { name: '台鐵高雄車站', sub: '三民區建國二路318號 (共構捷運 R11)', type: '台鐵車站', lat: 22.6396, lng: 120.3025 },
+      { name: '台鐵三塊厝車站', sub: '三民區三德西街90巷8號', type: '台鐵車站', lat: 22.6388, lng: 120.2935 },
+      { name: '台鐵高雄車站', sub: '三民區建國二路318號', type: '台鐵車站', lat: 22.6396, lng: 120.3025 },
       { name: '台鐵民族車站', sub: '三民區凱歌路', type: '台鐵車站', lat: 22.6389, lng: 120.3149 },
       { name: '台鐵科工館車站', sub: '三民區大順三路', type: '台鐵車站', lat: 22.6378, lng: 120.3263 },
       { name: '台鐵正義車站', sub: '苓雅區正義路', type: '台鐵車站', lat: 22.6338, lng: 120.3422 },
       { name: '台鐵鳳山車站', sub: '鳳山區曹公路68號', type: '台鐵車站', lat: 22.6315, lng: 120.3578 },
-      // 高雄環狀輕軌全線 (C1-C37)
       { name: '輕軌籬仔內站 (C1)', sub: '前鎮區凱旋四路', type: '高雄輕軌', lat: 22.5936, lng: 120.3235 },
-      { name: '輕軌凱旋瑞田站 (C2)', sub: '前鎮區凱旋四路 (近凱旋夜市)', type: '高雄輕軌', lat: 22.5947, lng: 120.3198 },
-      { name: '輕軌前鎮之星站 (C3)', sub: '前鎮區中山三路與凱旋四路口 (轉乘捷運 R6)', type: '高雄輕軌', lat: 22.5965, lng: 120.3151 },
+      { name: '輕軌凱旋瑞田站 (C2)', sub: '前鎮區凱旋四路', type: '高雄輕軌', lat: 22.5947, lng: 120.3198 },
+      { name: '輕軌前鎮之星站 (C3)', sub: '前鎮區中山三路與凱旋四路口', type: '高雄輕軌', lat: 22.5965, lng: 120.3151 },
       { name: '輕軌凱旋中華站 (C4)', sub: '前鎮區凱旋四路與中華五路口', type: '高雄輕軌', lat: 22.5945, lng: 120.3075 },
-      { name: '輕軌夢時代站 (C5)', sub: '前鎮區時代大道 (統一夢時代購物中心)', type: '高雄輕軌', lat: 22.5949, lng: 120.3052 },
+      { name: '輕軌夢時代站 (C5)', sub: '前鎮區時代大道', type: '高雄輕軌', lat: 22.5949, lng: 120.3052 },
       { name: '輕軌經貿園區站 (C6)', sub: '前鎮區成功二路', type: '高雄輕軌', lat: 22.6001, lng: 120.3025 },
-      { name: '輕軌軟體園區站 (C7)', sub: '前鎮區成功二路 (近高雄軟體園區)', type: '高雄輕軌', lat: 22.6054, lng: 120.3008 },
+      { name: '輕軌軟體園區站 (C7)', sub: '前鎮區成功二路', type: '高雄輕軌', lat: 22.6054, lng: 120.3008 },
       { name: '輕軌高雄展覽館站 (C8)', sub: '苓雅區新光路與成功二路口', type: '高雄輕軌', lat: 22.6102, lng: 120.2985 },
-      { name: '輕軌旅運中心站 (C9)', sub: '苓雅區海邊路 (高雄港旅運中心)', type: '高雄輕軌', lat: 22.6134, lng: 120.2932 },
-      { name: '輕軌光榮碼頭站 (C10)', sub: '苓雅區海邊路 (愛河灣光榮碼頭)', type: '高雄輕軌', lat: 22.6176, lng: 120.2918 },
-      { name: '輕軌真愛碼頭站 (C11)', sub: '鹽埕區公園二路 (高雄流行音樂中心)', type: '高雄輕軌', lat: 22.6195, lng: 120.2886 },
-      { name: '輕軌駁二大義站 (C12)', sub: '鹽埕區大義街 (駁二藝術特區大義倉庫)', type: '高雄輕軌', lat: 22.6194, lng: 120.2842 },
-      { name: '輕軌駁二蓬萊站 (C13)', sub: '鼓山區蓬萊路 (駁二蓬萊倉庫 / 棧貳庫)', type: '高雄輕軌', lat: 22.6202, lng: 120.2795 },
-      { name: '輕軌哈瑪星站 (C14)', sub: '鼓山區臨海新路 (轉乘捷運 O1 / 鼓山輪渡站)', type: '高雄輕軌', lat: 22.6213, lng: 120.2752 },
+      { name: '輕軌旅運中心站 (C9)', sub: '苓雅區海邊路', type: '高雄輕軌', lat: 22.6134, lng: 120.2932 },
+      { name: '輕軌光榮碼頭站 (C10)', sub: '苓雅區海邊路', type: '高雄輕軌', lat: 22.6176, lng: 120.2918 },
+      { name: '輕軌真愛碼頭站 (C11)', sub: '鹽埕區公園二路', type: '高雄輕軌', lat: 22.6195, lng: 120.2886 },
+      { name: '輕軌駁二大義站 (C12)', sub: '鹽埕區大義街', type: '高雄輕軌', lat: 22.6194, lng: 120.2842 },
+      { name: '輕軌駁二蓬萊站 (C13)', sub: '鼓山區蓬萊路', type: '高雄輕軌', lat: 22.6202, lng: 120.2795 },
+      { name: '輕軌哈瑪星站 (C14)', sub: '鼓山區臨海新路', type: '高雄輕軌', lat: 22.6213, lng: 120.2752 },
       { name: '輕軌壽山公園站 (C15)', sub: '鼓山區五福四路與鼓山一路口', type: '高雄輕軌', lat: 22.6248, lng: 120.2738 },
-      { name: '輕軌文武聖殿站 (C16)', sub: '鼓山區鼓山一路 (近鹽埕大溝頂)', type: '高雄輕軌', lat: 22.6295, lng: 120.2775 },
+      { name: '輕軌文武聖殿站 (C16)', sub: '鼓山區鼓山一路', type: '高雄輕軌', lat: 22.6295, lng: 120.2775 },
       { name: '輕軌鼓山區公所站 (C17)', sub: '鼓山區興隆路', type: '高雄輕軌', lat: 22.6352, lng: 120.2798 },
-      { name: '輕軌鼓山站 (C18)', sub: '鼓山區鼓山一路 (轉乘台鐵鼓山站)', type: '高雄輕軌', lat: 22.6424, lng: 120.2815 },
+      { name: '輕軌鼓山站 (C18)', sub: '鼓山區鼓山一路', type: '高雄輕軌', lat: 22.6424, lng: 120.2815 },
       { name: '輕軌馬卡道站 (C19)', sub: '鼓山區馬卡道路', type: '高雄輕軌', lat: 22.6478, lng: 120.2816 },
-      { name: '輕軌臺鐵美術館站 (C20)', sub: '鼓山區翠華路 (轉乘台鐵美術館站)', type: '高雄輕軌', lat: 22.6532, lng: 120.2818 },
-      { name: '輕軌內惟藝術中心站 (C21A)', sub: '鼓山區美術館路 (內惟藝術中心)', type: '高雄輕軌', lat: 22.6562, lng: 120.2835 },
-      { name: '輕軌美術館站 (C21)', sub: '鼓山區美術館路 (龍貓隧道 / 高美館)', type: '高雄輕軌', lat: 22.6565, lng: 120.2872 },
-      { name: '輕軌聯合醫院站 (C22)', sub: '鼓山區美術館路 (近青海路美食街)', type: '高雄輕軌', lat: 22.6566, lng: 120.2925 },
+      { name: '輕軌臺鐵美術館站 (C20)', sub: '鼓山區翠華路', type: '高雄輕軌', lat: 22.6532, lng: 120.2818 },
+      { name: '輕軌內惟藝術中心站 (C21A)', sub: '鼓山區美術館路', type: '高雄輕軌', lat: 22.6562, lng: 120.2835 },
+      { name: '輕軌美術館站 (C21)', sub: '鼓山區美術館路', type: '高雄輕軌', lat: 22.6565, lng: 120.2872 },
+      { name: '輕軌聯合醫院站 (C22)', sub: '鼓山區美術館路', type: '高雄輕軌', lat: 22.6566, lng: 120.2925 },
       { name: '輕軌龍華國小站 (C23)', sub: '鼓山區大順一路與美術館路口', type: '高雄輕軌', lat: 22.6552, lng: 120.2988 },
-      { name: '輕軌愛河之心站 (C24)', sub: '鼓山區大順一路與博愛一路口 (轉乘捷運 R13)', type: '高雄輕軌', lat: 22.6558, lng: 120.3035 },
-      { name: '輕軌新上國小站 (C25)', sub: '左營區大順一路與自由一路口 (好市多大順店)', type: '高雄輕軌', lat: 22.6555, lng: 120.3092 },
-      { name: '輕軌灣仔內站 (C26)', sub: '三民區大順一路與民族一路口 (悅誠廣場)', type: '高雄輕軌', lat: 22.6538, lng: 120.3155 },
-      { name: '輕軌鼎山街站 (C27)', sub: '三民區大順二路與鼎山街口 (家樂福鼎山店)', type: '高雄輕軌', lat: 22.6512, lng: 120.3208 },
+      { name: '輕軌愛河之心站 (C24)', sub: '鼓山區大順一路與博愛一路口', type: '高雄輕軌', lat: 22.6558, lng: 120.3035 },
+      { name: '輕軌新上國小站 (C25)', sub: '左營區大順一路與自由一路口', type: '高雄輕軌', lat: 22.6555, lng: 120.3092 },
+      { name: '輕軌灣仔內站 (C26)', sub: '三民區大順一路與民族一路口', type: '高雄輕軌', lat: 22.6538, lng: 120.3155 },
+      { name: '輕軌鼎山街站 (C27)', sub: '三民區大順二路與鼎山街口', type: '高雄輕軌', lat: 22.6512, lng: 120.3208 },
       { name: '輕軌高雄高工站 (C28)', sub: '三民區大順二路與建工路口', type: '高雄輕軌', lat: 22.6472, lng: 120.3235 },
       { name: '輕軌樹德家商站 (C29)', sub: '三民區大順二路與建興路口', type: '高雄輕軌', lat: 22.6428, lng: 120.3248 },
-      { name: '輕軌科工館站 (C30)', sub: '三民區大順三路 (轉乘台鐵科工館站)', type: '高雄輕軌', lat: 22.6375, lng: 120.3261 },
+      { name: '輕軌科工館站 (C30)', sub: '三民區大順三路', type: '高雄輕軌', lat: 22.6375, lng: 120.3261 },
       { name: '輕軌聖功醫院站 (C31)', sub: '苓雅區大順三路與建國一路口', type: '高雄輕軌', lat: 22.6328, lng: 120.3258 },
-      { name: '輕軌凱旋公園站 (C32)', sub: '苓雅區中正一路與凱旋二路口 (轉乘捷運 O8)', type: '高雄輕軌', lat: 22.6288, lng: 120.3255 },
+      { name: '輕軌凱旋公園站 (C32)', sub: '苓雅區中正一路與凱旋二路口', type: '高雄輕軌', lat: 22.6288, lng: 120.3255 },
       { name: '輕軌衛生局站 (C33)', sub: '苓雅區凱旋二路', type: '高雄輕軌', lat: 22.6238, lng: 120.3248 },
       { name: '輕軌五權國小站 (C34)', sub: '苓雅區凱旋二路與三多二路口', type: '高雄輕軌', lat: 22.6185, lng: 120.3245 },
       { name: '輕軌凱旋武昌站 (C35)', sub: '苓雅區凱旋三路與武昌路口', type: '高雄輕軌', lat: 22.6125, lng: 120.3242 },
       { name: '輕軌凱旋二聖站 (C36)', sub: '前鎮區凱旋三路與二聖一路口', type: '高雄輕軌', lat: 22.6062, lng: 120.3240 },
       { name: '輕軌輕軌機廠站 (C37)', sub: '前鎮區瑞西街', type: '高雄輕軌', lat: 22.5995, lng: 120.3238 },
-      // 主要公車站與轉運站
-      { name: '公車高雄火車站(公車總站)', sub: '三民區建國二路 (高雄市公車核心樞紐)', type: '公車站', lat: 22.6385, lng: 120.3022 },
-      { name: '公車小港轉運站', sub: '小港區沿海一路 (轉乘捷運 R3 / 紅毛港線)', type: '公車站', lat: 22.5648, lng: 120.3535 },
-      { name: '公車建軍站(捷運衛武營)', sub: '苓雅區建軍路2號 (東高雄公車總站)', type: '公車站', lat: 22.6252, lng: 120.3408 },
-      { name: '公車鳳山轉運站', sub: '鳳山區光遠路 (共構捷運大東站 O13)', type: '公車站', lat: 22.6255, lng: 120.3648 },
-      { name: '公車瑞豐站', sub: '前鎮區瑞隆路 (瑞隆商圈公車總站)', type: '公車站', lat: 22.6038, lng: 120.3282 },
-      { name: '公車加昌站', sub: '楠梓區加昌路 (北高雄公車總站)', type: '公車站', lat: 22.7185, lng: 120.2965 },
-      { name: '公車六合夜市(大港埔)站', sub: '新興區中山一路 (步行2分鐘至秝芯旅店)', type: '公車站', lat: 22.6322, lng: 120.3016 },
+      { name: '公車高雄火車站(公車總站)', sub: '三民區建國二路', type: '公車站', lat: 22.6385, lng: 120.3022 },
+      { name: '公車小港轉運站', sub: '小港區沿海一路', type: '公車站', lat: 22.5648, lng: 120.3535 },
+      { name: '公車建軍站(捷運衛武營)', sub: '苓雅區建軍路2號', type: '公車站', lat: 22.6252, lng: 120.3408 },
+      { name: '公車鳳山轉運站', sub: '鳳山區光遠路', type: '公車站', lat: 22.6255, lng: 120.3648 },
+      { name: '公車瑞豐站', sub: '前鎮區瑞隆路', type: '公車站', lat: 22.6038, lng: 120.3282 },
+      { name: '公車加昌站', sub: '楠梓區加昌路', type: '公車站', lat: 22.7185, lng: 120.2965 },
+      { name: '公車六合夜市(大港埔)站', sub: '新興區中山一路', type: '公車站', lat: 22.6322, lng: 120.3016 },
       { name: '公車漢神巨蛋站', sub: '左營區博愛二路', type: '公車站', lat: 22.6695, lng: 120.3024 },
-      { name: '公車鼓山輪渡站', sub: '鼓山區濱海二路 (往返旗津渡輪站)', type: '公車站', lat: 22.6192, lng: 120.2705 },
+      { name: '公車鼓山輪渡站', sub: '鼓山區濱海二路', type: '公車站', lat: 22.6192, lng: 120.2705 },
       { name: '公車西子灣(英國領事館官邸)站', sub: '鼓山區蓮海路', type: '公車站', lat: 22.6258, lng: 120.2665 },
-      // 量販店與大型購物中心
       { name: '統一夢時代購物中心 / 時代百貨', sub: '前鎮區中華五路789號', type: '購物中心', lat: 22.5951, lng: 120.3069 },
       { name: '漢神巨蛋購物廣場', sub: '左營區博愛二路777號', type: '購物中心', lat: 22.6697, lng: 120.3022 },
       { name: '漢神百貨 (成功本館)', sub: '前金區成功一路266-1號', type: '百貨公司', lat: 22.6194, lng: 120.2962 },
@@ -682,8 +779,7 @@
       { name: 'SKM Park Outlets 高雄草衙', sub: '前鎮區中安路1-1號', type: '購物中心', lat: 22.5818, lng: 120.3292 },
       { name: '義享時尚廣場', sub: '鼓山區大順一路115號', type: '購物中心', lat: 22.6562, lng: 120.3065 },
       { name: '大立百貨 A/B館', sub: '前金區五福三路57號', type: '百貨公司', lat: 22.6218, lng: 120.2988 },
-      // 熱門夜市、景點與連鎖據點
-      { name: '六合觀光夜市', sub: '新興區六合二路 (緊鄰秝芯旅店六合館)', type: '觀光夜市', lat: 22.6321, lng: 120.2995 },
+      { name: '六合觀光夜市', sub: '新興區六合二路', type: '觀光夜市', lat: 22.6321, lng: 120.2995 },
       { name: '瑞豐夜市', sub: '左營區裕誠路與南屏路口', type: '觀光夜市', lat: 22.6659, lng: 120.2998 },
       { name: '自強夜市 (苓雅市場)', sub: '苓雅區自強三路與苓雅二路口', type: '在地夜市', lat: 22.6168, lng: 120.2986 },
       { name: '忠孝夜市', sub: '苓雅區忠孝二路', type: '在地夜市', lat: 22.6202, lng: 120.3068 },
@@ -692,1989 +788,227 @@
       { name: '蓮池潭風景區 (龍虎塔)', sub: '左營區蓮潭路', type: '熱門景點', lat: 22.6812, lng: 120.2962 },
       { name: '衛武營國家藝術文化中心', sub: '鳳山區三多一路1號', type: '熱門景點', lat: 22.6225, lng: 120.3422 },
       { name: '旗津老街 / 旗津輪渡站', sub: '旗津區廟前路', type: '熱門景點', lat: 22.6132, lng: 120.2692 },
-      { name: '丹丹漢堡 七賢店', sub: '前金區七賢二路224號 (近秝芯旅店)', type: '連鎖速食', lat: 22.6335, lng: 120.2958 },
+      { name: '丹丹漢堡 七賢店', sub: '前金區七賢二路224號', type: '連鎖速食', lat: 22.6335, lng: 120.2958 },
       { name: '丹丹漢堡 西子灣店', sub: '鼓山區臨海二路24號', type: '連鎖速食', lat: 22.6218, lng: 120.2738 },
       { name: '丹丹漢堡 瑞隆店', sub: '前鎮區瑞隆路424號', type: '連鎖速食', lat: 22.6052, lng: 120.3238 }
     ];
 
-    /**
-     * ============================================================================
-     * 4. 高雄餐廳完整資料庫 (全數收錄 188 間真實 Google Maps 資訊)
-     * ============================================================================
-     */
     const RESTAURANTS_DATA = [
-      {
-        id: 'r001',
-        name: '三民周豆漿攤',
-        category: '早餐餐廳',
-        price: '$',
-        lat: 22.6335,
-        lng: 120.2952,
-        address: '高雄市三民區三民街65號',
-        hours: { tue: ['03:30-11:00'], wed: ['03:30-11:00'], thu: ['03:30-11:00'] }
-      },
-      {
-        id: 'r002',
-        name: '吳媽早午餐(豆皮蛋餅)',
-        category: '早午餐餐廳',
-        price: '$',
-        lat: 22.6295,
-        lng: 120.2981,
-        address: '高雄市新興區自立橫路27號',
-        hours: { tue: ['08:00-13:30'], wed: ['08:00-13:30'], thu: ['08:00-13:30'] }
-      },
-      {
-        id: 'r003',
-        name: '食為先',
-        category: '牛肉麵店',
-        price: '$',
-        lat: 22.8998,
-        lng: 120.5412,
-        address: '高雄市美濃區泰安路111號',
-        hours: { tue: ['08:00-19:00'], wed: ['08:00-19:00'], thu: ['08:00-19:00'] }
-      },
-      {
-        id: 'r004',
-        name: '武廟大川現烤蛋糕',
-        category: '糕餅店',
-        price: '$',
-        lat: 22.6318,
-        lng: 120.3264,
-        address: '高雄市苓雅區武廟路127號',
-        hours: { tue: ['09:00-21:00'], wed: ['09:00-21:00'], thu: ['09:00-21:00'] }
-      },
-      {
-        id: 'r005',
-        name: '獨食壽喜燒',
-        category: '壽喜燒餐廳',
-        price: '$$',
-        lat: 22.6601,
-        lng: 120.3045,
-        address: '高雄市左營區明誠二路475號',
-        hours: { tue: ['18:00-02:00'], wed: ['18:00-02:00'], thu: ['18:00-02:00'] }
-      },
-      {
-        id: 'r006',
-        name: '鯷魚餐廳',
-        category: '現代歐陸餐廳',
-        price: '$$$',
-        lat: 22.6132,
-        lng: 120.3075,
-        address: '高雄市前鎮區林森三路116號',
-        hours: { tue: null, wed: ['18:00-21:30'], thu: ['18:00-21:30'] }
-      },
-      {
-        id: 'r007',
-        name: '三寶殿燒臘專賣',
-        category: '燒臘店',
-        price: '$',
-        lat: 22.6762,
-        lng: 120.3118,
-        address: '高雄市左營區自由三路261號一街8號',
-        hours: { tue: ['15:00-18:30'], wed: ['15:00-18:30'], thu: null }
-      },
-      {
-        id: 'r008',
-        name: '汕頭泉成沙茶潮鍋(高雄美術青海店)',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6521,
-        lng: 120.2891,
-        address: '高雄市鼓山區青海路227號',
-        hours: { tue: ['11:30-14:30', '17:30-22:00'], wed: ['11:30-14:30', '17:30-22:00'], thu: ['11:30-14:30', '17:30-22:00'] }
-      },
-      {
-        id: 'r009',
-        name: '汕頭泉成沙茶火鍋(高雄美麗島中山總店)',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6311,
-        lng: 120.3015,
-        address: '高雄市新興區中山橫路7號',
-        hours: { tue: ['11:00-01:00'], wed: ['11:00-01:00'], thu: ['11:00-01:00'] }
-      },
-      {
-        id: 'r010',
-        name: '金城鴨肉専門店',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6228,
-        lng: 120.2968,
-        address: '高雄市前金區五福三路62號',
-        hours: { tue: ['09:30-20:00'], wed: ['09:30-20:00'], thu: ['09:30-20:00'] }
-      },
-      {
-        id: 'r011',
-        name: '囍丸．蔬食丸子燒 Hopeyaki',
-        category: '素食餐廳',
-        price: '$',
-        lat: 22.6245,
-        lng: 120.2831,
-        address: '高雄市鹽埕區七賢三路78號',
-        hours: { tue: null, wed: null, thu: null }
-      },
-      {
-        id: 'r012',
-        name: '阿芬手工煎餃',
-        category: '餃子店',
-        price: '$',
-        lat: 22.6172,
-        lng: 120.3048,
-        address: '高雄市苓雅區文橫二路64號',
-        hours: { tue: ['07:15-18:00'], wed: ['07:15-18:00'], thu: ['07:15-18:00'] }
-      },
-      {
-        id: 'r013',
-        name: 'Webberger',
-        category: '漢堡餐廳',
-        price: '$$',
-        lat: 22.6231,
-        lng: 120.3042,
-        address: '高雄市新興區民享街57號',
-        hours: { tue: ['12:00-14:00', '18:00-21:00'], wed: ['12:00-14:00', '18:00-21:00'], thu: ['12:00-14:00', '18:00-21:00'] }
-      },
-      {
-        id: 'r014',
-        name: '中東街大腸豬血湯',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6331,
-        lng: 120.3125,
-        address: '高雄市新興區中東街310號',
-        hours: { tue: ['06:30-13:30'], wed: ['06:30-13:30'], thu: ['06:30-13:30'] }
-      },
-      {
-        id: 'r015',
-        name: '獅甲綠豆湯（保泰店）',
-        category: '甜品店',
-        price: '$',
-        lat: 22.6012,
-        lng: 120.3289,
-        address: '高雄市鳳山區保泰路276號',
-        hours: { tue: ['14:00-23:00'], wed: ['14:00-23:00'], thu: ['14:00-23:00'] }
-      },
-      {
-        id: 'r016',
-        name: '獅甲綠豆湯（中山店）',
-        category: '甜品店',
-        price: '$',
-        lat: 22.6095,
-        lng: 120.3041,
-        address: '高雄市前鎮區中山二路42號',
-        hours: { tue: ['11:00-22:00'], wed: ['11:00-22:00'], thu: ['11:00-22:00'] }
-      },
-      {
-        id: 'r017',
-        name: '阿閔鍋燒麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6248,
-        lng: 120.3312,
-        address: '高雄市苓雅區福德三路285號',
-        hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['11:00-19:30'] }
-      },
-      {
-        id: 'r018',
-        name: '李家圓仔湯',
-        category: '甜品店',
-        price: '$',
-        lat: 22.6238,
-        lng: 120.2852,
-        address: '高雄市鹽埕區五福四路234號',
-        hours: { tue: ['11:00-19:00'], wed: ['11:00-19:00'], thu: ['11:00-19:00'] }
-      },
-      {
-        id: 'r019',
-        name: '金溫州餛飩大王',
-        category: '餃子店',
-        price: '$',
-        lat: 22.6254,
-        lng: 120.2858,
-        address: '高雄市鹽埕區新樂街163巷1號',
-        hours: { tue: ['14:00-20:25'], wed: ['14:00-20:25'], thu: ['14:00-20:25'] }
-      },
-      {
-        id: 'r020',
-        name: '下一鍋水煎包',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6221,
-        lng: 120.2841,
-        address: '高雄市鹽埕區大禮街24號',
-        hours: { tue: ['14:00-18:30'], wed: ['14:00-18:30'], thu: ['14:00-18:30'] }
-      },
-      {
-        id: 'r021',
-        name: '藍世界啤酒屋',
-        category: '酒吧',
-        price: '$$',
-        lat: 22.6219,
-        lng: 120.2885,
-        address: '高雄市鹽埕區五福四路88號',
-        hours: { tue: ['19:00-03:00'], wed: ['19:00-03:00'], thu: ['19:00-03:00'] }
-      },
-      {
-        id: 'r022',
-        name: '353汕頭香Q麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6261,
-        lng: 120.2845,
-        address: '高雄市鹽埕區新樂街221-1號',
-        hours: { tue: ['17:00-24:00'], wed: ['17:00-24:00'], thu: ['17:00-24:00'] }
-      },
-      {
-        id: 'r023',
-        name: '大義街無名麵店',
-        category: '麵店',
-        price: '$',
-        lat: 22.6215,
-        lng: 120.2855,
-        address: '高雄市鹽埕區大義街64號',
-        hours: { tue: ['10:30-19:00'], wed: ['10:30-19:00'], thu: ['10:30-19:00'] }
-      },
-      {
-        id: 'r024',
-        name: '鄭家切仔麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.2849,
-        address: '高雄市鹽埕區新樂街201巷5號',
-        hours: { tue: ['08:00-15:00'], wed: ['08:00-15:00'], thu: ['08:00-15:00'] }
-      },
-      {
-        id: 'r025',
-        name: '山壹旗魚',
-        category: '炸物店',
-        price: '$',
-        lat: 22.6251,
-        lng: 120.2856,
-        address: '高雄市鹽埕區瀨南街141-7號',
-        hours: { tue: ['08:00-12:00'], wed: ['08:00-12:00'], thu: ['08:00-12:00'] }
-      },
-      {
-        id: 'r026',
-        name: '老蔡虱目魚粥',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6272,
-        lng: 120.2848,
-        address: '高雄市鹽埕區瀨南街201號',
-        hours: { tue: ['06:00-13:30'], wed: ['06:00-13:30'], thu: ['06:00-13:30'] }
-      },
-      {
-        id: 'r027',
-        name: '援中港麵攤',
-        category: '麵店',
-        price: '$',
-        lat: 22.7248,
-        lng: 120.2785,
-        address: '高雄市楠梓區德中路85號',
-        hours: { tue: null, wed: ['10:00-14:30'], thu: ['10:00-14:30'] }
-      },
-      {
-        id: 'r028',
-        name: '北平楊寶寶蒸餃 總店',
-        category: '餃子店',
-        price: '$',
-        lat: 22.7295,
-        lng: 120.3268,
-        address: '高雄市楠梓區朝明路106號',
-        hours: { tue: ['11:00-01:00'], wed: ['11:00-01:00'], thu: ['11:00-01:00'] }
-      },
-      {
-        id: 'r029',
-        name: '典欣黑砂糖剉冰-總店',
-        category: '冰品店',
-        price: '$',
-        lat: 22.6278,
-        lng: 120.3121,
-        address: '高雄市苓雅區五福一路147號',
-        hours: { tue: ['14:00-20:00'], wed: ['14:00-20:00'], thu: ['14:00-20:00'] }
-      },
-      {
-        id: 'r030',
-        name: '典欣黑砂糖剉冰(大昌店)',
-        category: '冰品店',
-        price: '$',
-        lat: 22.6512,
-        lng: 120.3281,
-        address: '高雄市三民區大昌一路26號',
-        hours: { tue: ['12:00-23:30'], wed: ['12:00-23:30'], thu: ['12:00-23:30'] }
-      },
-      {
-        id: 'r031',
-        name: '村民印度料理',
-        category: '印度餐廳',
-        price: '$$',
-        lat: 22.6658,
-        lng: 120.3189,
-        address: '高雄市三民區鼎力路83號',
-        hours: { tue: ['11:00-14:30', '17:00-21:30'], wed: ['11:00-14:30', '17:00-21:30'], thu: ['11:00-14:30', '17:00-21:30'] }
-      },
-      {
-        id: 'r032',
-        name: '高雄第一家紅燒魷魚焿（原花枝焿）',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6042,
-        lng: 120.3261,
-        address: '高雄市前鎮區瑞隆路625號',
-        hours: { tue: ['11:00-20:00'], wed: ['11:00-20:00'], thu: ['11:00-20:00'] }
-      },
-      {
-        id: 'r033',
-        name: '秀麵館',
-        category: '麵店',
-        price: '$',
-        lat: 22.6285,
-        lng: 120.3078,
-        address: '高雄市新興區復橫一路138-1號',
-        hours: { tue: null, wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r034',
-        name: '阿惠愛玉仙草',
-        category: '甜品店',
-        price: '$',
-        lat: 22.6218,
-        lng: 120.3082,
-        address: '高雄市苓雅區青年一路163之17號',
-        hours: { tue: ['08:30-19:00'], wed: ['08:30-19:00'], thu: ['08:30-19:00'] }
-      },
-      {
-        id: 'r035',
-        name: '山東麻醬麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6165,
-        lng: 120.2995,
-        address: '高雄市苓雅區苓雅二路70巷6號',
-        hours: { tue: ['11:00-14:00', '16:00-20:00'], wed: ['11:00-14:00', '16:00-20:00'], thu: ['11:00-14:00', '16:00-20:00'] }
-      },
-      {
-        id: 'r036',
-        name: '漢泰街羊肉店',
-        category: '台灣餐廳',
-        price: '$$',
-        lat: 22.6241,
-        lng: 120.3238,
-        address: '高雄市苓雅區漢泰街27號',
-        hours: { tue: ['16:30-24:00'], wed: ['16:30-24:00'], thu: ['16:30-24:00'] }
-      },
-      {
-        id: 'r037',
-        name: '鹽埕茶町 Matcha City',
-        category: '抹茶專賣店',
-        price: '$',
-        lat: 22.6225,
-        lng: 120.2842,
-        address: '高雄市鹽埕區瀨南街35號',
-        hours: { tue: ['11:00-18:00'], wed: ['11:00-18:00'], thu: ['11:00-18:00'] }
-      },
-      {
-        id: 'r038',
-        name: '禾苑蔗片冰 高醫店',
-        category: '冰品店',
-        price: '$',
-        lat: 22.6448,
-        lng: 120.3095,
-        address: '高雄市三民區自由一路121號',
-        hours: { tue: ['11:00-21:30'], wed: ['11:00-21:30'], thu: ['11:00-21:30'] }
-      },
-      {
-        id: 'r039',
-        name: '蔬食百匯 Double Veggie',
-        category: '素食自助餐廳',
-        price: '$$',
-        lat: 22.6365,
-        lng: 120.3021,
-        address: '高雄市新興區中山一路280號2F',
-        hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: null, thu: ['11:30-14:00', '17:30-21:00'] }
-      },
-      {
-        id: 'r040',
-        name: '菜包李小吃部',
-        category: '海鮮餐廳',
-        price: '$$$',
-        lat: 22.6288,
-        lng: 120.2925,
-        address: '高雄市前金區河南二路137號',
-        hours: { tue: null, wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] }
-      },
-      {
-        id: 'r041',
-        name: '喜憨兒PASTA義式料理',
-        category: '義大利麵餐廳',
-        price: '$$',
-        lat: 22.6305,
-        lng: 120.3168,
-        address: '高雄市苓雅區尚禮街33號',
-        hours: { tue: ['10:00-19:00'], wed: ['10:00-19:00'], thu: ['10:00-19:00'] }
-      },
-      {
-        id: 'r042',
-        name: '貓毛niau-moo',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6112,
-        lng: 120.3098,
-        address: '高雄市前鎮區一心二路212號',
-        hours: { tue: ['09:00-16:00'], wed: null, thu: null }
-      },
-      {
-        id: 'r043',
-        name: '研田拉麵清麗雞湯',
-        category: '拉麵店',
-        price: '$$',
-        lat: 22.6552,
-        lng: 120.2921,
-        address: '高雄市鼓山區美術東八街118號',
-        hours: { tue: ['17:30-20:30'], wed: null, thu: null }
-      },
-      {
-        id: 'r044',
-        name: '鮮都麻辣鴛鴦火鍋',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6368,
-        lng: 120.3472,
-        address: '高雄市鳳山區青年路二段82號',
-        hours: { tue: null, wed: ['17:00-22:30'], thu: ['17:00-22:30'] }
-      },
-      {
-        id: 'r045',
-        name: 'MIAMI Kantin Amigo 印尼小吃店',
-        category: '印尼餐廳',
-        price: '$',
-        lat: 22.6358,
-        lng: 120.3005,
-        address: '高雄市新興區八德二路22-1號',
-        hours: { tue: null, wed: ['11:00-20:00'], thu: ['11:00-20:00'] }
-      },
-      {
-        id: 'r046',
-        name: '芒果好忙',
-        category: '冰品店',
-        price: '$',
-        lat: 22.6628,
-        lng: 120.3038,
-        address: '高雄市左營區富民路401號',
-        hours: { tue: ['12:30-21:30'], wed: ['12:30-21:30'], thu: ['12:30-21:30'] }
-      },
-      {
-        id: 'r047',
-        name: '雨果咖啡',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6251,
-        lng: 120.2925,
-        address: '高雄市前金區中華三路132號',
-        hours: { tue: ['08:00-18:00'], wed: ['08:00-18:00'], thu: ['08:00-18:00'] }
-      },
-      {
-        id: 'r048',
-        name: '大黑の店',
-        category: '關東煮餐廳',
-        price: '$',
-        lat: 22.6178,
-        lng: 120.3052,
-        address: '高雄市苓雅區文橫二路51號',
-        hours: { tue: ['17:00-24:00'], wed: ['17:00-24:00'], thu: ['17:00-24:00'] }
-      },
-      {
-        id: 'r049',
-        name: 'Muchness酪上號',
-        category: '早午餐餐廳',
-        price: '$',
-        lat: 22.6272,
-        lng: 120.3065,
-        address: '高雄市新興區中正三路73號',
-        hours: { tue: ['07:30-14:00'], wed: ['07:30-14:00'], thu: ['07:30-14:00'] }
-      },
-      {
-        id: 'r050',
-        name: 'Gelatail 五滴 義式冰淇淋',
-        category: '冰淇淋店',
-        price: '$',
-        lat: 22.6248,
-        lng: 120.3045,
-        address: '高雄市新興區仁愛一街102號',
-        hours: { tue: null, wed: ['13:00-20:00'], thu: ['13:00-20:00'] }
-      },
-      {
-        id: 'r051',
-        name: '阿能哥腿庫肉燥專賣',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6242,
-        lng: 120.3268,
-        address: '高雄市苓雅區三多二路215號',
-        hours: { tue: ['10:30-20:00'], wed: ['10:30-20:00'], thu: ['10:30-20:00'] }
-      },
-      {
-        id: 'r052',
-        name: '神采飛揚KTV',
-        category: '卡拉OK',
-        price: '$$',
-        lat: 22.6215,
-        lng: 120.3025,
-        address: '高雄市新興區五福二路212號',
-        hours: { tue: ['00:00-23:59'], wed: ['00:00-23:59'], thu: ['00:00-23:59'] }
-      },
-      {
-        id: 'r053',
-        name: '大川食堂料理',
-        category: '日式餐廳',
-        price: '$$',
-        lat: 22.6275,
-        lng: 120.3125,
-        address: '高雄市苓雅區五福一路149號',
-        hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] }
-      },
-      {
-        id: 'r054',
-        name: '顏記豆莊',
-        category: '早餐餐廳',
-        price: '$',
-        lat: 22.6425,
-        lng: 120.3185,
-        address: '高雄市三民區建工路620號',
-        hours: { tue: ['05:30-11:30'], wed: ['05:30-11:30'], thu: ['05:30-11:30'] }
-      },
-      {
-        id: 'r055',
-        name: '迷因炸雞MEME CHK',
-        category: '炸雞店',
-        price: '$',
-        lat: 22.6228,
-        lng: 120.3038,
-        address: '高雄市新興區玉竹一街17巷16號',
-        hours: { tue: ['15:00-22:30'], wed: ['15:00-22:30'], thu: ['15:00-22:30'] }
-      },
-      {
-        id: 'r056',
-        name: '眷戀食堂',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6815,
-        lng: 120.2895,
-        address: '高雄市左營區左營大路388號',
-        hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r057',
-        name: '漉滴滴-茶中黃金專門店',
-        category: '飲料店',
-        price: '$',
-        lat: 22.6625,
-        lng: 120.3082,
-        address: '高雄市左營區自由二路303號',
-        hours: { tue: ['10:00-22:00'], wed: ['10:00-22:00'], thu: ['10:00-22:00'] }
-      },
-      {
-        id: 'r058',
-        name: '瑞園食堂',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6052,
-        lng: 120.3245,
-        address: '高雄市前鎮區瑞隆路518號',
-        hours: { tue: ['11:00-14:00', '17:00-20:30'], wed: ['11:00-14:00', '17:00-20:30'], thu: ['11:00-14:00', '17:00-20:30'] }
-      },
-      {
-        id: 'r059',
-        name: '上竹林食草館',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6428,
-        lng: 120.3125,
-        address: '高雄市三民區熱河一街355號',
-        hours: { tue: ['11:00-14:00', '17:00-21:00'], wed: ['11:00-14:00', '17:00-21:00'], thu: ['11:00-14:00', '17:00-21:00'] }
-      },
-      {
-        id: 'r060',
-        name: '上竹林食草館(文山店)',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6385,
-        lng: 120.3512,
-        address: '高雄市鳳山區文衡路502號',
-        hours: { tue: ['11:00-14:00', '17:00-21:00'], wed: ['11:00-14:00', '17:00-21:00'], thu: ['11:00-14:00', '17:00-21:00'] }
-      },
-      {
-        id: 'r061',
-        name: '小上海香酥雞-義華店',
-        category: '炸物店',
-        price: '$',
-        lat: 22.6412,
-        lng: 120.3325,
-        address: '高雄市三民區義華路368號',
-        hours: { tue: ['15:00-23:00'], wed: ['15:00-23:00'], thu: ['15:00-23:00'] }
-      },
-      {
-        id: 'r062',
-        name: '旺舍日式涮涮鍋',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6622,
-        lng: 120.3055,
-        address: '高雄市左營區明誠二路366號',
-        hours: { tue: ['11:30-14:30', '17:30-22:00'], wed: ['11:30-14:30', '17:30-22:00'], thu: ['11:30-14:30', '17:30-22:00'] }
-      },
-      {
-        id: 'r063',
-        name: '鰻心丼',
-        category: '日式餐廳',
-        price: '$$',
-        lat: 22.6255,
-        lng: 120.3048,
-        address: '高雄市新興區仁愛一街120號',
-        hours: { tue: ['11:30-14:00', '17:30-20:30'], wed: ['11:30-14:00', '17:30-20:30'], thu: ['11:30-14:00', '17:30-20:30'] }
-      },
-      {
-        id: 'r064',
-        name: '麥尼漢堡店',
-        category: '早午餐餐廳',
-        price: '$',
-        lat: 22.6292,
-        lng: 120.3182,
-        address: '高雄市苓雅區中正二路56巷8號',
-        hours: { tue: ['06:30-13:30'], wed: ['06:30-13:30'], thu: ['06:30-13:30'] }
-      },
-      {
-        id: 'r065',
-        name: '鼎盛號-三民店',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6422,
-        lng: 120.3118,
-        address: '高雄市三民區熱河一街321號',
-        hours: { tue: ['11:00-20:30'], wed: ['11:00-20:30'], thu: ['11:00-20:30'] }
-      },
-      {
-        id: 'r066',
-        name: '鑫泓記燒臘',
-        category: '燒臘店',
-        price: '$',
-        lat: 22.6585,
-        lng: 120.3068,
-        address: '高雄市左營區自由二路142號',
-        hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r067',
-        name: '廣東汕頭味味香牛羊豬肉爐',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6248,
-        lng: 120.2835,
-        address: '高雄市鹽埕區富野路79號',
-        hours: { tue: ['11:00-14:00', '17:00-23:30'], wed: ['11:00-14:00', '17:00-23:30'], thu: ['11:00-14:00', '17:00-23:30'] }
-      },
-      {
-        id: 'r068',
-        name: '窩裡藏電影咖啡小酒館',
-        category: '餐酒館',
-        price: '$$',
-        lat: 22.6225,
-        lng: 120.3045,
-        address: '高雄市新興區仁智街237號',
-        hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] }
-      },
-      {
-        id: 'r069',
-        name: '潮台菜(衛武營店)',
-        category: '台灣餐廳',
-        price: '$$',
-        lat: 22.6205,
-        lng: 120.3425,
-        address: '高雄市鳳山區三多一路1號3樓',
-        hours: { tue: ['11:30-14:30', '17:30-21:30'], wed: ['11:30-14:30', '17:30-21:30'], thu: ['11:30-14:30', '17:30-21:30'] }
-      },
-      {
-        id: 'r070',
-        name: '廣東仁記燒臘',
-        category: '燒臘店',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.3185,
-        address: '高雄市苓雅區青年一路4-2號',
-        hours: { tue: ['11:00-14:00', '17:00-19:30'], wed: ['11:00-14:00', '17:00-19:30'], thu: ['11:00-14:00', '17:00-19:30'] }
-      },
-      {
-        id: 'r071',
-        name: '阿亮香雞排(旗津中洲店)',
-        category: '炸物店',
-        price: '$',
-        lat: 22.5835,
-        lng: 120.2965,
-        address: '高雄市旗津區中洲二路246號',
-        hours: { tue: ['15:00-22:30'], wed: ['15:00-22:30'], thu: ['15:00-22:30'] }
-      },
-      {
-        id: 'r072',
-        name: '椪嫂蕃薯椪(攤車)',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6115,
-        lng: 120.2688,
-        address: '高雄市旗津區通山路40號前',
-        hours: { tue: ['13:30-18:00'], wed: ['13:30-18:00'], thu: ['13:30-18:00'] }
-      },
-      {
-        id: 'r073',
-        name: '中洲蔥肉餅',
-        category: '小吃店',
-        price: '$',
-        lat: 22.5842,
-        lng: 120.2968,
-        address: '高雄市旗津區中洲二路268號',
-        hours: { tue: ['14:00-18:30'], wed: ['14:00-18:30'], thu: ['14:00-18:30'] }
-      },
-      {
-        id: 'r074',
-        name: '金聖春海產',
-        category: '海鮮餐廳',
-        price: '$$',
-        lat: 22.5828,
-        lng: 120.2975,
-        address: '高雄市旗津區中洲巷68-22號',
-        hours: { tue: ['11:00-14:30', '17:00-21:00'], wed: ['11:00-14:30', '17:00-21:00'], thu: ['11:00-14:30', '17:00-21:00'] }
-      },
-      {
-        id: 'r075',
-        name: '旗津不一樣赤肉羹(創始店)',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6122,
-        lng: 120.2695,
-        address: '高雄市旗津區廟前路56號',
-        hours: { tue: ['10:00-19:30'], wed: ['10:00-19:30'], thu: ['10:00-19:30'] }
-      },
-      {
-        id: 'r076',
-        name: '正牌白糖粿',
-        category: '甜品店',
-        price: '$',
-        lat: 22.6162,
-        lng: 120.2988,
-        address: '高雄市苓雅區自強三路與興中二路口',
-        hours: { tue: ['13:30-21:30'], wed: ['13:30-21:30'], thu: ['13:30-21:30'] }
-      },
-      {
-        id: 'r077',
-        name: '阿婆彈珠汽水綜合茶',
-        category: '飲料店',
-        price: '$',
-        lat: 22.6252,
-        lng: 120.2854,
-        address: '高雄市鹽埕區大勇路131號',
-        hours: { tue: ['12:00-21:00'], wed: ['12:00-21:00'], thu: ['12:00-21:00'] }
-      },
-      {
-        id: 'r078',
-        name: '港園牛肉麵-鹽埕總店',
-        category: '牛肉麵店',
-        price: '$',
-        lat: 22.6228,
-        lng: 120.2872,
-        address: '高雄市鹽埕區大成街55號',
-        hours: { tue: ['10:30-20:00'], wed: ['10:30-20:00'], thu: ['10:30-20:00'] }
-      },
-      {
-        id: 'r079',
-        name: '老王壽司',
-        category: '壽司店',
-        price: '$',
-        lat: 22.6226,
-        lng: 120.2862,
-        address: '高雄市鹽埕區必忠街51號',
-        hours: { tue: ['17:00-23:00'], wed: ['17:00-23:00'], thu: ['17:00-23:00'] }
-      },
-      {
-        id: 'r080',
-        name: '阿凡沙茶麻醬麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6265,
-        lng: 120.2838,
-        address: '高雄市鹽埕區七賢三路152號',
-        hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] }
-      },
-      {
-        id: 'r081',
-        name: '尚芳𩵚魠魚焿',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6251,
-        lng: 120.2836,
-        address: '高雄市鹽埕區富野路72號',
-        hours: { tue: ['08:00-19:00'], wed: ['08:00-19:00'], thu: ['08:00-19:00'] }
-      },
-      {
-        id: 'r082',
-        name: '天天沙茶火鍋',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6262,
-        lng: 120.2832,
-        address: '高雄市鹽埕區七賢三路240號',
-        hours: { tue: ['11:30-14:00', '17:00-23:30'], wed: ['11:30-14:00', '17:00-23:30'], thu: ['11:30-14:00', '17:00-23:30'] }
-      },
-      {
-        id: 'r083',
-        name: '廣東汕頭勝味牛肉店',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6224,
-        lng: 120.2882,
-        address: '高雄市鹽埕區七賢三路65號',
-        hours: { tue: ['11:00-14:00', '17:00-23:30'], wed: ['11:00-14:00', '17:00-23:30'], thu: ['11:00-14:00', '17:00-23:30'] }
-      },
-      {
-        id: 'r084',
-        name: '知味村溫洲大餛飩',
-        category: '麵店',
-        price: '$',
-        lat: 22.6256,
-        lng: 120.2852,
-        address: '高雄市鹽埕區大仁路161號',
-        hours: { tue: ['10:30-20:30'], wed: ['10:30-20:30'], thu: ['10:30-20:30'] }
-      },
-      {
-        id: 'r085',
-        name: '西嶼外垵澎湖麵食館',
-        category: '麵店',
-        price: '$',
-        lat: 22.6338,
-        lng: 120.3085,
-        address: '高雄市新興區七賢一路293號',
-        hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] }
-      },
-      {
-        id: 'r086',
-        name: '喫茶·鳩谷',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6322,
-        lng: 120.3248,
-        address: '高雄市苓雅區正義路3巷10號',
-        hours: { tue: ['13:00-19:00'], wed: null, thu: ['13:00-19:00'] }
-      },
-      {
-        id: 'r087',
-        name: '章三韓式居酒屋 - 高雄1號店',
-        category: '韓式餐廳',
-        price: '$$',
-        lat: 22.6238,
-        lng: 120.3035,
-        address: '高雄市新興區新田路122號',
-        hours: { tue: ['17:30-01:00'], wed: ['17:30-01:00'], thu: ['17:30-01:00'] }
-      },
-      {
-        id: 'r088',
-        name: '勁請享用健康廚房-前金自強店',
-        category: '健康餐廳',
-        price: '$',
-        lat: 22.6245,
-        lng: 120.2948,
-        address: '高雄市前金區自強二路102號',
-        hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] }
-      },
-      {
-        id: 'r089',
-        name: '瑠美 Rumii patisserie和洋製菓',
-        category: '甜點店',
-        price: '$$',
-        lat: 22.6258,
-        lng: 120.3062,
-        address: '高雄市新興區林森一路146巷2號',
-        hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] }
-      },
-      {
-        id: 'r090',
-        name: '劉家牛肉麵',
-        category: '牛肉麵店',
-        price: '$',
-        lat: 22.6278,
-        lng: 120.2955,
-        address: '高雄市前金區自強二路58號',
-        hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] }
-      },
-      {
-        id: 'r091',
-        name: '芙崙手作甜點',
-        category: '甜點店',
-        price: '$$',
-        lat: 22.6345,
-        lng: 120.3112,
-        address: '高雄市新興區開封路112號',
-        hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] }
-      },
-      {
-        id: 'r092',
-        name: '一點酒意',
-        category: '餐酒館',
-        price: '$$',
-        lat: 22.6268,
-        lng: 120.3052,
-        address: '高雄市新興區中正三路98號',
-        hours: { tue: ['18:00-01:30'], wed: ['18:00-01:30'], thu: ['18:00-01:30'] }
-      },
-      {
-        id: 'r093',
-        name: '陽菓子甜點',
-        category: '甜點店',
-        price: '$$',
-        lat: 22.6315,
-        lng: 120.3145,
-        address: '高雄市新興區錦田路48號',
-        hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] }
-      },
-      {
-        id: 'r094',
-        name: 'PanNi 陪你餐館',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6262,
-        lng: 120.3072,
-        address: '高雄市新興區忠孝一路262號',
-        hours: { tue: ['09:30-16:30'], wed: ['09:30-16:30'], thu: ['09:30-16:30'] }
-      },
-      {
-        id: 'r095',
-        name: '禾屋·餐館',
-        category: '義大利麵餐廳',
-        price: '$$',
-        lat: 22.6335,
-        lng: 120.3135,
-        address: '高雄市新興區渤海街156號',
-        hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] }
-      },
-      {
-        id: 'r096',
-        name: '南豐魯肉飯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6168,
-        lng: 120.2985,
-        address: '高雄市苓雅區自強三路139號',
-        hours: { tue: ['09:00-23:30'], wed: ['09:00-23:30'], thu: ['09:00-23:30'] }
-      },
-      {
-        id: 'r097',
-        name: '清溪小吃部',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6175,
-        lng: 120.2982,
-        address: '高雄市苓雅區自強三路118號',
-        hours: { tue: ['11:00-19:30'], wed: ['11:00-19:30'], thu: ['11:00-19:30'] }
-      },
-      {
-        id: 'r098',
-        name: '郭家肉燥飯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6312,
-        lng: 120.3138,
-        address: '高雄市新興區錦田路39號',
-        hours: { tue: ['04:30-13:30'], wed: ['04:30-13:30'], thu: ['04:30-13:30'] }
-      },
-      {
-        id: 'r099',
-        name: '錦田肉燥飯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6332,
-        lng: 120.3132,
-        address: '高雄市新興區渤海街102號',
-        hours: { tue: ['05:30-13:30'], wed: ['05:30-13:30'], thu: ['05:30-13:30'] }
-      },
-      {
-        id: 'r100',
-        name: '柴山刀削麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.2735,
-        address: '高雄市鼓山區鼓山一路53-3號',
-        hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r101',
-        name: '回春青草茶',
-        category: '飲料店',
-        price: '$',
-        lat: 22.6262,
-        lng: 120.2856,
-        address: '高雄市鹽埕區新樂街149號',
-        hours: { tue: ['09:30-22:00'], wed: ['09:30-22:00'], thu: ['09:30-22:00'] }
-      },
-      {
-        id: 'r102',
-        name: '散步路徑 霜淇淋',
-        category: '冰淇淋店',
-        price: '$',
-        lat: 22.6625,
-        lng: 120.3018,
-        address: '高雄市左營區新莊仔路546巷4號',
-        hours: { tue: ['13:00-21:00'], wed: ['13:00-21:00'], thu: ['13:00-21:00'] }
-      },
-      {
-        id: 'r103',
-        name: '春麥商行CHUN MAI',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6328,
-        lng: 120.3122,
-        address: '高雄市新興區中東街298號',
-        hours: { tue: ['09:00-16:00'], wed: ['09:00-16:00'], thu: ['09:00-16:00'] }
-      },
-      {
-        id: 'r104',
-        name: '小妃姬塩酥雞',
-        category: '炸物店',
-        price: '$',
-        lat: 22.6212,
-        lng: 120.3055,
-        address: '高雄市新興區新田路85號',
-        hours: { tue: ['17:00-01:00'], wed: ['17:00-01:00'], thu: ['17:00-01:00'] }
-      },
-      {
-        id: 'r105',
-        name: '高雄忠呈溫州大餛飩',
-        category: '麵店',
-        price: '$',
-        lat: 22.6318,
-        lng: 120.3155,
-        address: '高雄市新興區民族二路68號',
-        hours: { tue: ['10:30-20:30'], wed: ['10:30-20:30'], thu: ['10:30-20:30'] }
-      },
-      {
-        id: 'r106',
-        name: '奉旨嚐點',
-        category: '甜點店',
-        price: '$',
-        lat: 22.6315,
-        lng: 120.2995,
-        address: '高雄市新興區六合二路108號',
-        hours: { tue: ['15:00-23:00'], wed: ['15:00-23:00'], thu: ['15:00-23:00'] }
-      },
-      {
-        id: 'r107',
-        name: '九記 鹽埕食糖水',
-        category: '甜品店',
-        price: '$',
-        lat: 22.6248,
-        lng: 120.2858,
-        address: '高雄市鹽埕區鹽埕街36巷23號',
-        hours: { tue: ['14:00-22:00'], wed: ['14:00-22:00'], thu: ['14:00-22:00'] }
-      },
-      {
-        id: 'r108',
-        name: 'The Borage',
-        category: '餐酒館',
-        price: '$$$',
-        lat: 22.6245,
-        lng: 120.3038,
-        address: '高雄市新興區新田路116號',
-        hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] }
-      },
-      {
-        id: 'r109',
-        name: '五郎時食',
-        category: '日式餐廳',
-        price: '$$',
-        lat: 22.6685,
-        lng: 120.2995,
-        address: '高雄市左營區華夏路267號',
-        hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] }
-      },
-      {
-        id: 'r110',
-        name: '島語 高雄漢神店',
-        category: '自助餐廳',
-        price: '$$$',
-        lat: 22.6194,
-        lng: 120.2962,
-        address: '高雄市前金區成功一路266-1號8樓',
-        hours: { tue: ['11:30-14:00', '17:30-21:30'], wed: ['11:30-14:00', '17:30-21:30'], thu: ['11:30-14:00', '17:30-21:30'] }
-      },
-      {
-        id: 'r111',
-        name: 'Dí Coffee 迪咖啡｜左營巨蛋店',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6665,
-        lng: 120.3035,
-        address: '高雄市左營區立文路90號',
-        hours: { tue: ['09:00-18:00'], wed: ['09:00-18:00'], thu: ['09:00-18:00'] }
-      },
-      {
-        id: 'r112',
-        name: '冒煙的喬 林厝麵舖',
-        category: '麵店',
-        price: '$$',
-        lat: 22.6312,
-        lng: 120.3058,
-        address: '高雄市新興區忠孝一路208號',
-        hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] }
-      },
-      {
-        id: 'r113',
-        name: '海光大樹腳鮮炒坊',
-        category: '熱炒店',
-        price: '$$',
-        lat: 22.6715,
-        lng: 120.2955,
-        address: '高雄市左營區南大路4號',
-        hours: { tue: ['11:00-14:00', '17:00-21:00'], wed: ['11:00-14:00', '17:00-21:00'], thu: ['11:00-14:00', '17:00-21:00'] }
-      },
-      {
-        id: 'r114',
-        name: '前金肉燥飯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6285,
-        lng: 120.2952,
-        address: '高雄市前金區大同二路26號',
-        hours: { tue: ['07:00-18:00'], wed: ['07:00-18:00'], thu: ['07:00-18:00'] }
-      },
-      {
-        id: 'r115',
-        name: '滯漫',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6252,
-        lng: 120.2855,
-        address: '高雄市鹽埕區新樂街198-18號',
-        hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] }
-      },
-      {
-        id: 'r116',
-        name: 'Bar dip',
-        category: '酒吧',
-        price: '$$$',
-        lat: 22.6158,
-        lng: 120.2982,
-        address: '高雄市苓雅區苓雅二路53-4號',
-        hours: { tue: ['20:00-02:00'], wed: ['20:00-02:00'], thu: ['20:00-02:00'] }
-      },
-      {
-        id: 'r117',
-        name: 'gin mind',
-        category: '酒吧',
-        price: '$$$',
-        lat: 22.6222,
-        lng: 120.3048,
-        address: '高雄市新興區仁智街273號',
-        hours: { tue: ['20:00-02:00'], wed: ['20:00-02:00'], thu: ['20:00-02:00'] }
-      },
-      {
-        id: 'r118',
-        name: '渡鴉商行(Bar Raven)',
-        category: '酒吧',
-        price: '$$$',
-        lat: 22.6195,
-        lng: 120.2845,
-        address: '高雄市鹽埕區大義街2-2號',
-        hours: { tue: ['19:00-01:30'], wed: ['19:00-01:30'], thu: ['19:00-01:30'] }
-      },
-      {
-        id: 'r119',
-        name: '勝野町日式料理',
-        category: '日式餐廳',
-        price: '$$',
-        lat: 22.6615,
-        lng: 120.3052,
-        address: '高雄市左營區明誠二路398號',
-        hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] }
-      },
-      {
-        id: 'r120',
-        name: '華記餛飩麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6262,
-        lng: 120.2852,
-        address: '高雄市鹽埕區新樂街155號',
-        hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] }
-      },
-      {
-        id: 'r121',
-        name: '堀江麵店',
-        category: '麵店',
-        price: '$',
-        lat: 22.6225,
-        lng: 120.2848,
-        address: '高雄市鹽埕區必忠街223號',
-        hours: { tue: ['10:30-15:00'], wed: ['10:30-15:00'], thu: ['10:30-15:00'] }
-      },
-      {
-        id: 'r122',
-        name: '滿食屋汕頭陽春麵（原林森店）',
-        category: '麵店',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.3048,
-        address: '高雄市新興區林森一路142號',
-        hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] }
-      },
-      {
-        id: 'r123',
-        name: '福安陽春麵店',
-        category: '麵店',
-        price: '$',
-        lat: 22.6168,
-        lng: 120.3012,
-        address: '高雄市苓雅區苓雅二路24號',
-        hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] }
-      },
-      {
-        id: 'r124',
-        name: 'MOGU',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6335,
-        lng: 120.3128,
-        address: '高雄市新興區渤海街142號',
-        hours: { tue: ['09:30-16:30'], wed: ['09:30-16:30'], thu: ['09:30-16:30'] }
-      },
-      {
-        id: 'r125',
-        name: '之王咖哩印度餐廳',
-        category: '印度餐廳',
-        price: '$$',
-        lat: 22.6625,
-        lng: 120.3065,
-        address: '高雄市左營區自由二路218號',
-        hours: { tue: ['11:00-14:30', '17:00-21:30'], wed: ['11:00-14:30', '17:00-21:30'], thu: ['11:00-14:30', '17:00-21:30'] }
-      },
-      {
-        id: 'r126',
-        name: '阿英排骨飯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6254,
-        lng: 120.2838,
-        address: '高雄市鹽埕區富野路79-2號',
-        hours: { tue: ['10:30-20:45'], wed: ['10:30-20:45'], thu: ['10:30-20:45'] }
-      },
-      {
-        id: 'r127',
-        name: 'German Soul Kaohsiung 德意所',
-        category: '德國餐廳',
-        price: '$$',
-        lat: 22.6202,
-        lng: 120.2852,
-        address: '高雄市鹽埕區大義街2-3號',
-        hours: { tue: ['11:30-21:00'], wed: ['11:30-21:00'], thu: ['11:30-21:00'] }
-      },
-      {
-        id: 'r128',
-        name: '阿財新鮮切仔担',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6248,
-        lng: 120.2856,
-        address: '高雄市鹽埕區鹽埕街36號',
-        hours: { tue: ['17:00-23:30'], wed: ['17:00-23:30'], thu: ['17:00-23:30'] }
-      },
-      {
-        id: 'r129',
-        name: '御典茶',
-        category: '飲料店',
-        price: '$',
-        lat: 22.6215,
-        lng: 120.2738,
-        address: '高雄市鼓山區鼓元街40號',
-        hours: { tue: ['11:00-22:00'], wed: ['11:00-22:00'], thu: ['11:00-22:00'] }
-      },
-      {
-        id: 'r130',
-        name: '德民黃昏市場泰式涼拌青木瓜絲',
-        category: '泰式餐廳',
-        price: '$',
-        lat: 22.7245,
-        lng: 120.3012,
-        address: '高雄市楠梓區德民路977號',
-        hours: { tue: ['15:00-19:30'], wed: ['15:00-19:30'], thu: ['15:00-19:30'] }
-      },
-      {
-        id: 'r131',
-        name: '何老大手作蔬食',
-        category: '素食餐廳',
-        price: '$',
-        lat: 22.6288,
-        lng: 120.3152,
-        address: '高雄市新興區民族二路32號',
-        hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r132',
-        name: '阿男燒烤',
-        category: '燒烤店',
-        price: '$',
-        lat: 22.6238,
-        lng: 120.2842,
-        address: '高雄市鹽埕區七賢三路58號',
-        hours: { tue: ['18:00-00:30'], wed: ['18:00-00:30'], thu: ['18:00-00:30'] }
-      },
-      {
-        id: 'r133',
-        name: 'KAKU Curry',
-        category: '咖哩餐廳',
-        price: '$$',
-        lat: 22.6248,
-        lng: 120.3045,
-        address: '高雄市新興區仁愛一街108號',
-        hours: { tue: ['11:30-14:00', '17:30-20:30'], wed: ['11:30-14:00', '17:30-20:30'], thu: ['11:30-14:00', '17:30-20:30'] }
-      },
-      {
-        id: 'r134',
-        name: 'GA冰淇淋_La Glacerie Artisanale',
-        category: '冰淇淋店',
-        price: '$',
-        lat: 22.6212,
-        lng: 120.2858,
-        address: '高雄市鹽埕區大義街2-2號C8-1',
-        hours: { tue: ['13:00-19:30'], wed: ['13:00-19:30'], thu: ['13:00-19:30'] }
-      },
-      {
-        id: 'r135',
-        name: '永筵小館',
-        category: '台灣餐廳',
-        price: '$$',
-        lat: 22.6338,
-        lng: 120.3125,
-        address: '高雄市新興區成功一路528號',
-        hours: { tue: ['11:30-14:00', '17:30-20:30'], wed: ['11:30-14:00', '17:30-20:30'], thu: ['11:30-14:00', '17:30-20:30'] }
-      },
-      {
-        id: 'r136',
-        name: '初煦咖哩-高雄店 truedish curry takao',
-        category: '咖哩餐廳',
-        price: '$$',
-        lat: 22.6242,
-        lng: 120.3048,
-        address: '高雄市新興區仁智街232號',
-        hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] }
-      },
-      {
-        id: 'r137',
-        name: '開封 刨冰店',
-        category: '冰品店',
-        price: '$',
-        lat: 22.6348,
-        lng: 120.3115,
-        address: '高雄市新興區開封路130號',
-        hours: { tue: ['12:00-21:30'], wed: ['12:00-21:30'], thu: ['12:00-21:30'] }
-      },
-      {
-        id: 'r138',
-        name: '迪記法式豬舌飯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6238,
-        lng: 120.2854,
-        address: '高雄市鹽埕區鹽埕街36號',
-        hours: { tue: ['11:00-14:30', '17:00-20:00'], wed: ['11:00-14:30', '17:00-20:00'], thu: ['11:00-14:30', '17:00-20:00'] }
-      },
-      {
-        id: 'r139',
-        name: '越素蔬食Vietnam Vegan',
-        category: '素食餐廳',
-        price: '$',
-        lat: 22.6335,
-        lng: 120.3118,
-        address: '高雄市新興區開封路88號',
-        hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r140',
-        name: '湖東牛肉館',
-        category: '火鍋餐廳',
-        price: '$$$',
-        lat: 22.8832,
-        lng: 120.2315,
-        address: '高雄市湖內區中山路一段107號',
-        hours: { tue: ['07:00-14:00', '17:00-21:30'], wed: ['07:00-14:00', '17:00-21:30'], thu: ['07:00-14:00', '17:00-21:30'] }
-      },
-      {
-        id: 'r141',
-        name: '日本飯糰專賣店おら家',
-        category: '日式餐廳',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.3052,
-        address: '高雄市新興區林森一路158號',
-        hours: { tue: ['07:30-14:30'], wed: ['07:30-14:30'], thu: ['07:30-14:30'] }
-      },
-      {
-        id: 'r142',
-        name: '厚得福湯包麵食專賣店',
-        category: '餃子店',
-        price: '$',
-        lat: 22.6162,
-        lng: 120.2988,
-        address: '高雄市苓雅區自強三路156號',
-        hours: { tue: ['11:00-21:00'], wed: ['11:00-21:00'], thu: ['11:00-21:00'] }
-      },
-      {
-        id: 'r143',
-        name: '老陳原汁牛肉麵～鳥松',
-        category: '牛肉麵店',
-        price: '$',
-        lat: 22.6585,
-        lng: 120.3625,
-        address: '高雄市鳥松區中正路142號',
-        hours: { tue: ['11:00-14:30', '17:00-20:00'], wed: ['11:00-14:30', '17:00-20:00'], thu: ['11:00-14:30', '17:00-20:00'] }
-      },
-      {
-        id: 'r144',
-        name: '鹽水意麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6252,
-        lng: 120.2854,
-        address: '高雄市鹽埕區大仁路152號',
-        hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] }
-      },
-      {
-        id: 'r145',
-        name: '春福 Chhun Hok Café',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6248,
-        lng: 120.2848,
-        address: '高雄市鹽埕區新樂街117號',
-        hours: { tue: ['11:00-18:00'], wed: ['11:00-18:00'], thu: ['11:00-18:00'] }
-      },
-      {
-        id: 'r146',
-        name: '老江紅茶牛奶-南台總店',
-        category: '早餐餐廳',
-        price: '$',
-        lat: 22.6322,
-        lng: 120.2995,
-        address: '高雄市新興區南台路51號',
-        hours: { tue: ['00:00-23:59'], wed: ['00:00-23:59'], thu: ['00:00-23:59'] }
-      },
-      {
-        id: 'r147',
-        name: '大溝頂虱目魚米粉湯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6255,
-        lng: 120.2852,
-        address: '高雄市鹽埕區新樂街198-38號',
-        hours: { tue: ['05:30-13:30'], wed: ['05:30-13:30'], thu: ['05:30-13:30'] }
-      },
-      {
-        id: 'r148',
-        name: '黃鵲食料研製所',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6325,
-        lng: 120.3118,
-        address: '高雄市新興區中東街282號',
-        hours: { tue: ['09:00-16:00'], wed: ['09:00-16:00'], thu: ['09:00-16:00'] }
-      },
-      {
-        id: 'r149',
-        name: '巴堂蜂蜜蛋糕',
-        category: '糕餅店',
-        price: '$$',
-        lat: 22.6248,
-        lng: 120.2848,
-        address: '高雄市鹽埕區大勇路127號',
-        hours: { tue: ['09:00-21:30'], wed: ['09:00-21:30'], thu: ['09:00-21:30'] }
-      },
-      {
-        id: 'r150',
-        name: '六姐傳統飯糰特製蛋餅專賣店',
-        category: '早餐餐廳',
-        price: '$',
-        lat: 22.6288,
-        lng: 120.3235,
-        address: '高雄市苓雅區大順三路286號',
-        hours: { tue: ['05:30-11:00'], wed: ['05:30-11:00'], thu: ['05:30-11:00'] }
-      },
-      {
-        id: 'r151',
-        name: '君腿庫飯',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.2855,
-        address: '高雄市鹽埕區大勇路119號',
-        hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] }
-      },
-      {
-        id: 'r152',
-        name: '蕃薯仔鹽酥雞總店',
-        category: '炸物店',
-        price: '$',
-        lat: 22.6242,
-        lng: 120.2842,
-        address: '高雄市鹽埕區七賢三路106號',
-        hours: { tue: ['16:00-23:30'], wed: ['16:00-23:30'], thu: ['16:00-23:30'] }
-      },
-      {
-        id: 'r153',
-        name: '雪国魚沼',
-        category: '日式餐廳',
-        price: '$$$',
-        lat: 22.6558,
-        lng: 120.2912,
-        address: '高雄市鼓山區美術東五路120號',
-        hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] }
-      },
-      {
-        id: 'r154',
-        name: '大爺溫體牛肉火鍋',
-        category: '火鍋餐廳',
-        price: '$$$',
-        lat: 22.6252,
-        lng: 120.3055,
-        address: '高雄市新興區忠孝一路156號',
-        hours: { tue: ['17:00-01:00'], wed: ['17:00-01:00'], thu: ['17:00-01:00'] }
-      },
-      {
-        id: 'r155',
-        name: '滿湯麵食',
-        category: '麵店',
-        price: '$',
-        lat: 22.6318,
-        lng: 120.3082,
-        address: '高雄市新興區復橫一路112號',
-        hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r156',
-        name: 'GIEN JIA 挑食',
-        category: '餐酒館',
-        price: '$$$',
-        lat: 22.6285,
-        lng: 120.2975,
-        address: '高雄市前金區中正四路80號',
-        hours: { tue: ['11:30-14:30', '17:30-22:30'], wed: ['11:30-14:30', '17:30-22:30'], thu: ['11:30-14:30', '17:30-22:30'] }
-      },
-      {
-        id: 'r157',
-        name: '帕狄尼諾 義大利廚房',
-        category: '義式餐廳',
-        price: '$$$',
-        lat: 22.6582,
-        lng: 120.3125,
-        address: '高雄市三民區大裕路251號',
-        hours: { tue: ['11:30-14:30', '17:30-21:30'], wed: ['11:30-14:30', '17:30-21:30'], thu: ['11:30-14:30', '17:30-21:30'] }
-      },
-      {
-        id: 'r158',
-        name: 'Viva La Pasta 小樂食義麵坊',
-        category: '義大利麵餐廳',
-        price: '$$',
-        lat: 22.6248,
-        lng: 120.3042,
-        address: '高雄市新興區仁智街222號',
-        hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] }
-      },
-      {
-        id: 'r159',
-        name: 'Newly',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6245,
-        lng: 120.3048,
-        address: '高雄市新興區新田路99號',
-        hours: { tue: ['09:30-17:00'], wed: ['09:30-17:00'], thu: ['09:30-17:00'] }
-      },
-      {
-        id: 'r160',
-        name: '喬的義百種料理',
-        category: '義大利麵餐廳',
-        price: '$$',
-        lat: 22.6235,
-        lng: 120.3038,
-        address: '高雄市新興區新田路112號',
-        hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] }
-      },
-      {
-        id: 'r161',
-        name: '小酌 FEWdrink',
-        category: '餐酒館',
-        price: '$$',
-        lat: 22.6242,
-        lng: 120.3052,
-        address: '高雄市新興區仁智街235號',
-        hours: { tue: ['18:00-01:30'], wed: ['18:00-01:30'], thu: ['18:00-01:30'] }
-      },
-      {
-        id: 'r162',
-        name: 'DiTRIPPA 豬肚小餐館',
-        category: '義式餐廳',
-        price: '$$$',
-        lat: 22.6248,
-        lng: 120.3038,
-        address: '高雄市新興區林森一路146巷16號',
-        hours: { tue: ['18:00-22:30'], wed: ['18:00-22:30'], thu: ['18:00-22:30'] }
-      },
-      {
-        id: 'r163',
-        name: '昇WARM',
-        category: '餐酒館',
-        price: '$$',
-        lat: 22.6238,
-        lng: 120.3045,
-        address: '高雄市新興區仁智街246號',
-        hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] }
-      },
-      {
-        id: 'r164',
-        name: '露西生活廚坊',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6318,
-        lng: 120.3125,
-        address: '高雄市新興區錦田路56號',
-        hours: { tue: ['09:00-16:00'], wed: ['09:00-16:00'], thu: ['09:00-16:00'] }
-      },
-      {
-        id: 'r165',
-        name: '二木咖啡 FUTAGI COFFEE ROASTER',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6335,
-        lng: 120.3112,
-        address: '高雄市新興區開封路118號',
-        hours: { tue: ['09:00-18:00'], wed: ['09:00-18:00'], thu: ['09:00-18:00'] }
-      },
-      {
-        id: 'r166',
-        name: '二木咖啡·夜間部',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6335,
-        lng: 120.3112,
-        address: '高雄市新興區開封路118號',
-        hours: { tue: ['19:00-00:30'], wed: ['19:00-00:30'], thu: ['19:00-00:30'] }
-      },
-      {
-        id: 'r167',
-        name: '沁玥食堂',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6285,
-        lng: 120.3128,
-        address: '高雄市新興區中正二路192號',
-        hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] }
-      },
-      {
-        id: 'r168',
-        name: '泰灣泰式料理',
-        category: '泰式餐廳',
-        price: '$$',
-        lat: 22.6252,
-        lng: 120.3058,
-        address: '高雄市新興區忠孝一路168號',
-        hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] }
-      },
-      {
-        id: 'r169',
-        name: '若生靜巷咖啡',
-        category: '咖啡廳',
-        price: '$$',
-        lat: 22.6152,
-        lng: 120.3145,
-        address: '高雄市前鎮區桂林街58巷8號',
-        hours: { tue: ['10:00-18:00'], wed: ['10:00-18:00'], thu: ['10:00-18:00'] }
-      },
-      {
-        id: 'r170',
-        name: '老新台菜 十全店',
-        category: '台灣餐廳',
-        price: '$$$',
-        lat: 22.6465,
-        lng: 120.3065,
-        address: '高雄市三民區十全三路265號',
-        hours: { tue: ['11:30-14:00', '17:30-21:30'], wed: ['11:30-14:00', '17:30-21:30'], thu: ['11:30-14:00', '17:30-21:30'] }
-      },
-      {
-        id: 'r171',
-        name: '北港蔡三代筒仔米糕',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6265,
-        lng: 120.2838,
-        address: '高雄市鹽埕區河西路167號',
-        hours: { tue: ['13:30-21:30'], wed: null, thu: ['13:30-21:30'] }
-      },
-      {
-        id: 'r172',
-        name: '無聲的所在',
-        category: '餐酒館',
-        price: '$$',
-        lat: 22.6258,
-        lng: 120.2852,
-        address: '高雄市鹽埕區新樂街198-18號',
-        hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] }
-      },
-      {
-        id: 'r173',
-        name: '藕家飲品',
-        category: '飲料店',
-        price: '$',
-        lat: 22.6252,
-        lng: 120.2855,
-        address: '高雄市鹽埕區大勇路87號',
-        hours: { tue: ['10:30-21:00'], wed: ['10:30-21:00'], thu: ['10:30-21:00'] }
-      },
-      {
-        id: 'r174',
-        name: '天池冬瓜茶',
-        category: '飲料店',
-        price: '$',
-        lat: 22.6256,
-        lng: 120.2854,
-        address: '高雄市鹽埕區新樂街113號',
-        hours: { tue: ['09:30-22:00'], wed: ['09:30-22:00'], thu: ['09:30-22:00'] }
-      },
-      {
-        id: 'r175',
-        name: '肉粽泰Tai',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6248,
-        lng: 120.2858,
-        address: '高雄市鹽埕區鹽埕街36號',
-        hours: { tue: ['07:00-18:00'], wed: ['07:00-18:00'], thu: ['07:00-18:00'] }
-      },
-      {
-        id: 'r176',
-        name: '阿財雞絲麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6255,
-        lng: 120.2845,
-        address: '高雄市鹽埕區壽星街11號',
-        hours: { tue: ['14:00-22:30'], wed: ['14:00-22:30'], thu: ['14:00-22:30'] }
-      },
-      {
-        id: 'r177',
-        name: '東美',
-        category: '冰品店',
-        price: '$',
-        lat: 22.6245,
-        lng: 120.2848,
-        address: '高雄市鹽埕區七賢三路118號',
-        hours: { tue: ['11:00-21:00'], wed: ['11:00-21:00'], thu: ['11:00-21:00'] }
-      },
-      {
-        id: 'r178',
-        name: '一等一咖啡茶飲',
-        category: '飲料店',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.2852,
-        address: '高雄市鹽埕區大仁路148號',
-        hours: { tue: ['09:00-21:00'], wed: ['09:00-21:00'], thu: ['09:00-21:00'] }
-      },
-      {
-        id: 'r179',
-        name: '美濃吳記牛肉麵',
-        category: '牛肉麵店',
-        price: '$',
-        lat: 22.6328,
-        lng: 120.3125,
-        address: '高雄市新興區民族二路92號',
-        hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] }
-      },
-      {
-        id: 'r180',
-        name: '領鮮湯翅',
-        category: '炸物店',
-        price: '$',
-        lat: 22.6315,
-        lng: 120.3005,
-        address: '高雄市新興區六合二路88號',
-        hours: { tue: ['15:30-23:30'], wed: ['15:30-23:30'], thu: ['15:30-23:30'] }
-      },
-      {
-        id: 'r181',
-        name: '梁食富 -大立店 精品A館b1',
-        category: '台灣餐廳',
-        price: '$$',
-        lat: 22.6218,
-        lng: 120.2988,
-        address: '高雄市前金區五福三路57號B1',
-        hours: { tue: ['11:00-21:30'], wed: ['11:00-21:30'], thu: ['11:00-21:30'] }
-      },
-      {
-        id: 'r182',
-        name: 'NIBBON',
-        category: '法式餐廳',
-        price: '$$$',
-        lat: 22.6565,
-        lng: 120.2935,
-        address: '高雄市鼓山區龍水二路9號',
-        hours: { tue: ['18:00-22:30'], wed: ['18:00-22:30'], thu: ['18:00-22:30'] }
-      },
-      {
-        id: 'r183',
-        name: '聚客堂',
-        category: '台灣餐廳',
-        price: '$$',
-        lat: 22.6258,
-        lng: 120.3065,
-        address: '高雄市新興區忠孝一路182號',
-        hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] }
-      },
-      {
-        id: 'r184',
-        name: '貝佛街餐酒坊 Belfort Bistro',
-        category: '餐酒館',
-        price: '$$$',
-        lat: 22.6275,
-        lng: 120.2968,
-        address: '高雄市前金區前金二街83號',
-        hours: { tue: ['11:30-14:30', '17:30-22:00'], wed: ['11:30-14:30', '17:30-22:00'], thu: ['11:30-14:30', '17:30-22:00'] }
-      },
-      {
-        id: 'r185',
-        name: '弘記肉燥飯舖',
-        category: '台灣餐廳',
-        price: '$',
-        lat: 22.6652,
-        lng: 120.3055,
-        address: '高雄市左營區立文路96號',
-        hours: { tue: ['11:30-14:30', '17:00-20:30'], wed: ['11:30-14:30', '17:00-20:30'], thu: ['11:30-14:30', '17:00-20:30'] }
-      },
-      {
-        id: 'r186',
-        name: '六盛和菓屋 吉林店',
-        category: '糕餅店',
-        price: '$',
-        lat: 22.6435,
-        lng: 120.3082,
-        address: '高雄市三民區吉林街132號',
-        hours: { tue: ['11:00-21:00'], wed: ['11:00-21:00'], thu: ['11:00-21:00'] }
-      },
-      {
-        id: 'r187',
-        name: '小冬家',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6248,
-        lng: 120.3052,
-        address: '高雄市新興區仁愛一街136號',
-        hours: { tue: ['09:30-16:30'], wed: ['09:30-16:30'], thu: ['09:30-16:30'] }
-      },
-      {
-        id: 'r188',
-        name: '九記食糖水',
-        category: '甜品店',
-        price: '$',
-        lat: 22.6252,
-        lng: 120.3045,
-        address: '高雄市新興區林森一路152號',
-        hours: { tue: ['14:00-22:30'], wed: ['14:00-22:30'], thu: ['14:00-22:30'] }
-      },
-      {
-        id: 'r189',
-        name: '劉家酸白菜火鍋(高雄中山店)',
-        category: '火鍋餐廳',
-        price: '$$',
-        lat: 22.6135,
-        lng: 120.3038,
-        address: '高雄市前鎮區中山二路258號',
-        hours: { tue: ['11:00-22:30'], wed: ['11:00-22:30'], thu: ['11:00-22:30'] }
-      },
-      {
-        id: 'r190',
-        name: '丸叄食伍',
-        category: '早午餐餐廳',
-        price: '$$',
-        lat: 22.6328,
-        lng: 120.3135,
-        address: '高雄市新興區渤海街152號',
-        hours: { tue: ['09:00-16:30'], wed: ['09:00-16:30'], thu: ['09:00-16:30'] }
-      },
-      {
-        id: 'r191',
-        name: '萬.鍋燒',
-        category: '麵店',
-        price: '$',
-        lat: 22.6245,
-        lng: 120.2852,
-        address: '高雄市鹽埕區大仁路142號',
-        hours: { tue: ['11:00-20:30'], wed: ['11:00-20:30'], thu: ['11:00-20:30'] }
-      },
-      {
-        id: 'r192',
-        name: '不二緻果(高雄不二家)',
-        category: '糕餅店',
-        price: '$$',
-        lat: 22.6312,
-        lng: 120.3008,
-        address: '高雄市新興區中正四路31號',
-        hours: { tue: ['08:30-21:30'], wed: ['08:30-21:30'], thu: ['08:30-21:30'] }
-      },
-      {
-        id: 'r193',
-        name: '新大港大腸香腸',
-        category: '小吃店',
-        price: '$',
-        lat: 22.6485,
-        lng: 120.3125,
-        address: '高雄市三民區十全一路52號',
-        hours: { tue: ['14:00-19:30'], wed: ['14:00-19:30'], thu: ['14:00-19:30'] }
-      },
-      {
-        id: 'r194',
-        name: '汕頭陽春麵',
-        category: '麵店',
-        price: '$',
-        lat: 22.6258,
-        lng: 120.3048,
-        address: '高雄市新興區林森一路142號',
-        hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] }
-      },
-      {
-        id: 'r195',
-        name: '戴家豆漿店',
-        category: '早餐餐廳',
-        price: '$',
-        lat: 22.6185,
-        lng: 120.2995,
-        address: '高雄市苓雅區自強三路106號',
-        hours: { tue: ['05:30-11:30'], wed: ['05:30-11:30'], thu: ['05:30-11:30'] }
-      }
+      { id: 'r001', name: '三民周豆漿攤', category: '早餐餐廳', price: '$', lat: 22.6335, lng: 120.2952, address: '高雄市三民區三民街65號', hours: { tue: ['03:30-11:00'], wed: ['03:30-11:00'], thu: ['03:30-11:00'] } },
+      { id: 'r002', name: '吳媽早午餐(豆皮蛋餅)', category: '早午餐餐廳', price: '$', lat: 22.6295, lng: 120.2981, address: '高雄市新興區自立橫路27號', hours: { tue: ['08:00-13:30'], wed: ['08:00-13:30'], thu: ['08:00-13:30'] } },
+      { id: 'r003', name: '食為先', category: '牛肉麵店', price: '$', lat: 22.8998, lng: 120.5412, address: '高雄市美濃區泰安路111號', hours: { tue: ['08:00-19:00'], wed: ['08:00-19:00'], thu: ['08:00-19:00'] } },
+      { id: 'r004', name: '武廟大川現烤蛋糕', category: '糕餅店', price: '$', lat: 22.6318, lng: 120.3264, address: '高雄市苓雅區武廟路127號', hours: { tue: ['09:00-21:00'], wed: ['09:00-21:00'], thu: ['09:00-21:00'] } },
+      { id: 'r005', name: '獨食壽喜燒', category: '壽喜燒餐廳', price: '$$', lat: 22.6601, lng: 120.3045, address: '高雄市左營區明誠二路475號', hours: { tue: ['18:00-02:00'], wed: ['18:00-02:00'], thu: ['18:00-02:00'] } },
+      { id: 'r006', name: '鯷魚餐廳', category: '現代歐陸餐廳', price: '$$$', lat: 22.6132, lng: 120.3075, address: '高雄市前鎮區林森三路116號', hours: { tue: null, wed: ['18:00-21:30'], thu: ['18:00-21:30'] } },
+      { id: 'r007', name: '三寶殿燒臘專賣', category: '燒臘店', price: '$', lat: 22.6762, lng: 120.3118, address: '高雄市左營區自由三路261號一街8號', hours: { tue: ['15:00-18:30'], wed: ['15:00-18:30'], thu: null } },
+      { id: 'r008', name: '汕頭泉成沙茶潮鍋(高雄美術青海店)', category: '火鍋餐廳', price: '$$', lat: 22.6521, lng: 120.2891, address: '高雄市鼓山區青海路227號', hours: { tue: ['11:30-14:30', '17:30-22:00'], wed: ['11:30-14:30', '17:30-22:00'], thu: ['11:30-14:30', '17:30-22:00'] } },
+      { id: 'r009', name: '汕頭泉成沙茶火鍋(高雄美麗島中山總店)', category: '火鍋餐廳', price: '$$', lat: 22.6311, lng: 120.3015, address: '高雄市新興區中山橫路7號', hours: { tue: ['11:00-01:00'], wed: ['11:00-01:00'], thu: ['11:00-01:00'] } },
+      { id: 'r010', name: '金城鴨肉専門店', category: '台灣餐廳', price: '$', lat: 22.6228, lng: 120.2968, address: '高雄市前金區五福三路62號', hours: { tue: ['09:30-20:00'], wed: ['09:30-20:00'], thu: ['09:30-20:00'] } },
+      { id: 'r011', name: '囍丸．蔬食丸子燒 Hopeyaki', category: '素食餐廳', price: '$', lat: 22.6245, lng: 120.2831, address: '高雄市鹽埕區七賢三路78號', hours: { tue: null, wed: null, thu: null } },
+      { id: 'r012', name: '阿芬手工煎餃', category: '餃子店', price: '$', lat: 22.6172, lng: 120.3048, address: '高雄市苓雅區文橫二路64號', hours: { tue: ['07:15-18:00'], wed: ['07:15-18:00'], thu: ['07:15-18:00'] } },
+      { id: 'r013', name: 'Webberger', category: '漢堡餐廳', price: '$$', lat: 22.6231, lng: 120.3042, address: '高雄市新興區民享街57號', hours: { tue: ['12:00-14:00', '18:00-21:00'], wed: ['12:00-14:00', '18:00-21:00'], thu: ['12:00-14:00', '18:00-21:00'] } },
+      { id: 'r014', name: '中東街大腸豬血湯', category: '小吃店', price: '$', lat: 22.6331, lng: 120.3125, address: '高雄市新興區中東街310號', hours: { tue: ['06:30-13:30'], wed: ['06:30-13:30'], thu: ['06:30-13:30'] } },
+      { id: 'r015', name: '獅甲綠豆湯（保泰店）', category: '甜品店', price: '$', lat: 22.6012, lng: 120.3289, address: '高雄市鳳山區保泰路276號', hours: { tue: ['14:00-23:00'], wed: ['14:00-23:00'], thu: ['14:00-23:00'] } },
+      { id: 'r016', name: '獅甲綠豆湯（中山店）', category: '甜品店', price: '$', lat: 22.6095, lng: 120.3041, address: '高雄市前鎮區中山二路42號', hours: { tue: ['11:00-22:00'], wed: ['11:00-22:00'], thu: ['11:00-22:00'] } },
+      { id: 'r017', name: '阿閔鍋燒麵', category: '麵店', price: '$', lat: 22.6248, lng: 120.3312, address: '高雄市苓雅區福德三路285號', hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['11:00-19:30'] } },
+      { id: 'r018', name: '李家圓仔湯', category: '甜品店', price: '$', lat: 22.6238, lng: 120.2852, address: '高雄市鹽埕區五福四路234號', hours: { tue: ['11:00-19:00'], wed: ['11:00-19:00'], thu: ['11:00-19:00'] } },
+      { id: 'r019', name: '金溫州餛飩大王', category: '餃子店', price: '$', lat: 22.6254, lng: 120.2858, address: '高雄市鹽埕區新樂街163巷1號', hours: { tue: ['14:00-20:25'], wed: ['14:00-20:25'], thu: ['14:00-20:25'] } },
+      { id: 'r020', name: '下一鍋水煎包', category: '小吃店', price: '$', lat: 22.6221, lng: 120.2841, address: '高雄市鹽埕區大禮街24號', hours: { tue: ['14:00-18:30'], wed: ['14:00-18:30'], thu: ['14:00-18:30'] } },
+      { id: 'r021', name: '藍世界啤酒屋', category: '酒吧', price: '$$', lat: 22.6219, lng: 120.2885, address: '高雄市鹽埕區五福四路88號', hours: { tue: ['19:00-03:00'], wed: ['19:00-03:00'], thu: ['19:00-03:00'] } },
+      { id: 'r022', name: '353汕頭香Q麵', category: '麵店', price: '$', lat: 22.6261, lng: 120.2845, address: '高雄市鹽埕區新樂街221-1號', hours: { tue: ['17:00-24:00'], wed: ['17:00-24:00'], thu: ['17:00-24:00'] } },
+      { id: 'r023', name: '大義街無名麵店', category: '麵店', price: '$', lat: 22.6215, lng: 120.2855, address: '高雄市鹽埕區大義街64號', hours: { tue: ['10:30-19:00'], wed: ['10:30-19:00'], thu: ['10:30-19:00'] } },
+      { id: 'r024', name: '鄭家切仔麵', category: '麵店', price: '$', lat: 22.6258, lng: 120.2849, address: '高雄市鹽埕區新樂街201巷5號', hours: { tue: ['08:00-15:00'], wed: ['08:00-15:00'], thu: ['08:00-15:00'] } },
+      { id: 'r025', name: '山壹旗魚', category: '炸物店', price: '$', lat: 22.6251, lng: 120.2856, address: '高雄市鹽埕區瀨南街141-7號', hours: { tue: ['08:00-12:00'], wed: ['08:00-12:00'], thu: ['08:00-12:00'] } },
+      { id: 'r026', name: '老蔡虱目魚粥', category: '台灣餐廳', price: '$', lat: 22.6272, lng: 120.2848, address: '高雄市鹽埕區瀨南街201號', hours: { tue: ['06:00-13:30'], wed: ['06:00-13:30'], thu: ['06:00-13:30'] } },
+      { id: 'r027', name: '援中港麵攤', category: '麵店', price: '$', lat: 22.7248, lng: 120.2785, address: '高雄市楠梓區德中路85號', hours: { tue: null, wed: ['10:00-14:30'], thu: ['10:00-14:30'] } },
+      { id: 'r028', name: '北平楊寶寶蒸餃 總店', category: '餃子店', price: '$', lat: 22.7295, lng: 120.3268, address: '高雄市楠梓區朝明路106號', hours: { tue: ['11:00-01:00'], wed: ['11:00-01:00'], thu: ['11:00-01:00'] } },
+      { id: 'r029', name: '典欣黑砂糖剉冰-總店', category: '冰品店', price: '$', lat: 22.6278, lng: 120.3121, address: '高雄市苓雅區五福一路147號', hours: { tue: ['14:00-20:00'], wed: ['14:00-20:00'], thu: ['14:00-20:00'] } },
+      { id: 'r030', name: '典欣黑砂糖剉冰(大昌店)', category: '冰品店', price: '$', lat: 22.6512, lng: 120.3281, address: '高雄市三民區大昌一路26號', hours: { tue: ['12:00-23:30'], wed: ['12:00-23:30'], thu: ['12:00-23:30'] } },
+      { id: 'r031', name: '村民印度料理', category: '印度餐廳', price: '$$', lat: 22.6658, lng: 120.3189, address: '高雄市三民區鼎力路83號', hours: { tue: ['11:00-14:30', '17:00-21:30'], wed: ['11:00-14:30', '17:00-21:30'], thu: ['11:00-14:30', '17:00-21:30'] } },
+      { id: 'r032', name: '高雄第一家紅燒魷魚焿（原花枝焿）', category: '小吃店', price: '$', lat: 22.6042, lng: 120.3261, address: '高雄市前鎮區瑞隆路625號', hours: { tue: ['11:00-20:00'], wed: ['11:00-20:00'], thu: ['11:00-20:00'] } },
+      { id: 'r033', name: '秀麵館', category: '麵店', price: '$', lat: 22.6285, lng: 120.3078, address: '高雄市新興區復橫一路138-1號', hours: { tue: null, wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r034', name: '阿惠愛玉仙草', category: '甜品店', price: '$', lat: 22.6218, lng: 120.3082, address: '高雄市苓雅區青年一路163之17號', hours: { tue: ['08:30-19:00'], wed: ['08:30-19:00'], thu: ['08:30-19:00'] } },
+      { id: 'r035', name: '山東麻醬麵', category: '麵店', price: '$', lat: 22.6165, lng: 120.2995, address: '高雄市苓雅區苓雅二路70巷6號', hours: { tue: ['11:00-14:00', '16:00-20:00'], wed: ['11:00-14:00', '16:00-20:00'], thu: ['11:00-14:00', '16:00-20:00'] } },
+      { id: 'r036', name: '漢泰街羊肉店', category: '台灣餐廳', price: '$$', lat: 22.6241, lng: 120.3238, address: '高雄市苓雅區漢泰街27號', hours: { tue: ['16:30-24:00'], wed: ['16:30-24:00'], thu: ['16:30-24:00'] } },
+      { id: 'r037', name: '鹽埕茶町 Matcha City', category: '抹茶專賣店', price: '$', lat: 22.6225, lng: 120.2842, address: '高雄市鹽埕區瀨南街35號', hours: { tue: ['11:00-18:00'], wed: ['11:00-18:00'], thu: ['11:00-18:00'] } },
+      { id: 'r038', name: '禾苑蔗片冰 高醫店', category: '冰品店', price: '$', lat: 22.6448, lng: 120.3095, address: '高雄市三民區自由一路121號', hours: { tue: ['11:00-21:30'], wed: ['11:00-21:30'], thu: ['11:00-21:30'] } },
+      { id: 'r039', name: '蔬食百匯 Double Veggie', category: '素食自助餐廳', price: '$$', lat: 22.6365, lng: 120.3021, address: '高雄市新興區中山一路280號2F', hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: null, thu: ['11:30-14:00', '17:30-21:00'] } },
+      { id: 'r040', name: '菜包李小吃部', category: '海鮮餐廳', price: '$$$', lat: 22.6288, lng: 120.2925, address: '高雄市前金區河南二路137號', hours: { tue: null, wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] } },
+      { id: 'r041', name: '喜憨兒PASTA義式料理', category: '義大利麵餐廳', price: '$$', lat: 22.6305, lng: 120.3168, address: '高雄市苓雅區尚禮街33號', hours: { tue: ['10:00-19:00'], wed: ['10:00-19:00'], thu: ['10:00-19:00'] } },
+      { id: 'r042', name: '貓毛niau-moo', category: '咖啡廳', price: '$$', lat: 22.6112, lng: 120.3098, address: '高雄市前鎮區一心二路212號', hours: { tue: ['09:00-16:00'], wed: null, thu: null } },
+      { id: 'r043', name: '研田拉麵清麗雞湯', category: '拉麵店', price: '$$', lat: 22.6552, lng: 120.2921, address: '高雄市鼓山區美術東八街118號', hours: { tue: ['17:30-20:30'], wed: null, thu: null } },
+      { id: 'r044', name: '鮮都麻辣鴛鴦火鍋', category: '火鍋餐廳', price: '$$', lat: 22.6368, lng: 120.3472, address: '高雄市鳳山區青年路二段82號', hours: { tue: null, wed: ['17:00-22:30'], thu: ['17:00-22:30'] } },
+      { id: 'r045', name: 'MIAMI Kantin Amigo 印尼小吃店', category: '印尼餐廳', price: '$', lat: 22.6358, lng: 120.3005, address: '高雄市新興區八德二路22-1號', hours: { tue: null, wed: ['11:00-20:00'], thu: ['11:00-20:00'] } },
+      { id: 'r046', name: '芒果好忙', category: '冰品店', price: '$', lat: 22.6628, lng: 120.3038, address: '高雄市左營區富民路401號', hours: { tue: ['12:30-21:30'], wed: ['12:30-21:30'], thu: ['12:30-21:30'] } },
+      { id: 'r047', name: '雨果咖啡', category: '咖啡廳', price: '$$', lat: 22.6251, lng: 120.2925, address: '高雄市前金區中華三路132號', hours: { tue: ['08:00-18:00'], wed: ['08:00-18:00'], thu: ['08:00-18:00'] } },
+      { id: 'r048', name: '大黑の店', category: '關東煮餐廳', price: '$', lat: 22.6178, lng: 120.3052, address: '高雄市苓雅區文橫二路51號', hours: { tue: ['17:00-24:00'], wed: ['17:00-24:00'], thu: ['17:00-24:00'] } },
+      { id: 'r049', name: 'Muchness酪上號', category: '早午餐餐廳', price: '$', lat: 22.6272, lng: 120.3065, address: '高雄市新興區中正三路73號', hours: { tue: ['07:30-14:00'], wed: ['07:30-14:00'], thu: ['07:30-14:00'] } },
+      { id: 'r050', name: 'Gelatail 五滴 義式冰淇淋', category: '冰淇淋店', price: '$', lat: 22.6248, lng: 120.3045, address: '高雄市新興區仁愛一街102號', hours: { tue: null, wed: ['13:00-20:00'], thu: ['13:00-20:00'] } },
+      { id: 'r051', name: '阿能哥腿庫肉燥專賣', category: '台灣餐廳', price: '$', lat: 22.6242, lng: 120.3268, address: '高雄市苓雅區三多二路215號', hours: { tue: ['10:30-20:00'], wed: ['10:30-20:00'], thu: ['10:30-20:00'] } },
+      { id: 'r052', name: '神采飛揚KTV', category: '卡拉OK', price: '$$', lat: 22.6215, lng: 120.3025, address: '高雄市新興區五福二路212號', hours: { tue: ['00:00-23:59'], wed: ['00:00-23:59'], thu: ['00:00-23:59'] } },
+      { id: 'r053', name: '大川食堂料理', category: '日式餐廳', price: '$$', lat: 22.6275, lng: 120.3125, address: '高雄市苓雅區五福一路149號', hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] } },
+      { id: 'r054', name: '顏記豆莊', category: '早餐餐廳', price: '$', lat: 22.6425, lng: 120.3185, address: '高雄市三民區建工路620號', hours: { tue: ['05:30-11:30'], wed: ['05:30-11:30'], thu: ['05:30-11:30'] } },
+      { id: 'r055', name: '迷因炸雞MEME CHK', category: '炸雞店', price: '$', lat: 22.6228, lng: 120.3038, address: '高雄市新興區玉竹一街17巷16號', hours: { tue: ['15:00-22:30'], wed: ['15:00-22:30'], thu: ['15:00-22:30'] } },
+      { id: 'r056', name: '眷戀食堂', category: '小吃店', price: '$', lat: 22.6815, lng: 120.2895, address: '高雄市左營區左營大路388號', hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r057', name: '漉滴滴-茶中黃金專門店', category: '飲料店', price: '$', lat: 22.6625, lng: 120.3082, address: '高雄市左營區自由二路303號', hours: { tue: ['10:00-22:00'], wed: ['10:00-22:00'], thu: ['10:00-22:00'] } },
+      { id: 'r058', name: '瑞園食堂', category: '台灣餐廳', price: '$', lat: 22.6052, lng: 120.3245, address: '高雄市前鎮區瑞隆路518號', hours: { tue: ['11:00-14:00', '17:00-20:30'], wed: ['11:00-14:00', '17:00-20:30'], thu: ['11:00-14:00', '17:00-20:30'] } },
+      { id: 'r059', name: '上竹林食草館', category: '火鍋餐廳', price: '$$', lat: 22.6428, lng: 120.3125, address: '高雄市三民區熱河一街355號', hours: { tue: ['11:00-14:00', '17:00-21:00'], wed: ['11:00-14:00', '17:00-21:00'], thu: ['11:00-14:00', '17:00-21:00'] } },
+      { id: 'r060', name: '上竹林食草館(文山店)', category: '火鍋餐廳', price: '$$', lat: 22.6385, lng: 120.3512, address: '高雄市鳳山區文衡路502號', hours: { tue: ['11:00-14:00', '17:00-21:00'], wed: ['11:00-14:00', '17:00-21:00'], thu: ['11:00-14:00', '17:00-21:00'] } },
+      { id: 'r061', name: '小上海香酥雞-義華店', category: '炸物店', price: '$', lat: 22.6412, lng: 120.3325, address: '高雄市三民區義華路368號', hours: { tue: ['15:00-23:00'], wed: ['15:00-23:00'], thu: ['15:00-23:00'] } },
+      { id: 'r062', name: '旺舍日式涮涮鍋', category: '火鍋餐廳', price: '$$', lat: 22.6622, lng: 120.3055, address: '高雄市左營區明誠二路366號', hours: { tue: ['11:30-14:30', '17:30-22:00'], wed: ['11:30-14:30', '17:30-22:00'], thu: ['11:30-14:30', '17:30-22:00'] } },
+      { id: 'r063', name: '鰻心丼', category: '日式餐廳', price: '$$', lat: 22.6255, lng: 120.3048, address: '高雄市新興區仁愛一街120號', hours: { tue: ['11:30-14:00', '17:30-20:30'], wed: ['11:30-14:00', '17:30-20:30'], thu: ['11:30-14:00', '17:30-20:30'] } },
+      { id: 'r064', name: '麥尼漢堡店', category: '早午餐餐廳', price: '$', lat: 22.6292, lng: 120.3182, address: '高雄市苓雅區中正二路56巷8號', hours: { tue: ['06:30-13:30'], wed: ['06:30-13:30'], thu: ['06:30-13:30'] } },
+      { id: 'r065', name: '鼎盛號-三民店', category: '台灣餐廳', price: '$', lat: 22.6422, lng: 120.3118, address: '高雄市三民區熱河一街321號', hours: { tue: ['11:00-20:30'], wed: ['11:00-20:30'], thu: ['11:00-20:30'] } },
+      { id: 'r066', name: '鑫泓記燒臘', category: '燒臘店', price: '$', lat: 22.6585, lng: 120.3068, address: '高雄市左營區自由二路142號', hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r067', name: '廣東汕頭味味香牛羊豬肉爐', category: '火鍋餐廳', price: '$$', lat: 22.6248, lng: 120.2835, address: '高雄市鹽埕區富野路79號', hours: { tue: ['11:00-14:00', '17:00-23:30'], wed: ['11:00-14:00', '17:00-23:30'], thu: ['11:00-14:00', '17:00-23:30'] } },
+      { id: 'r068', name: '窩裡藏電影咖啡小酒館', category: '餐酒館', price: '$$', lat: 22.6225, lng: 120.3045, address: '高雄市新興區仁智街237號', hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] } },
+      { id: 'r069', name: '潮台菜(衛武營店)', category: '台灣餐廳', price: '$$', lat: 22.6205, lng: 120.3425, address: '高雄市鳳山區三多一路1號3樓', hours: { tue: ['11:30-14:30', '17:30-21:30'], wed: ['11:30-14:30', '17:30-21:30'], thu: ['11:30-14:30', '17:30-21:30'] } },
+      { id: 'r070', name: '廣東仁記燒臘', category: '燒臘店', price: '$', lat: 22.6258, lng: 120.3185, address: '高雄市苓雅區青年一路4-2號', hours: { tue: ['11:00-14:00', '17:00-19:30'], wed: ['11:00-14:00', '17:00-19:30'], thu: ['11:00-14:00', '17:00-19:30'] } },
+      { id: 'r071', name: '阿亮香雞排(旗津中洲店)', category: '炸物店', price: '$', lat: 22.5835, lng: 120.2965, address: '高雄市旗津區中洲二路246號', hours: { tue: ['15:00-22:30'], wed: ['15:00-22:30'], thu: ['15:00-22:30'] } },
+      { id: 'r072', name: '椪嫂蕃薯椪(攤車)', category: '小吃店', price: '$', lat: 22.6115, lng: 120.2688, address: '高雄市旗津區通山路40號前', hours: { tue: ['13:30-18:00'], wed: ['13:30-18:00'], thu: ['13:30-18:00'] } },
+      { id: 'r073', name: '中洲蔥肉餅', category: '小吃店', price: '$', lat: 22.5842, lng: 120.2968, address: '高雄市旗津區中洲二路268號', hours: { tue: ['14:00-18:30'], wed: ['14:00-18:30'], thu: ['14:00-18:30'] } },
+      { id: 'r074', name: '金聖春海產', category: '海鮮餐廳', price: '$$', lat: 22.5828, lng: 120.2975, address: '高雄市旗津區中洲巷68-22號', hours: { tue: ['11:00-14:30', '17:00-21:00'], wed: ['11:00-14:30', '17:00-21:00'], thu: ['11:00-14:30', '17:00-21:00'] } },
+      { id: 'r075', name: '旗津不一樣赤肉羹(創始店)', category: '小吃店', price: '$', lat: 22.6122, lng: 120.2695, address: '高雄市旗津區廟前路56號', hours: { tue: ['10:00-19:30'], wed: ['10:00-19:30'], thu: ['10:00-19:30'] } },
+      { id: 'r076', name: '正牌白糖粿', category: '甜品店', price: '$', lat: 22.6162, lng: 120.2988, address: '高雄市苓雅區自強三路與興中二路口', hours: { tue: ['13:30-21:30'], wed: ['13:30-21:30'], thu: ['13:30-21:30'] } },
+      { id: 'r077', name: '阿婆彈珠汽水綜合茶', category: '飲料店', price: '$', lat: 22.6252, lng: 120.2854, address: '高雄市鹽埕區大勇路131號', hours: { tue: ['12:00-21:00'], wed: ['12:00-21:00'], thu: ['12:00-21:00'] } },
+      { id: 'r078', name: '港園牛肉麵-鹽埕總店', category: '牛肉麵店', price: '$', lat: 22.6228, lng: 120.2872, address: '高雄市鹽埕區大成街55號', hours: { tue: ['10:30-20:00'], wed: ['10:30-20:00'], thu: ['10:30-20:00'] } },
+      { id: 'r079', name: '老王壽司', category: '壽司店', price: '$', lat: 22.6226, lng: 120.2862, address: '高雄市鹽埕區必忠街51號', hours: { tue: ['17:00-23:00'], wed: ['17:00-23:00'], thu: ['17:00-23:00'] } },
+      { id: 'r080', name: '阿凡沙茶麻醬麵', category: '麵店', price: '$', lat: 22.6265, lng: 120.2838, address: '高雄市鹽埕區七賢三路152號', hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] } },
+      { id: 'r081', name: '尚芳𩵚魠魚焿', category: '小吃店', price: '$', lat: 22.6251, lng: 120.2836, address: '高雄市鹽埕區富野路72號', hours: { tue: ['08:00-19:00'], wed: ['08:00-19:00'], thu: ['08:00-19:00'] } },
+      { id: 'r082', name: '天天沙茶火鍋', category: '火鍋餐廳', price: '$$', lat: 22.6262, lng: 120.2832, address: '高雄市鹽埕區七賢三路240號', hours: { tue: ['11:30-14:00', '17:00-23:30'], wed: ['11:30-14:00', '17:00-23:30'], thu: ['11:30-14:00', '17:00-23:30'] } },
+      { id: 'r083', name: '廣東汕頭勝味牛肉店', category: '火鍋餐廳', price: '$$', lat: 22.6224, lng: 120.2882, address: '高雄市鹽埕區七賢三路65號', hours: { tue: ['11:00-14:00', '17:00-23:30'], wed: ['11:00-14:00', '17:00-23:30'], thu: ['11:00-14:00', '17:00-23:30'] } },
+      { id: 'r084', name: '知味村溫洲大餛飩', category: '麵店', price: '$', lat: 22.6256, lng: 120.2852, address: '高雄市鹽埕區大仁路161號', hours: { tue: ['10:30-20:30'], wed: ['10:30-20:30'], thu: ['10:30-20:30'] } },
+      { id: 'r085', name: '西嶼外垵澎湖麵食館', category: '麵店', price: '$', lat: 22.6338, lng: 120.3085, address: '高雄市新興區七賢一路293號', hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] } },
+      { id: 'r086', name: '喫茶·鳩谷', category: '咖啡廳', price: '$$', lat: 22.6322, lng: 120.3248, address: '高雄市苓雅區正義路3巷10號', hours: { tue: ['13:00-19:00'], wed: null, thu: ['13:00-19:00'] } },
+      { id: 'r087', name: '章三韓式居酒屋 - 高雄1號店', category: '韓式餐廳', price: '$$', lat: 22.6238, lng: 120.3035, address: '高雄市新興區新田路122號', hours: { tue: ['17:30-01:00'], wed: ['17:30-01:00'], thu: ['17:30-01:00'] } },
+      { id: 'r088', name: '勁請享用健康廚房-前金自強店', category: '健康餐廳', price: '$', lat: 22.6245, lng: 120.2948, address: '高雄市前金區自強二路102號', hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] } },
+      { id: 'r089', name: '瑠美 Rumii patisserie和洋製菓', category: '甜點店', price: '$$', lat: 22.6258, lng: 120.3062, address: '高雄市新興區林森一路146巷2號', hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] } },
+      { id: 'r090', name: '劉家牛肉麵', category: '牛肉麵店', price: '$', lat: 22.6278, lng: 120.2955, address: '高雄市前金區自強二路58號', hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] } },
+      { id: 'r091', name: '芙崙手作甜點', category: '甜點店', price: '$$', lat: 22.6345, lng: 120.3112, address: '高雄市新興區開封路112號', hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] } },
+      { id: 'r092', name: '一點酒意', category: '餐酒館', price: '$$', lat: 22.6268, lng: 120.3052, address: '高雄市新興區中正三路98號', hours: { tue: ['18:00-01:30'], wed: ['18:00-01:30'], thu: ['18:00-01:30'] } },
+      { id: 'r093', name: '陽菓子甜點', category: '甜點店', price: '$$', lat: 22.6315, lng: 120.3145, address: '高雄市新興區錦田路48號', hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] } },
+      { id: 'r094', name: 'PanNi 陪你餐館', category: '早午餐餐廳', price: '$$', lat: 22.6262, lng: 120.3072, address: '高雄市新興區忠孝一路262號', hours: { tue: ['09:30-16:30'], wed: ['09:30-16:30'], thu: ['09:30-16:30'] } },
+      { id: 'r095', name: '禾屋·餐館', category: '義大利麵餐廳', price: '$$', lat: 22.6335, lng: 120.3135, address: '高雄市新興區渤海街156號', hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] } },
+      { id: 'r096', name: '南豐魯肉飯', category: '台灣餐廳', price: '$', lat: 22.6168, lng: 120.2985, address: '高雄市苓雅區自強三路139號', hours: { tue: ['09:00-23:30'], wed: ['09:00-23:30'], thu: ['09:00-23:30'] } },
+      { id: 'r097', name: '清溪小吃部', category: '小吃店', price: '$', lat: 22.6175, lng: 120.2982, address: '高雄市苓雅區自強三路118號', hours: { tue: ['11:00-19:30'], wed: ['11:00-19:30'], thu: ['11:00-19:30'] } },
+      { id: 'r098', name: '郭家肉燥飯', category: '台灣餐廳', price: '$', lat: 22.6312, lng: 120.3138, address: '高雄市新興區錦田路39號', hours: { tue: ['04:30-13:30'], wed: ['04:30-13:30'], thu: ['04:30-13:30'] } },
+      { id: 'r099', name: '錦田肉燥飯', category: '台灣餐廳', price: '$', lat: 22.6332, lng: 120.3132, address: '高雄市新興區渤海街102號', hours: { tue: ['05:30-13:30'], wed: ['05:30-13:30'], thu: ['05:30-13:30'] } },
+      { id: 'r100', name: '柴山刀削麵', category: '麵店', price: '$', lat: 22.6258, lng: 120.2735, address: '高雄市鼓山區鼓山一路53-3號', hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r101', name: '回春青草茶', category: '飲料店', price: '$', lat: 22.6262, lng: 120.2856, address: '高雄市鹽埕區新樂街149號', hours: { tue: ['09:30-22:00'], wed: ['09:30-22:00'], thu: ['09:30-22:00'] } },
+      { id: 'r102', name: '散步路徑 霜淇淋', category: '冰淇淋店', price: '$', lat: 22.6625, lng: 120.3018, address: '高雄市左營區新莊仔路546巷4號', hours: { tue: ['13:00-21:00'], wed: ['13:00-21:00'], thu: ['13:00-21:00'] } },
+      { id: 'r103', name: '春麥商行CHUN MAI', category: '早午餐餐廳', price: '$$', lat: 22.6328, lng: 120.3122, address: '高雄市新興區中東街298號', hours: { tue: ['09:00-16:00'], wed: ['09:00-16:00'], thu: ['09:00-16:00'] } },
+      { id: 'r104', name: '小妃姬塩酥雞', category: '炸物店', price: '$', lat: 22.6212, lng: 120.3055, address: '高雄市新興區新田路85號', hours: { tue: ['17:00-01:00'], wed: ['17:00-01:00'], thu: ['17:00-01:00'] } },
+      { id: 'r105', name: '高雄忠呈溫州大餛飩', category: '麵店', price: '$', lat: 22.6318, lng: 120.3155, address: '高雄市新興區民族二路68號', hours: { tue: ['10:30-20:30'], wed: ['10:30-20:30'], thu: ['10:30-20:30'] } },
+      { id: 'r106', name: '奉旨嚐點', category: '甜點店', price: '$', lat: 22.6315, lng: 120.2995, address: '高雄市新興區六合二路108號', hours: { tue: ['15:00-23:00'], wed: ['15:00-23:00'], thu: ['15:00-23:00'] } },
+      { id: 'r107', name: '九記 鹽埕食糖水', category: '甜品店', price: '$', lat: 22.6248, lng: 120.2858, address: '高雄市鹽埕區鹽埕街36巷23號', hours: { tue: ['14:00-22:00'], wed: ['14:00-22:00'], thu: ['14:00-22:00'] } },
+      { id: 'r108', name: 'The Borage', category: '餐酒館', price: '$$$', lat: 22.6245, lng: 120.3038, address: '高雄市新興區新田路116號', hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] } },
+      { id: 'r109', name: '五郎時食', category: '日式餐廳', price: '$$', lat: 22.6685, lng: 120.2995, address: '高雄市左營區華夏路267號', hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] } },
+      { id: 'r110', name: '島語 高雄漢神店', category: '自助餐廳', price: '$$$', lat: 22.6194, lng: 120.2962, address: '高雄市前金區成功一路266-1號8樓', hours: { tue: ['11:30-14:00', '17:30-21:30'], wed: ['11:30-14:00', '17:30-21:30'], thu: ['11:30-14:00', '17:30-21:30'] } },
+      { id: 'r111', name: 'Dí Coffee 迪咖啡｜左營巨蛋店', category: '咖啡廳', price: '$$', lat: 22.6665, lng: 120.3035, address: '高雄市左營區立文路90號', hours: { tue: ['09:00-18:00'], wed: ['09:00-18:00'], thu: ['09:00-18:00'] } },
+      { id: 'r112', name: '冒煙的喬 林厝麵舖', category: '麵店', price: '$$', lat: 22.6312, lng: 120.3058, address: '高雄市新興區忠孝一路208號', hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] } },
+      { id: 'r113', name: '海光大樹腳鮮炒坊', category: '熱炒店', price: '$$', lat: 22.6715, lng: 120.2955, address: '高雄市左營區南大路4號', hours: { tue: ['11:00-14:00', '17:00-21:00'], wed: ['11:00-14:00', '17:00-21:00'], thu: ['11:00-14:00', '17:00-21:00'] } },
+      { id: 'r114', name: '前金肉燥飯', category: '台灣餐廳', price: '$', lat: 22.6285, lng: 120.2952, address: '高雄市前金區大同二路26號', hours: { tue: ['07:00-18:00'], wed: ['07:00-18:00'], thu: ['07:00-18:00'] } },
+      { id: 'r115', name: '滯漫', category: '咖啡廳', price: '$$', lat: 22.6252, lng: 120.2855, address: '高雄市鹽埕區新樂街198-18號', hours: { tue: ['13:00-19:00'], wed: ['13:00-19:00'], thu: ['13:00-19:00'] } },
+      { id: 'r116', name: 'Bar dip', category: '酒吧', price: '$$$', lat: 22.6158, lng: 120.2982, address: '高雄市苓雅區苓雅二路53-4號', hours: { tue: ['20:00-02:00'], wed: ['20:00-02:00'], thu: ['20:00-02:00'] } },
+      { id: 'r117', name: 'gin mind', category: '酒吧', price: '$$$', lat: 22.6222, lng: 120.3048, address: '高雄市新興區仁智街273號', hours: { tue: ['20:00-02:00'], wed: ['20:00-02:00'], thu: ['20:00-02:00'] } },
+      { id: 'r118', name: '渡鴉商行(Bar Raven)', category: '酒吧', price: '$$$', lat: 22.6195, lng: 120.2845, address: '高雄市鹽埕區大義街2-2號', hours: { tue: ['19:00-01:30'], wed: ['19:00-01:30'], thu: ['19:00-01:30'] } },
+      { id: 'r119', name: '勝野町日式料理', category: '日式餐廳', price: '$$', lat: 22.6615, lng: 120.3052, address: '高雄市左營區明誠二路398號', hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] } },
+      { id: 'r120', name: '華記餛飩麵', category: '麵店', price: '$', lat: 22.6262, lng: 120.2852, address: '高雄市鹽埕區新樂街155號', hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] } },
+      { id: 'r121', name: '堀江麵店', category: '麵店', price: '$', lat: 22.6225, lng: 120.2848, address: '高雄市鹽埕區必忠街223號', hours: { tue: ['10:30-15:00'], wed: ['10:30-15:00'], thu: ['10:30-15:00'] } },
+      { id: 'r122', name: '滿食屋汕頭陽春麵（原林森店）', category: '麵店', price: '$', lat: 22.6258, lng: 120.3048, address: '高雄市新興區林森一路142號', hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] } },
+      { id: 'r123', name: '福安陽春麵店', category: '麵店', price: '$', lat: 22.6168, lng: 120.3012, address: '高雄市苓雅區苓雅二路24號', hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] } },
+      { id: 'r124', name: 'MOGU', category: '早午餐餐廳', price: '$$', lat: 22.6335, lng: 120.3128, address: '高雄市新興區渤海街142號', hours: { tue: ['09:30-16:30'], wed: ['09:30-16:30'], thu: ['09:30-16:30'] } },
+      { id: 'r125', name: '之王咖哩印度餐廳', category: '印度餐廳', price: '$$', lat: 22.6625, lng: 120.3065, address: '高雄市左營區自由二路218號', hours: { tue: ['11:00-14:30', '17:00-21:30'], wed: ['11:00-14:30', '17:00-21:30'], thu: ['11:00-14:30', '17:00-21:30'] } },
+      { id: 'r126', name: '阿英排骨飯', category: '台灣餐廳', price: '$', lat: 22.6254, lng: 120.2838, address: '高雄市鹽埕區富野路79-2號', hours: { tue: ['10:30-20:45'], wed: ['10:30-20:45'], thu: ['10:30-20:45'] } },
+      { id: 'r127', name: 'German Soul Kaohsiung 德意所', category: '德國餐廳', price: '$$', lat: 22.6202, lng: 120.2852, address: '高雄市鹽埕區大義街2-3號', hours: { tue: ['11:30-21:00'], wed: ['11:30-21:00'], thu: ['11:30-21:00'] } },
+      { id: 'r128', name: '阿財新鮮切仔担', category: '台灣餐廳', price: '$', lat: 22.6248, lng: 120.2856, address: '高雄市鹽埕區鹽埕街36號', hours: { tue: ['17:00-23:30'], wed: ['17:00-23:30'], thu: ['17:00-23:30'] } },
+      { id: 'r129', name: '御典茶', category: '飲料店', price: '$', lat: 22.6215, lng: 120.2738, address: '高雄市鼓山區鼓元街40號', hours: { tue: ['11:00-22:00'], wed: ['11:00-22:00'], thu: ['11:00-22:00'] } },
+      { id: 'r130', name: '德民黃昏市場泰式涼拌青木瓜絲', category: '泰式餐廳', price: '$', lat: 22.7245, lng: 120.3012, address: '高雄市楠梓區德民路977號', hours: { tue: ['15:00-19:30'], wed: ['15:00-19:30'], thu: ['15:00-19:30'] } },
+      { id: 'r131', name: '何老大手作蔬食', category: '素食餐廳', price: '$', lat: 22.6288, lng: 120.3152, address: '高雄市新興區民族二路32號', hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r132', name: '阿男燒烤', category: '燒烤店', price: '$', lat: 22.6238, lng: 120.2842, address: '高雄市鹽埕區七賢三路58號', hours: { tue: ['18:00-00:30'], wed: ['18:00-00:30'], thu: ['18:00-00:30'] } },
+      { id: 'r133', name: 'KAKU Curry', category: '咖哩餐廳', price: '$$', lat: 22.6248, lng: 120.3045, address: '高雄市新興區仁愛一街108號', hours: { tue: ['11:30-14:00', '17:30-20:30'], wed: ['11:30-14:00', '17:30-20:30'], thu: ['11:30-14:00', '17:30-20:30'] } },
+      { id: 'r134', name: 'GA冰淇淋_La Glacerie Artisanale', category: '冰淇淋店', price: '$', lat: 22.6212, lng: 120.2858, address: '高雄市鹽埕區大義街2-2號C8-1', hours: { tue: ['13:00-19:30'], wed: ['13:00-19:30'], thu: ['13:00-19:30'] } },
+      { id: 'r135', name: '永筵小館', category: '台灣餐廳', price: '$$', lat: 22.6338, lng: 120.3125, address: '高雄市新興區成功一路528號', hours: { tue: ['11:30-14:00', '17:30-20:30'], wed: ['11:30-14:00', '17:30-20:30'], thu: ['11:30-14:00', '17:30-20:30'] } },
+      { id: 'r136', name: '初煦咖哩-高雄店 truedish curry takao', category: '咖哩餐廳', price: '$$', lat: 22.6242, lng: 120.3048, address: '高雄市新興區仁智街232號', hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] } },
+      { id: 'r137', name: '開封 刨冰店', category: '冰品店', price: '$', lat: 22.6348, lng: 120.3115, address: '高雄市新興區開封路130號', hours: { tue: ['12:00-21:30'], wed: ['12:00-21:30'], thu: ['12:00-21:30'] } },
+      { id: 'r138', name: '迪記法式豬舌飯', category: '台灣餐廳', price: '$', lat: 22.6238, lng: 120.2854, address: '高雄市鹽埕區鹽埕街36號', hours: { tue: ['11:00-14:30', '17:00-20:00'], wed: ['11:00-14:30', '17:00-20:00'], thu: ['11:00-14:30', '17:00-20:00'] } },
+      { id: 'r139', name: '越素蔬食Vietnam Vegan', category: '素食餐廳', price: '$', lat: 22.6335, lng: 120.3118, address: '高雄市新興區開封路88號', hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r140', name: '湖東牛肉館', category: '火鍋餐廳', price: '$$$', lat: 22.8832, lng: 120.2315, address: '高雄市湖內區中山路一段107號', hours: { tue: ['07:00-14:00', '17:00-21:30'], wed: ['07:00-14:00', '17:00-21:30'], thu: ['07:00-14:00', '17:00-21:30'] } },
+      { id: 'r141', name: '日本飯糰專賣店おら家', category: '日式餐廳', price: '$', lat: 22.6258, lng: 120.3052, address: '高雄市新興區林森一路158號', hours: { tue: ['07:30-14:30'], wed: ['07:30-14:30'], thu: ['07:30-14:30'] } },
+      { id: 'r142', name: '厚得福湯包麵食專賣店', category: '餃子店', price: '$', lat: 22.6162, lng: 120.2988, address: '高雄市苓雅區自強三路156號', hours: { tue: ['11:00-21:00'], wed: ['11:00-21:00'], thu: ['11:00-21:00'] } },
+      { id: 'r143', name: '老陳原汁牛肉麵～鳥松', category: '牛肉麵店', price: '$', lat: 22.6585, lng: 120.3625, address: '高雄市鳥松區中正路142號', hours: { tue: ['11:00-14:30', '17:00-20:00'], wed: ['11:00-14:30', '17:00-20:00'], thu: ['11:00-14:30', '17:00-20:00'] } },
+      { id: 'r144', name: '鹽水意麵', category: '麵店', price: '$', lat: 22.6252, lng: 120.2854, address: '高雄市鹽埕區大仁路152號', hours: { tue: ['10:30-19:30'], wed: ['10:30-19:30'], thu: ['10:30-19:30'] } },
+      { id: 'r145', name: '春福 Chhun Hok Café', category: '咖啡廳', price: '$$', lat: 22.6248, lng: 120.2848, address: '高雄市鹽埕區新樂街117號', hours: { tue: ['11:00-18:00'], wed: ['11:00-18:00'], thu: ['11:00-18:00'] } },
+      { id: 'r146', name: '老江紅茶牛奶-南台總店', category: '早餐餐廳', price: '$', lat: 22.6322, lng: 120.2995, address: '高雄市新興區南台路51號', hours: { tue: ['00:00-23:59'], wed: ['00:00-23:59'], thu: ['00:00-23:59'] } },
+      { id: 'r147', name: '大溝頂虱目魚米粉湯', category: '台灣餐廳', price: '$', lat: 22.6255, lng: 120.2852, address: '高雄市鹽埕區新樂街198-38號', hours: { tue: ['05:30-13:30'], wed: ['05:30-13:30'], thu: ['05:30-13:30'] } },
+      { id: 'r148', name: '黃鵲食料研製所', category: '早午餐餐廳', price: '$$', lat: 22.6325, lng: 120.3118, address: '高雄市新興區中東街282號', hours: { tue: ['09:00-16:00'], wed: ['09:00-16:00'], thu: ['09:00-16:00'] } },
+      { id: 'r149', name: '巴堂蜂蜜蛋糕', category: '糕餅店', price: '$$', lat: 22.6248, lng: 120.2848, address: '高雄市鹽埕區大勇路127號', hours: { tue: ['09:00-21:30'], wed: ['09:00-21:30'], thu: ['09:00-21:30'] } },
+      { id: 'r150', name: '六姐傳統飯糰特製蛋餅專賣店', category: '早餐餐廳', price: '$', lat: 22.6288, lng: 120.3235, address: '高雄市苓雅區大順三路286號', hours: { tue: ['05:30-11:00'], wed: ['05:30-11:00'], thu: ['05:30-11:00'] } },
+      { id: 'r151', name: '君腿庫飯', category: '台灣餐廳', price: '$', lat: 22.6258, lng: 120.2855, address: '高雄市鹽埕區大勇路119號', hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] } },
+      { id: 'r152', name: '蕃薯仔鹽酥雞總店', category: '炸物店', price: '$', lat: 22.6242, lng: 120.2842, address: '高雄市鹽埕區七賢三路106號', hours: { tue: ['16:00-23:30'], wed: ['16:00-23:30'], thu: ['16:00-23:30'] } },
+      { id: 'r153', name: '雪国魚沼', category: '日式餐廳', price: '$$$', lat: 22.6558, lng: 120.2912, address: '高雄市鼓山區美術東五路120號', hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] } },
+      { id: 'r154', name: '大爺溫體牛肉火鍋', category: '火鍋餐廳', price: '$$$', lat: 22.6252, lng: 120.3055, address: '高雄市新興區忠孝一路156號', hours: { tue: ['17:00-01:00'], wed: ['17:00-01:00'], thu: ['17:00-01:00'] } },
+      { id: 'r155', name: '滿湯麵食', category: '麵店', price: '$', lat: 22.6318, lng: 120.3082, address: '高雄市新興區復橫一路112號', hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r156', name: 'GIEN JIA 挑食', category: '餐酒館', price: '$$$', lat: 22.6285, lng: 120.2975, address: '高雄市前金區中正四路80號', hours: { tue: ['11:30-14:30', '17:30-22:30'], wed: ['11:30-14:30', '17:30-22:30'], thu: ['11:30-14:30', '17:30-22:30'] } },
+      { id: 'r157', name: '帕狄尼諾 義大利廚房', category: '義式餐廳', price: '$$$', lat: 22.6582, lng: 120.3125, address: '高雄市三民區大裕路251號', hours: { tue: ['11:30-14:30', '17:30-21:30'], wed: ['11:30-14:30', '17:30-21:30'], thu: ['11:30-14:30', '17:30-21:30'] } },
+      { id: 'r158', name: 'Viva La Pasta 小樂食義麵坊', category: '義大利麵餐廳', price: '$$', lat: 22.6248, lng: 120.3042, address: '高雄市新興區仁智街222號', hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] } },
+      { id: 'r159', name: 'Newly', category: '早午餐餐廳', price: '$$', lat: 22.6245, lng: 120.3048, address: '高雄市新興區新田路99號', hours: { tue: ['09:30-17:00'], wed: ['09:30-17:00'], thu: ['09:30-17:00'] } },
+      { id: 'r160', name: '喬的義百種料理', category: '義大利麵餐廳', price: '$$', lat: 22.6235, lng: 120.3038, address: '高雄市新興區新田路112號', hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] } },
+      { id: 'r161', name: '小酌 FEWdrink', category: '餐酒館', price: '$$', lat: 22.6242, lng: 120.3052, address: '高雄市新興區仁智街235號', hours: { tue: ['18:00-01:30'], wed: ['18:00-01:30'], thu: ['18:00-01:30'] } },
+      { id: 'r162', name: 'DiTRIPPA 豬肚小餐館', category: '義式餐廳', price: '$$$', lat: 22.6248, lng: 120.3038, address: '高雄市新興區林森一路146巷16號', hours: { tue: ['18:00-22:30'], wed: ['18:00-22:30'], thu: ['18:00-22:30'] } },
+      { id: 'r163', name: '昇WARM', category: '餐酒館', price: '$$', lat: 22.6238, lng: 120.3045, address: '高雄市新興區仁智街246號', hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] } },
+      { id: 'r164', name: '露西生活廚坊', category: '早午餐餐廳', price: '$$', lat: 22.6318, lng: 120.3125, address: '高雄市新興區錦田路56號', hours: { tue: ['09:00-16:00'], wed: ['09:00-16:00'], thu: ['09:00-16:00'] } },
+      { id: 'r165', name: '二木咖啡 FUTAGI COFFEE ROASTER', category: '咖啡廳', price: '$$', lat: 22.6335, lng: 120.3112, address: '高雄市新興區開封路118號', hours: { tue: ['09:00-18:00'], wed: ['09:00-18:00'], thu: ['09:00-18:00'] } },
+      { id: 'r166', name: '二木咖啡·夜間部', category: '咖啡廳', price: '$$', lat: 22.6335, lng: 120.3112, address: '高雄市新興區開封路118號', hours: { tue: ['19:00-00:30'], wed: ['19:00-00:30'], thu: ['19:00-00:30'] } },
+      { id: 'r167', name: '沁玥食堂', category: '台灣餐廳', price: '$', lat: 22.6285, lng: 120.3128, address: '高雄市新興區中正二路192號', hours: { tue: ['11:00-14:00', '17:00-20:00'], wed: ['11:00-14:00', '17:00-20:00'], thu: ['11:00-14:00', '17:00-20:00'] } },
+      { id: 'r168', name: '泰灣泰式料理', category: '泰式餐廳', price: '$$', lat: 22.6252, lng: 120.3058, address: '高雄市新興區忠孝一路168號', hours: { tue: ['11:30-14:30', '17:30-21:00'], wed: ['11:30-14:30', '17:30-21:00'], thu: ['11:30-14:30', '17:30-21:00'] } },
+      { id: 'r169', name: '若生靜巷咖啡', category: '咖啡廳', price: '$$', lat: 22.6152, lng: 120.3145, address: '高雄市前鎮區桂林街58巷8號', hours: { tue: ['10:00-18:00'], wed: ['10:00-18:00'], thu: ['10:00-18:00'] } },
+      { id: 'r170', name: '老新台菜 十全店', category: '台灣餐廳', price: '$$$', lat: 22.6465, lng: 120.3065, address: '高雄市三民區十全三路265號', hours: { tue: ['11:30-14:00', '17:30-21:30'], wed: ['11:30-14:00', '17:30-21:30'], thu: ['11:30-14:00', '17:30-21:30'] } },
+      { id: 'r171', name: '北港蔡三代筒仔米糕', category: '小吃店', price: '$', lat: 22.6265, lng: 120.2838, address: '高雄市鹽埕區河西路167號', hours: { tue: ['13:30-21:30'], wed: null, thu: ['13:30-21:30'] } },
+      { id: 'r172', name: '無聲的所在', category: '餐酒館', price: '$$', lat: 22.6258, lng: 120.2852, address: '高雄市鹽埕區新樂街198-18號', hours: { tue: ['18:00-01:00'], wed: ['18:00-01:00'], thu: ['18:00-01:00'] } },
+      { id: 'r173', name: '藕家飲品', category: '飲料店', price: '$', lat: 22.6252, lng: 120.2855, address: '高雄市鹽埕區大勇路87號', hours: { tue: ['10:30-21:00'], wed: ['10:30-21:00'], thu: ['10:30-21:00'] } },
+      { id: 'r174', name: '天池冬瓜茶', category: '飲料店', price: '$', lat: 22.6256, lng: 120.2854, address: '高雄市鹽埕區新樂街113號', hours: { tue: ['09:30-22:00'], wed: ['09:30-22:00'], thu: ['09:30-22:00'] } },
+      { id: 'r175', name: '肉粽泰Tai', category: '小吃店', price: '$', lat: 22.6248, lng: 120.2858, address: '高雄市鹽埕區鹽埕街36號', hours: { tue: ['07:00-18:00'], wed: ['07:00-18:00'], thu: ['07:00-18:00'] } },
+      { id: 'r176', name: '阿財雞絲麵', category: '麵店', price: '$', lat: 22.6255, lng: 120.2845, address: '高雄市鹽埕區壽星街11號', hours: { tue: ['14:00-22:30'], wed: ['14:00-22:30'], thu: ['14:00-22:30'] } },
+      { id: 'r177', name: '東美', category: '冰品店', price: '$', lat: 22.6245, lng: 120.2848, address: '高雄市鹽埕區七賢三路118號', hours: { tue: ['11:00-21:00'], wed: ['11:00-21:00'], thu: ['11:00-21:00'] } },
+      { id: 'r178', name: '一等一咖啡茶飲', category: '飲料店', price: '$', lat: 22.6258, lng: 120.2852, address: '高雄市鹽埕區大仁路148號', hours: { tue: ['09:00-21:00'], wed: ['09:00-21:00'], thu: ['09:00-21:00'] } },
+      { id: 'r179', name: '美濃吳記牛肉麵', category: '牛肉麵店', price: '$', lat: 22.6328, lng: 120.3125, address: '高雄市新興區民族二路92號', hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] } },
+      { id: 'r180', name: '領鮮湯翅', category: '炸物店', price: '$', lat: 22.6315, lng: 120.3005, address: '高雄市新興區六合二路88號', hours: { tue: ['15:30-23:30'], wed: ['15:30-23:30'], thu: ['15:30-23:30'] } },
+      { id: 'r181', name: '梁食富 -大立店 精品A館b1', category: '台灣餐廳', price: '$$', lat: 22.6218, lng: 120.2988, address: '高雄市前金區五福三路57號B1', hours: { tue: ['11:00-21:30'], wed: ['11:00-21:30'], thu: ['11:00-21:30'] } },
+      { id: 'r182', name: 'NIBBON', category: '法式餐廳', price: '$$$', lat: 22.6565, lng: 120.2935, address: '高雄市鼓山區龍水二路9號', hours: { tue: ['18:00-22:30'], wed: ['18:00-22:30'], thu: ['18:00-22:30'] } },
+      { id: 'r183', name: '聚客堂', category: '台灣餐廳', price: '$$', lat: 22.6258, lng: 120.3065, address: '高雄市新興區忠孝一路182號', hours: { tue: ['11:30-14:00', '17:30-21:00'], wed: ['11:30-14:00', '17:30-21:00'], thu: ['11:30-14:00', '17:30-21:00'] } },
+      { id: 'r184', name: '貝佛街餐酒坊 Belfort Bistro', category: '餐酒館', price: '$$$', lat: 22.6275, lng: 120.2968, address: '高雄市前金區前金二街83號', hours: { tue: ['11:30-14:30', '17:30-22:00'], wed: ['11:30-14:30', '17:30-22:00'], thu: ['11:30-14:30', '17:30-22:00'] } },
+      { id: 'r185', name: '弘記肉燥飯舖', category: '台灣餐廳', price: '$', lat: 22.6652, lng: 120.3055, address: '高雄市左營區立文路96號', hours: { tue: ['11:30-14:30', '17:00-20:30'], wed: ['11:30-14:30', '17:00-20:30'], thu: ['11:30-14:30', '17:00-20:30'] } },
+      { id: 'r186', name: '六盛和菓屋 吉林店', category: '糕餅店', price: '$', lat: 22.6435, lng: 120.3082, address: '高雄市三民區吉林街132號', hours: { tue: ['11:00-21:00'], wed: ['11:00-21:00'], thu: ['11:00-21:00'] } },
+      { id: 'r187', name: '小冬家', category: '早午餐餐廳', price: '$$', lat: 22.6248, lng: 120.3052, address: '高雄市新興區仁愛一街136號', hours: { tue: ['09:30-16:30'], wed: ['09:30-16:30'], thu: ['09:30-16:30'] } },
+      { id: 'r188', name: '九記食糖水', category: '甜品店', price: '$', lat: 22.6252, lng: 120.3045, address: '高雄市新興區林森一路152號', hours: { tue: ['14:00-22:30'], wed: ['14:00-22:30'], thu: ['14:00-22:30'] } },
+      { id: 'r189', name: '劉家酸白菜火鍋(高雄中山店)', category: '火鍋餐廳', price: '$$', lat: 22.6135, lng: 120.3038, address: '高雄市前鎮區中山二路258號', hours: { tue: ['11:00-22:30'], wed: ['11:00-22:30'], thu: ['11:00-22:30'] } },
+      { id: 'r190', name: '丸叄食伍', category: '早午餐餐廳', price: '$$', lat: 22.6328, lng: 120.3135, address: '高雄市新興區渤海街152號', hours: { tue: ['09:00-16:30'], wed: ['09:00-16:30'], thu: ['09:00-16:30'] } },
+      { id: 'r191', name: '萬.鍋燒', category: '麵店', price: '$', lat: 22.6245, lng: 120.2852, address: '高雄市鹽埕區大仁路142號', hours: { tue: ['11:00-20:30'], wed: ['11:00-20:30'], thu: ['11:00-20:30'] } },
+      { id: 'r192', name: '不二緻果(高雄不二家)', category: '糕餅店', price: '$$', lat: 22.6312, lng: 120.3008, address: '高雄市新興區中正四路31號', hours: { tue: ['08:30-21:30'], wed: ['08:30-21:30'], thu: ['08:30-21:30'] } },
+      { id: 'r193', name: '新大港大腸香腸', category: '小吃店', price: '$', lat: 22.6485, lng: 120.3125, address: '高雄市三民區十全一路52號', hours: { tue: ['14:00-19:30'], wed: ['14:00-19:30'], thu: ['14:00-19:30'] } },
+      { id: 'r194', name: '汕頭陽春麵', category: '麵店', price: '$', lat: 22.6258, lng: 120.3048, address: '高雄市新興區林森一路142號', hours: { tue: ['11:00-14:30', '17:00-20:30'], wed: ['11:00-14:30', '17:00-20:30'], thu: ['11:00-14:30', '17:00-20:30'] } },
+      { id: 'r195', name: '戴家豆漿店', category: '早餐餐廳', price: '$', lat: 22.6185, lng: 120.2995, address: '高雄市苓雅區自強三路106號', hours: { tue: ['05:30-11:30'], wed: ['05:30-11:30'], thu: ['05:30-11:30'] } }
     ];
 
-    /**
-     * ============================================================================
-     * 5. 應用程式狀態與本機儲存管理 (localStorage)
-     * ============================================================================
-     */
     const STORAGE_KEY_EATEN = 'kaohsiung_radar_eaten_v1';
     const STORAGE_KEY_ANCHOR = 'kaohsiung_radar_anchor_v2';
     const STORAGE_KEY_PREFS = 'kaohsiung_radar_prefs_v1';
 
-    let savedPrefs = {};
-    try {
-      savedPrefs = JSON.parse(localStorage.getItem(STORAGE_KEY_PREFS) || '{}');
-    } catch (e) {
-      savedPrefs = {};
+    function safeReadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
     }
 
-    let state = {
-      eatenIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_EATEN) || '[]')),
-      anchor: JSON.parse(localStorage.getItem(STORAGE_KEY_ANCHOR) || 'null'),
-      sortMode: savedPrefs.sortMode || 'urgency', // 'urgency' | 'distance'
+    const savedPrefs = safeReadStorage(STORAGE_KEY_PREFS, {});
+    const state = {
+      eatenIds: new Set(safeReadStorage(STORAGE_KEY_EATEN, [])),
+      anchor: safeReadStorage(STORAGE_KEY_ANCHOR, null),
+      sortMode: savedPrefs.sortMode || 'urgency',
       selectedPrice: savedPrefs.selectedPrice || 'ALL',
       selectedCategory: savedPrefs.selectedCategory || 'ALL',
       searchQuery: '',
@@ -2696,15 +1030,16 @@
     }
 
     function saveEatenState() {
-      localStorage.setItem(STORAGE_KEY_EATEN, JSON.stringify([...state.eatenIds]));
+      try {
+        localStorage.setItem(STORAGE_KEY_EATEN, JSON.stringify([...state.eatenIds]));
+      } catch (e) {}
     }
 
     function saveAnchorState() {
-      if (state.anchor) {
-        localStorage.setItem(STORAGE_KEY_ANCHOR, JSON.stringify(state.anchor));
-      } else {
-        localStorage.removeItem(STORAGE_KEY_ANCHOR);
-      }
+      try {
+        if (state.anchor) localStorage.setItem(STORAGE_KEY_ANCHOR, JSON.stringify(state.anchor));
+        else localStorage.removeItem(STORAGE_KEY_ANCHOR);
+      } catch (e) {}
     }
 
     function showToast(msg) {
@@ -2714,14 +1049,9 @@
       clearTimeout(banner._timer);
       banner._timer = setTimeout(() => {
         banner.classList.add('hidden');
-      }, 2600);
+      }, 2400);
     }
 
-    /**
-     * ============================================================================
-     * 6. 核心時間與緊急度演算法 (純本地執行，針對 2026/12/15 週二至 12/17 週四)
-     * ============================================================================
-     */
     const TRIP_DAYS = [
       { key: 'tue', dateStr: '2026/12/15', label: '週二 (12/15)' },
       { key: 'wed', dateStr: '2026/12/16', label: '週三 (12/16)' },
@@ -2733,20 +1063,17 @@
     }
 
     function getEvaluationDateTime() {
-      const now = new Date();
       if (state.simDate !== 'real') {
-        const normalized = normalizeSlashDate(state.simDate);
-        const parts = normalized.split('/').map(Number);
+        const parts = normalizeSlashDate(state.simDate).split('/').map(Number);
         const timeParts = String(state.simTime || '12:30').split(':').map(Number);
         const y = parts[0] || 2026;
         const m = parts[1] || 12;
         const d = parts[2] || 15;
         const hh = isNaN(timeParts[0]) ? 12 : timeParts[0];
         const mm = isNaN(timeParts[1]) ? 30 : timeParts[1];
-        // 使用明確整數參數建立 Date，100% 相容所有 iOS Safari 版本（避免 YYYY-MM-DD 剖析成 NaN）
         return new Date(y, m - 1, d, hh, mm, 0);
       }
-      return now;
+      return new Date();
     }
 
     function parseTimeToMinutes(timeStr) {
@@ -2762,9 +1089,7 @@
       const currentMins = evalDate.getHours() * 60 + evalDate.getMinutes();
 
       let dayIndex = TRIP_DAYS.findIndex(d => d.dateStr === currentDateStr);
-      if (dayIndex === -1) {
-        dayIndex = 0;
-      }
+      if (dayIndex === -1) dayIndex = 0;
 
       const todayKey = TRIP_DAYS[dayIndex].key;
       const todaySlots = restaurant.hours[todayKey];
@@ -2779,7 +1104,6 @@
           const startMins = parseTimeToMinutes(startStr);
           let endMins = parseTimeToMinutes(endStr);
           if (endMins <= startMins) endMins += 24 * 60;
-
           if (currentMins >= startMins && currentMins < endMins) {
             activeSlot = todaySlots[i];
             activeSlotIndex = i;
@@ -2803,39 +1127,19 @@
       }
       for (let d = dayIndex + 1; d < TRIP_DAYS.length; d++) {
         const futureSlots = restaurant.hours[TRIP_DAYS[d].key];
-        if (Array.isArray(futureSlots)) {
-          remainingSlotsInTrip += futureSlots.length;
-        }
+        if (Array.isArray(futureSlots)) remainingSlotsInTrip += futureSlots.length;
       }
 
       const todayDisplay = Array.isArray(todaySlots) ? todaySlots.join(' / ') : '本日公休';
 
       if (activeSlot !== null) {
         if (remainingSlotsInTrip === 0) {
-          return {
-            level: 1,
-            badgeText: `這頓不吃就沒了・剩 ${minsToClose} 分`,
-            dotColor: 'bg-[#FF3B30]',
-            todayHoursText: `今日 ${todayDisplay}`,
-            minsToClose
-          };
+          return { level: 1, badgeText: `這頓不吃就沒了・剩 ${minsToClose} 分`, dotColor: 'bg-[#FF3B30]', todayHoursText: `今日 ${todayDisplay}`, minsToClose };
         }
         if (minsToClose <= 90) {
-          return {
-            level: 2,
-            badgeText: `即將午休/打烊・剩 ${minsToClose} 分`,
-            dotColor: 'bg-[#FF9500]',
-            todayHoursText: `今日 ${todayDisplay}`,
-            minsToClose
-          };
+          return { level: 2, badgeText: `即將午休/打烊・剩 ${minsToClose} 分`, dotColor: 'bg-[#FF9500]', todayHoursText: `今日 ${todayDisplay}`, minsToClose };
         }
-        return {
-          level: 3,
-          badgeText: '營業中・可晚點吃',
-          dotColor: 'bg-[#34C759]',
-          todayHoursText: `今日 ${todayDisplay}`,
-          minsToClose
-        };
+        return { level: 3, badgeText: '營業中・可晚點吃', dotColor: 'bg-[#34C759]', todayHoursText: `今日 ${todayDisplay}`, minsToClose };
       }
 
       let nextOpenText = '12/15–17 旅程期間無營業';
@@ -2862,57 +1166,29 @@
       }
 
       if (opensLaterToday) {
-        return {
-          level: 4,
-          badgeText: '休息中・今日稍後營業',
-          dotColor: 'bg-[#007AFF]',
-          todayHoursText: `今日 ${todayDisplay}`,
-          nextOpenText,
-          minsToClose: Infinity
-        };
+        return { level: 4, badgeText: '休息中・今日稍後營業', dotColor: 'bg-[#007AFF]', todayHoursText: `今日 ${todayDisplay}`, nextOpenText, minsToClose: Infinity };
       }
-
-      return {
-        level: 5,
-        badgeText: '本日公休',
-        dotColor: 'bg-[#8E8E93]',
-        todayHoursText: `今日 ${todayDisplay}`,
-        nextOpenText,
-        minsToClose: Infinity
-      };
+      return { level: 5, badgeText: '本日公休', dotColor: 'bg-[#8E8E93]', todayHoursText: `今日 ${todayDisplay}`, nextOpenText, minsToClose: Infinity };
     }
 
-    /**
-     * ============================================================================
-     * 7. 本地 Haversine 直線距離計算
-     * ============================================================================
-     */
     function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000;
       const toRad = deg => (deg * Math.PI) / 180;
       const dLat = toRad(lat2 - lat1);
       const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return Math.round(R * c);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
     function formatDistance(meters) {
       if (meters === null || meters === undefined) return '未設起點';
-      if (meters < 1000) return `${meters} m`;
-      return `${(meters / 1000).toFixed(1)} km`;
+      return meters < 1000 ? `${meters} m` : `${(meters / 1000).toFixed(1)} km`;
     }
 
-    /**
-     * ============================================================================
-     * 7.5 12/15 高鐵南下 & 12/17 17:25 高鐵左營北上返程交通時間精算與警示
-     * ============================================================================
-     */
     function evaluateHsrTransitStatus(evalDate) {
+      const timelineCardEl = document.getElementById('tripTimelineCard');
       const timelineTitleEl = document.getElementById('tripPhaseTitle');
+      const transitBadgeEl = document.getElementById('transitBadgePill');
       const transitTextEl = document.getElementById('transitEstimateText');
 
       const yyyy = evalDate.getFullYear();
@@ -2921,9 +1197,15 @@
       const dateStr = `${yyyy}/${mm}/${dd}`;
       const currentMins = evalDate.getHours() * 60 + evalDate.getMinutes();
 
-      // 計算目前設定位置（或預設秝芯旅店六合館）到最近捷運站與高鐵左營站的預估總分鐘數
+      if (dateStr !== '2026/12/17' || currentMins < 12 * 60) {
+        timelineCardEl.classList.add('hidden');
+        return;
+      }
+
+      timelineCardEl.classList.remove('hidden');
+
       const refPoint = state.anchor || HOTEL_LIXIN;
-      const refLabel = refPoint.label || refPoint.name || '目前起點';
+      const refLabel = refPoint.label || refPoint.name || '秝芯旅店六合館';
       let nearestMrt = KAOHSIUNG_MRT_STATIONS[0];
       let minMrtDist = Infinity;
 
@@ -2935,56 +1217,33 @@
         }
       }
 
-      // 步行/接駁至最近捷運站時間 (約 80m/分鐘，最低 3 分鐘，若在旗津額外加 15 分鐘渡輪)
       const isQijin = refPoint.lat < 22.617 && refPoint.lng < 120.275;
       const walkToMrtMins = Math.max(3, Math.ceil(minMrtDist / 80)) + (isQijin ? 15 : 0);
-      // 含候車轉乘(6分) + 高鐵左營站進站過閘門緩衝(20分)
       const totalMinutesNeeded = walkToMrtMins + nearestMrt.minsToHsr + 26;
       const directDistToHsrKm = (calculateDistanceMeters(refPoint.lat, refPoint.lng, HSR_ZUOYING.lat, HSR_ZUOYING.lng) / 1000).toFixed(1);
 
-      // 12/17 返程高鐵 17:25 = 1045 分鐘
       const departMins = 17 * 60 + 25;
       const minsLeftUntilTrain = departMins - currentMins;
       const slackMins = minsLeftUntilTrain - totalMinutesNeeded;
 
-      if (dateStr === '2026/12/15' && currentMins < 10 * 60 + 40) {
-        timelineTitleEl.textContent = '12/15 09:01 台北高鐵南下 → 預計 10:35 抵達左營';
-        transitTextEl.textContent = `抵達左營後可轉乘捷運至「秝芯旅店六合館」（約 25 分鐘）。目前已收錄全部 ${RESTAURANTS_DATA.length} 間名單皆可依此規劃首日午餐。`;
-        return;
-      }
+      timelineTitleEl.textContent = '17:25 左營高鐵返程';
+      transitBadgeEl.textContent = `需預留 ${totalMinutesNeeded} 分`;
+      transitTextEl.textContent = `${refLabel} → ${nearestMrt.name.replace(/ \([A-Z0-9/]+\)/, '')}轉乘 · 距左營 ${directDistToHsrKm} km`;
 
-      if (dateStr === '2026/12/17') {
-        timelineTitleEl.textContent = `12/17 返程警戒：17:25 高鐵左營北上（需預留 ${totalMinutesNeeded} 分鐘）`;
-        transitTextEl.innerHTML = `以「${refLabel}」估算：距左營高鐵 ${directDistToHsrKm} km，最近捷運「${nearestMrt.name}」（步行/接駁約 ${walkToMrtMins} 分 ＋ 捷運車程 ${nearestMrt.minsToHsr} 分 ＋ 進站緩衝 26 分）。`;
-
-        // 僅當日期確實為 2026/12/17 且距離 17:25 在 240 分鐘內、剩餘緩衝 <= 20 分鐘才觸發警示
-        if (!isNaN(minsLeftUntilTrain) && minsLeftUntilTrain > 0 && minsLeftUntilTrain <= 240 && slackMins <= 20) {
-          const alertKey = `${dateStr}-${Math.floor(currentMins / 10)}-${refLabel}`;
-          if (state.hsrAlertDismissedKey !== alertKey) {
-            const modal = document.getElementById('hsrAlertModal');
-            const msgEl = document.getElementById('hsrAlertMessage');
-            if (slackMins < 0) {
-              msgEl.innerHTML = `距離 17:25 左營高鐵發車僅剩 <strong>${minsLeftUntilTrain} 分鐘</strong>！從「${refLabel}」前往${nearestMrt.name}轉乘捷運至左營站預估需 <strong>${totalMinutesNeeded} 分鐘</strong>，時間已嚴重不足，請立即出發！`;
-            } else {
-              msgEl.innerHTML = `距離 17:25 左營高鐵發車剩 <strong>${minsLeftUntilTrain} 分鐘</strong>。從「${refLabel}」經由${nearestMrt.name}轉乘至左營站約需 <strong>${totalMinutesNeeded} 分鐘</strong>（僅剩 ${slackMins} 分鐘緩衝），建議準備收尾前往車站！`;
-            }
-            modal.classList.remove('hidden');
-            state.hsrAlertDismissedKey = alertKey;
-          }
+      if (!isNaN(minsLeftUntilTrain) && minsLeftUntilTrain > 0 && slackMins <= 20) {
+        const alertKey = `${dateStr}-${Math.floor(currentMins / 10)}-${refLabel}`;
+        if (state.hsrAlertDismissedKey !== alertKey) {
+          const modal = document.getElementById('hsrAlertModal');
+          const msgEl = document.getElementById('hsrAlertMessage');
+          msgEl.innerHTML = slackMins < 0
+            ? `距 17:25 發車僅剩 <strong>${minsLeftUntilTrain} 分</strong>！從「${refLabel}」轉乘捷運至左營站需 <strong>${totalMinutesNeeded} 分</strong>，請立即出發！`
+            : `距 17:25 發車剩 <strong>${minsLeftUntilTrain} 分</strong>，從「${refLabel}」至左營站約需 <strong>${totalMinutesNeeded} 分</strong>（緩衝 ${slackMins} 分），建議準備前往車站。`;
+          modal.classList.remove('hidden');
+          state.hsrAlertDismissedKey = alertKey;
         }
-        return;
       }
-
-      // 平日/住宿期間顯示
-      timelineTitleEl.textContent = `住宿據點：秝芯旅店六合館 · 12/17 17:25 左營高鐵返程`;
-      transitTextEl.textContent = `目前基準點「${refLabel}」距左營高鐵 ${directDistToHsrKm} km，最近為${nearestMrt.name}，轉乘回左營高鐵站預估需 ${totalMinutesNeeded} 分鐘。`;
     }
 
-    /**
-     * ============================================================================
-     * 8. Plus Code / Google Maps 地標與店名自動補全邏輯
-     * ============================================================================
-     */
     function setAnchorPoint(label, lat, lng) {
       state.anchor = { label, lat, lng };
       saveAnchorState();
@@ -3016,17 +1275,12 @@
         showToast('請輸入 Plus Code、車站、量販店、地標或店名');
         return;
       }
-
-      // 1. 嘗試解析 Plus Code
       const plusParsed = PlusCodeDecoder.parseToCoords(text);
       if (plusParsed) {
         setAnchorPoint(`Plus Code (${plusParsed.normalizedCode})`, plusParsed.lat, plusParsed.lng);
         return;
       }
-
       const lower = text.toLowerCase();
-
-      // 2. 比對高雄交通節點 / 量販 / 連鎖 / 熱門地標
       const placeMatch = KAOHSIUNG_PLACES.find(
         p => p.name.toLowerCase().includes(lower) || p.sub.toLowerCase().includes(lower) || (p.type && p.type.toLowerCase().includes(lower))
       );
@@ -3034,8 +1288,6 @@
         setAnchorPoint(placeMatch.name, placeMatch.lat, placeMatch.lng);
         return;
       }
-
-      // 3. 比對內建餐廳店名或地址
       const restMatch = RESTAURANTS_DATA.find(
         r => r.name.toLowerCase().includes(lower) || r.address.toLowerCase().includes(lower)
       );
@@ -3043,14 +1295,12 @@
         setAnchorPoint(restMatch.name, restMatch.lat, restMatch.lng);
         return;
       }
-
       showToast('找不到相符地點，請從下方建議清單點選');
     }
 
     function renderAnchorSuggestions(keyword) {
       const box = document.getElementById('anchorSuggestions');
       const q = keyword.trim().toLowerCase();
-
       const plusParsed = PlusCodeDecoder.parseToCoords(keyword);
       let itemsHTML = '';
 
@@ -3067,7 +1317,6 @@
         `;
       }
 
-      // 比對高雄全城地標（飯店、高鐵、台鐵、捷運、量販店、連鎖店、景點）
       const matchedPlaces = q
         ? KAOHSIUNG_PLACES.filter(p =>
             p.name.toLowerCase().includes(q) ||
@@ -3084,7 +1333,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-[13px] font-medium truncate">${p.name}</span>
-                ${p.type ? `<span class="px-1.5 py-0.2 rounded bg-[var(--ios-fill)] text-[10px] font-medium text-[var(--ios-secondary-label)] shrink-0">${p.type}</span>` : ''}
+                ${p.type ? `<span class="px-1.5 py-0.5 rounded bg-[var(--ios-fill)] text-[10px] font-medium text-[var(--ios-secondary-label)] shrink-0">${p.type}</span>` : ''}
               </div>
               <div class="text-[11px] text-[var(--ios-secondary-label)] truncate mt-0.5">${p.sub}</div>
             </div>
@@ -3093,7 +1342,6 @@
         `).join('');
       }
 
-      // 比對清單內所有餐廳小店與地址
       const matchedRestaurants = q
         ? RESTAURANTS_DATA.filter(r =>
             r.name.toLowerCase().includes(q) ||
@@ -3110,7 +1358,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-[13px] font-medium truncate">${r.name}</span>
-                <span class="px-1.5 py-0.2 rounded bg-[#007AFF]/10 text-[10px] font-medium text-[var(--ios-blue)] shrink-0">${r.category}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#007AFF]/10 text-[10px] font-medium text-[var(--ios-blue)] shrink-0">${r.category}</span>
               </div>
               <div class="text-[11px] text-[var(--ios-secondary-label)] truncate mt-0.5">${r.address}</div>
             </div>
@@ -3133,15 +1381,9 @@
       });
     }
 
-    /**
-     * ============================================================================
-     * 9. UI 渲染與 Google Maps 導航連結生成 (Apple Human Interface Guidelines)
-     * ============================================================================
-     */
     function initCategoryDropdown() {
       const selectEl = document.getElementById('categorySelect');
       const categories = [...new Set(RESTAURANTS_DATA.map(r => r.category))];
-
       selectEl.innerHTML = `<option value="ALL">類別：全部分類 (${categories.length})</option>` +
         categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
     }
@@ -3154,7 +1396,6 @@
     }
 
     function buildGoogleMapsNavUrl(item) {
-      // 使用 Google Maps 官方通用導航與搜尋 URL Scheme，iOS 上會順暢喚起 Google Maps App 或網頁導航
       const query = encodeURIComponent(`${item.name} ${item.address}`);
       return `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
@@ -3164,14 +1405,14 @@
       const { status, distanceMeters } = item;
 
       let statusTextColor = 'text-[var(--ios-secondary-label)]';
-      let ringStyle = 'border border-[var(--ios-separator)]';
+      let ringStyle = '';
 
       if (status.level === 1) {
         statusTextColor = 'text-[#FF3B30] dark:text-[#FF453A] font-semibold';
-        ringStyle = 'border border-[#FF3B30]/40';
+        ringStyle = '!border-[#FF3B30]/45';
       } else if (status.level === 2) {
         statusTextColor = 'text-[#FF9500] dark:text-[#FF9F0A] font-semibold';
-        ringStyle = 'border border-[#FF9500]/40';
+        ringStyle = '!border-[#FF9500]/45';
       } else if (status.level === 3) {
         statusTextColor = 'text-[#34C759] dark:text-[#30D158] font-semibold';
       }
@@ -3185,7 +1426,6 @@
 
       return `
         <article class="ios-card p-4 ${ringStyle} ${isEaten ? 'opacity-50' : ''}">
-          <!-- 第一列：緊急狀態指示燈 + 距離膠囊 -->
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="inline-flex items-center gap-1.5 text-[12px] min-w-0 ${statusTextColor}">
               <span class="w-2 h-2 rounded-full shrink-0 ${status.dotColor}"></span>
@@ -3196,7 +1436,6 @@
             </span>
           </div>
 
-          <!-- 第二列：店名 + 消費價位區間與官方類別 -->
           <div class="flex items-start justify-between gap-2 mb-1">
             <h2 class="text-[17px] font-bold tracking-tight leading-snug ${isEaten ? 'line-through text-[var(--ios-tertiary-label)]' : ''}">
               ${item.name}
@@ -3211,12 +1450,10 @@
             </div>
           </div>
 
-          <!-- 第三列：今日營業時間 / 下次開門時間 -->
           <div class="text-[13px] mb-3.5">
             ${subTimeText}
           </div>
 
-          <!-- 第四列：iOS 圓形已訪勾選框 + Google Maps 開啟地圖按鈕 -->
           <div class="flex items-center justify-between pt-3 border-t border-[var(--ios-separator)]">
             <label class="inline-flex items-center gap-2.5 cursor-pointer select-none py-0.5 pr-4 whitespace-nowrap">
               <input type="checkbox" data-id="${item.id}" class="eaten-checkbox ios-checkbox" ${isEaten ? 'checked' : ''} />
@@ -3269,15 +1506,9 @@
         if (state.sortMode === 'distance' && a.distanceMeters !== null && b.distanceMeters !== null) {
           return a.distanceMeters - b.distanceMeters;
         }
-        if (a.status.level !== b.status.level) {
-          return a.status.level - b.status.level;
-        }
-        if (a.status.minsToClose !== b.status.minsToClose) {
-          return a.status.minsToClose - b.status.minsToClose;
-        }
-        if (a.distanceMeters !== null && b.distanceMeters !== null) {
-          return a.distanceMeters - b.distanceMeters;
-        }
+        if (a.status.level !== b.status.level) return a.status.level - b.status.level;
+        if (a.status.minsToClose !== b.status.minsToClose) return a.status.minsToClose - b.status.minsToClose;
+        if (a.distanceMeters !== null && b.distanceMeters !== null) return a.distanceMeters - b.distanceMeters;
         return 0;
       };
 
@@ -3328,93 +1559,272 @@
       });
     }
 
-    /**
-     * ============================================================================
-     * 7.5 12/17 17:25 高鐵左營北上返程警戒（僅於最後一天 12/17 中午 12:00 過後顯示）
-     * ============================================================================
-     */
-    function evaluateHsrTransitStatus(evalDate) {
-      const timelineCardEl = document.getElementById('tripTimelineCard');
-      const timelineTitleEl = document.getElementById('tripPhaseTitle');
-      const transitBadgeEl = document.getElementById('transitBadgePill');
-      const transitTextEl = document.getElementById('transitEstimateText');
+    function initTimeWheels() {
+      const hourWheel = document.getElementById('hourWheel');
+      const minuteWheel = document.getElementById('minuteWheel');
+      const ITEM_H = 36;
 
-      const yyyy = evalDate.getFullYear();
-      const mm = String(evalDate.getMonth() + 1).padStart(2, '0');
-      const dd = String(evalDate.getDate()).padStart(2, '0');
-      const dateStr = `${yyyy}/${mm}/${dd}`;
-      const currentMins = evalDate.getHours() * 60 + evalDate.getMinutes();
+      hourWheel.innerHTML = Array.from({ length: 24 }, (_, h) => {
+        const hh = String(h).padStart(2, '0');
+        return `<div class="ios-wheel-item" data-val="${hh}">${hh}</div>`;
+      }).join('');
 
-      // 僅在最後一天 2026/12/17 中午 12:00 (720 分) 過後才顯示返程警戒，其餘時間隱藏避免干擾
-      if (dateStr !== '2026/12/17' || currentMins < 12 * 60) {
-        timelineCardEl.classList.add('hidden');
-        return;
+      minuteWheel.innerHTML = Array.from({ length: 60 }, (_, m) => {
+        const mm = String(m).padStart(2, '0');
+        return `<div class="ios-wheel-item" data-val="${mm}">${mm}</div>`;
+      }).join('');
+
+      function syncWheelVisual(col) {
+        const idx = Math.max(0, Math.min(col.children.length - 1, Math.round(col.scrollTop / ITEM_H)));
+        Array.from(col.children).forEach((el, i) => {
+          el.classList.toggle('selected', i === idx);
+        });
+        return col.children[idx]?.dataset.val || '00';
       }
 
-      timelineCardEl.classList.remove('hidden');
-
-      const refPoint = state.anchor || HOTEL_LIXIN;
-      const refLabel = refPoint.label || refPoint.name || '秝芯旅店六合館';
-      let nearestMrt = KAOHSIUNG_MRT_STATIONS[0];
-      let minMrtDist = Infinity;
-
-      for (const st of KAOHSIUNG_MRT_STATIONS) {
-        const d = calculateDistanceMeters(refPoint.lat, refPoint.lng, st.lat, st.lng);
-        if (d < minMrtDist) {
-          minMrtDist = d;
-          nearestMrt = st;
+      function commitWheelTime() {
+        const hh = syncWheelVisual(hourWheel);
+        const mm = syncWheelVisual(minuteWheel);
+        state.simTime = `${hh}:${mm}`;
+        if (state.simDate === 'real') {
+          state.simDate = '2026/12/15';
+          document.getElementById('simDateSelect').value = '2026/12/15';
         }
+        render();
       }
 
-      const isQijin = refPoint.lat < 22.617 && refPoint.lng < 120.275;
-      const walkToMrtMins = Math.max(3, Math.ceil(minMrtDist / 80)) + (isQijin ? 15 : 0);
-      const totalMinutesNeeded = walkToMrtMins + nearestMrt.minsToHsr + 26;
-      const directDistToHsrKm = (calculateDistanceMeters(refPoint.lat, refPoint.lng, HSR_ZUOYING.lat, HSR_ZUOYING.lng) / 1000).toFixed(1);
+      let wheelTimer = null;
+      [hourWheel, minuteWheel].forEach(col => {
+        col.addEventListener('scroll', () => {
+          syncWheelVisual(col);
+          clearTimeout(wheelTimer);
+          wheelTimer = setTimeout(commitWheelTime, 90);
+        }, { passive: true });
+      });
 
-      // 12/17 返程高鐵 17:25 = 1045 分鐘
-      const departMins = 17 * 60 + 25;
-      const minsLeftUntilTrain = departMins - currentMins;
-      const slackMins = minsLeftUntilTrain - totalMinutesNeeded;
+      hourWheel.querySelectorAll('.ios-wheel-item').forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          hourWheel.scrollTo({ top: idx * ITEM_H, behavior: 'smooth' });
+          setTimeout(commitWheelTime, 120);
+        });
+      });
 
-      timelineTitleEl.textContent = `17:25 左營高鐵返程`;
-      transitBadgeEl.textContent = `需預留 ${totalMinutesNeeded} 分`;
-      transitTextEl.textContent = `${refLabel} → ${nearestMrt.name.replace(/ \([A-Z0-9/]+\)/, '')}轉乘 · 距左營 ${directDistToHsrKm} km`;
+      minuteWheel.querySelectorAll('.ios-wheel-item').forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          minuteWheel.scrollTo({ top: idx * ITEM_H, behavior: 'smooth' });
+          setTimeout(commitWheelTime, 120);
+        });
+      });
 
-      if (!isNaN(minsLeftUntilTrain) && minsLeftUntilTrain > 0 && slackMins <= 20) {
-        const alertKey = `${dateStr}-${Math.floor(currentMins / 10)}-${refLabel}`;
-        if (state.hsrAlertDismissedKey !== alertKey) {
-          const modal = document.getElementById('hsrAlertModal');
-          const msgEl = document.getElementById('hsrAlertMessage');
-          if (slackMins < 0) {
-            msgEl.innerHTML = `距 17:25 發車僅剩 <strong>${minsLeftUntilTrain} 分</strong>！從「${refLabel}」轉乘捷運至左營站需 <strong>${totalMinutesNeeded} 分</strong>，請立即出發！`;
-          } else {
-            msgEl.innerHTML = `距 17:25 發車剩 <strong>${minsLeftUntilTrain} 分</strong>，從「${refLabel}」至左營站約需 <strong>${totalMinutesNeeded} 分</strong>（緩衝 ${slackMins} 分），建議準備前往車站。`;
-          }
-          modal.classList.remove('hidden');
-          state.hsrAlertDismissedKey = alertKey;
-        }
-      }
+      return function setWheelToTime(timeStr, smooth = false) {
+        const [h, m] = String(timeStr || '12:30').split(':').map(Number);
+        const hIdx = isNaN(h) ? 12 : Math.max(0, Math.min(23, h));
+        const mIdx = isNaN(m) ? 30 : Math.max(0, Math.min(59, m));
+        hourWheel.scrollTo({ top: hIdx * ITEM_H, behavior: smooth ? 'smooth' : 'auto' });
+        minuteWheel.scrollTo({ top: mIdx * ITEM_H, behavior: smooth ? 'smooth' : 'auto' });
+        setTimeout(() => {
+          syncWheelVisual(hourWheel);
+          syncWheelVisual(minuteWheel);
+        }, 40);
+      };
     }
-/* ... existing code ... -->
-    function createCardHTML(item) {
-      const isEaten = state.eatenIds.has(item.id);
-      const { status, distanceMeters } = item;
 
-      let statusTextColor = 'text-[var(--ios-secondary-label)]';
-      let ringStyle = '';
+    function initEvents() {
+      const setWheelToTime = initTimeWheels();
 
-      if (status.level === 1) {
-        statusTextColor = 'text-[#FF3B30] dark:text-[#FF453A] font-semibold';
-        ringStyle = '!border-[#FF3B30]/45';
-      } else if (status.level === 2) {
-        statusTextColor = 'text-[#FF9500] dark:text-[#FF9F0A] font-semibold';
-        ringStyle = '!border-[#FF9500]/45';
-      } else if (status.level === 3) {
-        statusTextColor = 'text-[#34C759] dark:text-[#30D158] font-semibold';
+      const toggleSimBtn = document.getElementById('toggleSimBtn');
+      const simPanel = document.getElementById('simPanel');
+      const simDateSelect = document.getElementById('simDateSelect');
+      const resetRealTimeBtn = document.getElementById('resetRealTimeBtn');
+
+      toggleSimBtn.addEventListener('click', () => {
+        const willOpen = simPanel.classList.contains('hidden');
+        simPanel.classList.toggle('hidden');
+        if (willOpen) {
+          const baseDate = getEvaluationDateTime();
+          const hh = String(baseDate.getHours()).padStart(2, '0');
+          const mm = String(baseDate.getMinutes()).padStart(2, '0');
+          state.simTime = `${hh}:${mm}`;
+          setWheelToTime(state.simTime, false);
+        }
+      });
+
+      simDateSelect.addEventListener('change', e => {
+        state.simDate = e.target.value;
+        if (state.simDate !== 'real') {
+          setWheelToTime(state.simTime, false);
+        }
+        render();
+      });
+
+      resetRealTimeBtn.addEventListener('click', () => {
+        state.simDate = 'real';
+        state.hsrAlertDismissedKey = '';
+        simDateSelect.value = 'real';
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        state.simTime = `${hh}:${mm}`;
+        setWheelToTime(state.simTime, true);
+        showToast('已恢復為手機真實時間');
+        render();
+      });
+
+      document.getElementById('dismissHsrAlertBtn').addEventListener('click', () => {
+        document.getElementById('hsrAlertModal').classList.add('hidden');
+      });
+
+      const anchorInput = document.getElementById('anchorInput');
+      const applyAnchorBtn = document.getElementById('applyAnchorBtn');
+      const clearAnchorBtn = document.getElementById('clearAnchorBtn');
+      const suggestionsBox = document.getElementById('anchorSuggestions');
+
+      anchorInput.addEventListener('focus', () => renderAnchorSuggestions(anchorInput.value));
+      anchorInput.addEventListener('input', () => renderAnchorSuggestions(anchorInput.value));
+      anchorInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          parseAndApplyAnchorInput(anchorInput.value);
+        }
+      });
+
+      applyAnchorBtn.addEventListener('click', () => parseAndApplyAnchorInput(anchorInput.value));
+
+      clearAnchorBtn.addEventListener('click', () => {
+        state.anchor = null;
+        saveAnchorState();
+        updateAnchorUI();
+        suggestionsBox.classList.add('hidden');
+        if (state.sortMode === 'distance') {
+          state.sortMode = 'urgency';
+          savePrefsState();
+          syncSortButtons();
+        }
+        showToast('已清除位置起點');
+        render();
+      });
+
+      document.getElementById('setHotelAnchorBtn').addEventListener('click', () => {
+        setAnchorPoint(HOTEL_LIXIN.name, HOTEL_LIXIN.lat, HOTEL_LIXIN.lng);
+      });
+
+      document.getElementById('planNextMorningBtn').addEventListener('click', () => {
+        state.anchor = { label: HOTEL_LIXIN.name, lat: HOTEL_LIXIN.lat, lng: HOTEL_LIXIN.lng };
+        saveAnchorState();
+        updateAnchorUI();
+
+        const currentEval = getEvaluationDateTime();
+        const yyyy = currentEval.getFullYear();
+        const mm = String(currentEval.getMonth() + 1).padStart(2, '0');
+        const dd = String(currentEval.getDate()).padStart(2, '0');
+        const todayStr = `${yyyy}/${mm}/${dd}`;
+
+        let nextDay = '2026/12/16';
+        if (todayStr === '2026/12/15') nextDay = '2026/12/16';
+        else if (todayStr === '2026/12/16') nextDay = '2026/12/17';
+        else if (todayStr === '2026/12/17') nextDay = '2026/12/17';
+
+        state.simDate = nextDay;
+        state.simTime = '08:30';
+        simDateSelect.value = nextDay;
+        setWheelToTime('08:30', true);
+
+        state.sortMode = 'distance';
+        savePrefsState();
+        syncSortButtons();
+
+        showToast(`已設為秝芯旅店六合館 · 預覽 ${nextDay} 08:30 早餐`);
+        render();
+      });
+
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#anchorInput') && !e.target.closest('#anchorSuggestions') && !e.target.closest('#applyAnchorBtn')) {
+          suggestionsBox.classList.add('hidden');
+        }
+      });
+
+      const sortUrgencyBtn = document.getElementById('sortUrgencyBtn');
+      const sortDistanceBtn = document.getElementById('sortDistanceBtn');
+
+      function syncSortButtons() {
+        if (state.sortMode === 'urgency') {
+          sortUrgencyBtn.classList.add('active');
+          sortUrgencyBtn.classList.remove('text-[var(--ios-secondary-label)]');
+          sortDistanceBtn.classList.remove('active');
+          sortDistanceBtn.classList.add('text-[var(--ios-secondary-label)]');
+        } else {
+          sortDistanceBtn.classList.add('active');
+          sortDistanceBtn.classList.remove('text-[var(--ios-secondary-label)]');
+          sortUrgencyBtn.classList.remove('active');
+          sortUrgencyBtn.classList.add('text-[var(--ios-secondary-label)]');
+        }
       }
-/* ... existing code ... -->
-      // 還原上次儲存的基準點並初始化渲染
+
+      sortUrgencyBtn.addEventListener('click', () => {
+        state.sortMode = 'urgency';
+        savePrefsState();
+        syncSortButtons();
+        render();
+      });
+
+      sortDistanceBtn.addEventListener('click', () => {
+        if (!state.anchor) {
+          showToast('請先輸入或選擇位置起點');
+          anchorInput.focus();
+          renderAnchorSuggestions(anchorInput.value);
+          return;
+        }
+        state.sortMode = 'distance';
+        savePrefsState();
+        syncSortButtons();
+        render();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        render();
+      });
+
+      const priceSelectEl = document.getElementById('priceSelect');
+      const categorySelectEl = document.getElementById('categorySelect');
+
+      priceSelectEl.addEventListener('change', e => {
+        state.selectedPrice = e.target.value;
+        savePrefsState();
+        render();
+      });
+
+      categorySelectEl.addEventListener('change', e => {
+        state.selectedCategory = e.target.value;
+        savePrefsState();
+        render();
+      });
+
+      document.getElementById('toggleRestingBtn').addEventListener('click', () => {
+        state.restingCollapsed = !state.restingCollapsed;
+        document.getElementById('restingChevron').style.transform = state.restingCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+        render();
+      });
+
+      document.getElementById('toggleDayOffBtn').addEventListener('click', () => {
+        state.dayOffCollapsed = !state.dayOffCollapsed;
+        document.getElementById('dayOffChevron').style.transform = state.dayOffCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+        render();
+      });
+
       updateAnchorUI();
       initCategoryDropdown();
+      priceSelectEl.value = state.selectedPrice;
       categorySelectEl.value = state.selectedCategory;
-/* ... existing code ... -->
+      syncSortButtons();
+      render();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEvents);
+    } else {
+      initEvents();
+    }
+  </script>
+</body>
+</html>

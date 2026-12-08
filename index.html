@@ -21,14 +21,17 @@
 
   <style>
     :root {
-      --ios-bg: #F2F2F7;
-      --ios-card: #FFFFFF;
-      --ios-card-secondary: #F8F8FA;
-      --ios-label: #000000;
-      --ios-secondary-label: #6C6C70;
-      --ios-tertiary-label: #8E8E93;
-      --ios-separator: rgba(60, 60, 67, 0.14);
-      --ios-fill: rgba(118, 118, 128, 0.12);
+      --ios-bg: #EEF2F6;
+      --ios-glass: rgba(255, 255, 255, 0.68);
+      --ios-glass-elevated: rgba(255, 255, 255, 0.82);
+      --ios-card-secondary: rgba(242, 244, 248, 0.72);
+      --ios-label: #0B0F19;
+      --ios-secondary-label: #5C6470;
+      --ios-tertiary-label: #8A93A0;
+      --ios-separator: rgba(15, 23, 42, 0.08);
+      --ios-glass-border: rgba(255, 255, 255, 0.75);
+      --ios-glass-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+      --ios-fill: rgba(120, 130, 145, 0.11);
       --ios-blue: #007AFF;
       --ios-red: #FF3B30;
       --ios-orange: #FF9500;
@@ -37,14 +40,17 @@
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --ios-bg: #000000;
-        --ios-card: #1C1C1E;
-        --ios-card-secondary: #2C2C2E;
-        --ios-label: #FFFFFF;
-        --ios-secondary-label: #AEAEB2;
-        --ios-tertiary-label: #8E8E93;
-        --ios-separator: rgba(84, 84, 88, 0.45);
-        --ios-fill: rgba(118, 118, 128, 0.24);
+        --ios-bg: #07090D;
+        --ios-glass: rgba(28, 30, 36, 0.66);
+        --ios-glass-elevated: rgba(38, 41, 49, 0.82);
+        --ios-card-secondary: rgba(44, 47, 56, 0.65);
+        --ios-label: #F8FAFC;
+        --ios-secondary-label: #9CA3AF;
+        --ios-tertiary-label: #6B7280;
+        --ios-separator: rgba(255, 255, 255, 0.1);
+        --ios-glass-border: rgba(255, 255, 255, 0.14);
+        --ios-glass-shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        --ios-fill: rgba(148, 163, 184, 0.16);
         --ios-blue: #0A84FF;
         --ios-red: #FF453A;
         --ios-orange: #FF9F0A;
@@ -55,53 +61,52 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans TC", sans-serif;
       background-color: var(--ios-bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(0, 122, 255, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(52, 199, 89, 0.06), transparent 40%);
+      background-attachment: fixed;
       color: var(--ios-label);
       -webkit-tap-highlight-color: transparent;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Apple 風格毛玻璃導覽列 */
+    /* Liquid Glass 導覽列 */
     .ios-nav-blur {
-      background-color: rgba(242, 242, 247, 0.85);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background-color: var(--ios-glass-elevated);
+      backdrop-filter: saturate(200%) blur(28px);
+      -webkit-backdrop-filter: saturate(200%) blur(28px);
       border-bottom: 0.5px solid var(--ios-separator);
     }
 
-    @media (prefers-color-scheme: dark) {
-      .ios-nav-blur {
-        background-color: rgba(28, 28, 30, 0.85);
-      }
-    }
-
-    /* Apple 分段控制器 (Segmented Control) */
+    /* Flat HIG 分段控制器 (Segmented Control) */
     .ios-segmented {
       background-color: var(--ios-fill);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 2px;
     }
 
     .ios-segment-btn {
-      border-radius: 7px;
+      border-radius: 8px;
       white-space: nowrap;
       transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
     .ios-segment-btn.active {
-      background-color: var(--ios-card);
+      background-color: var(--ios-glass-elevated);
       color: var(--ios-label);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), inset 0 0.5px 0 rgba(255, 255, 255, 0.6);
     }
 
     @media (prefers-color-scheme: dark) {
       .ios-segment-btn.active {
-        background-color: #636366;
+        background-color: rgba(255, 255, 255, 0.18);
         color: #FFFFFF;
+        box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.2);
       }
     }
 
-    /* iOS 原生風格下拉選單 */
+    /* Flat HIG 下拉選單 */
     .ios-select {
       appearance: none;
       -webkit-appearance: none;
@@ -115,173 +120,32 @@
       background-size: 12px;
     }
 
-    /* iOS 群組卡片質感 */
+    /* Liquid Glass × Flat Design 群組卡片 */
     .ios-card {
-      background-color: var(--ios-card);
-      border-radius: 16px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+      background-color: var(--ios-glass);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border: 1px solid var(--ios-glass-border);
+      border-radius: 18px;
+      box-shadow: var(--ios-glass-shadow);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, background-color 0.2s ease;
     }
 
     .ios-card:active {
       transform: scale(0.985);
     }
 
-    /* iOS 原生風格圓形勾選框 */
-    .ios-checkbox {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ios-tertiary-label);
-      display: inline-grid;
-      place-content: center;
-      transition: all 0.15s ease;
-      cursor: pointer;
+    /* Liquid Glass 浮層面板 */
+    .ios-glass-popover {
+      background-color: var(--ios-glass-elevated);
+      backdrop-filter: saturate(200%) blur(30px);
+      -webkit-backdrop-filter: saturate(200%) blur(30px);
+      border: 1px solid var(--ios-glass-border);
+      box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
     }
-
-    .ios-checkbox:checked {
-      background-color: var(--ios-blue);
-      border-color: var(--ios-blue);
-    }
-
-    .ios-checkbox:checked::after {
-      content: "";
-      width: 6px;
-      height: 10px;
-      border: solid white;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg) translate(-0.5px, -0.5px);
-    }
-
-    /* iOS 原生警告視窗動畫 */
-    @keyframes iosAlertPop {
-      0% { opacity: 0; transform: scale(1.08); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    .ios-alert-box {
-      animation: iosAlertPop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
-    }
-
-    /* Apple iPhone 鬧鐘滾輪選擇器 (Picker Wheel) */
-    .ios-wheel-container {
-      position: relative;
-      height: 132px;
-      overflow: hidden;
-      background-color: var(--ios-fill);
-      border-radius: 12px;
-    }
-
-    .ios-wheel-highlight {
-      position: absolute;
-      left: 4px;
-      right: 4px;
-      top: 50%;
-      height: 36px;
-      transform: translateY(-50%);
-      background-color: rgba(120, 120, 128, 0.16);
-      border-radius: 8px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .ios-wheel-fade-top,
-    .ios-wheel-fade-bottom {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 48px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .ios-wheel-fade-top {
-      top: 0;
-      background: linear-gradient(to bottom, var(--ios-card) 0%, rgba(255, 255, 255, 0) 100%);
-    }
-
-    .ios-wheel-fade-bottom {
-      bottom: 0;
-      background: linear-gradient(to top, var(--ios-card) 0%, rgba(255, 255, 255, 0) 100%);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .ios-wheel-fade-top {
-        background: linear-gradient(to bottom, var(--ios-card) 0%, rgba(28, 28, 30, 0) 100%);
-      }
-      .ios-wheel-fade-bottom {
-        background: linear-gradient(to top, var(--ios-card) 0%, rgba(28, 28, 30, 0) 100%);
-      }
-    }
-
-    .ios-wheel-col {
-      height: 100%;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      position: relative;
-      z-index: 3;
-    }
-
-    .ios-wheel-col::-webkit-scrollbar {
-      display: none;
-    }
-
-    .ios-wheel-pad {
-      height: 48px;
-    }
-
-    .ios-wheel-item {
-      height: 36px;
-      line-height: 36px;
-      text-align: center;
-      scroll-snap-align: center;
-      font-size: 16px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ios-secondary-label);
-      transition: transform 0.12s ease, color 0.12s ease;
-      cursor: pointer;
-    }
-
-    .ios-wheel-item.is-selected {
-      color: var(--ios-label);
-      font-size: 18px;
-      font-weight: 700;
-    }
-  </style>
-</head>
-<body class="min-h-screen antialiased selection:bg-[#007AFF] selection:text-white">
-
-  <!-- 頂部固定導覽列 (iOS Navigation Bar 風格) -->
-  <header class="sticky top-0 z-30 ios-nav-blur">
-    <div class="max-w-lg mx-auto px-4 pt-3 pb-3">
-      <!-- 第一列：標題 + 防折行動作膠囊 -->
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <div class="min-w-0">
-          <h1 class="text-[20px] font-bold tracking-tight leading-tight truncate">
-            高雄三日美食雷達
-          </h1>
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="toggleSimBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-[12px] font-semibold px-2.5 py-1.5 rounded-full bg-[var(--ios-fill)] text-[var(--ios-blue)] active:opacity-70 transition">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span>模擬時間</span>
-          </button>
-          <div class="whitespace-nowrap shrink-0 text-[12px] font-semibold px-2.5 py-1.5 rounded-full bg-[var(--ios-fill)] text-[var(--ios-label)]">
-            已訪 <span id="eatenCount" class="text-[var(--ios-blue)] font-bold">0</span>/<span id="totalCount">0</span>
-          </div>
-        </div>
-      </div>
-
+/* ... existing code ... -->
       <!-- 隱藏的旅程時間模擬器 (iOS Inset Grouped 風格) -->
-      <div id="simPanel" class="hidden mb-2.5 p-3 rounded-2xl bg-[var(--ios-card)] border border-[var(--ios-separator)] text-xs space-y-2.5 shadow-sm">
+      <div id="simPanel" class="hidden mb-2.5 p-3 rounded-2xl ios-glass-popover text-xs space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <span class="font-semibold text-[var(--ios-orange)] whitespace-nowrap">旅程時間模擬</span>
           <button id="resetRealTimeBtn" type="button" class="text-[12px] font-medium text-[var(--ios-blue)] whitespace-nowrap active:opacity-70">恢復手機時間</button>
@@ -312,7 +176,7 @@
 
       <!-- 免授權基準點輸入列：Plus Code 或 附近地標/店名 (具備智慧自動補全) -->
       <div class="relative mb-2.5">
-        <div class="flex items-center gap-1.5 bg-[var(--ios-card)] rounded-xl p-1.5 pl-3 border border-[var(--ios-separator)]">
+        <div class="flex items-center gap-1.5 bg-[var(--ios-glass)] backdrop-blur-xl rounded-xl p-1.5 pl-3 border border-[var(--ios-glass-border)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]">
           <svg class="w-4 h-4 text-[var(--ios-blue)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
@@ -338,14 +202,14 @@
 
         <!-- 快速捷徑列：秝芯旅店六合館 + 明早早餐規劃 -->
         <div class="flex items-center gap-1.5 mt-1.5 overflow-x-auto no-scrollbar">
-          <button id="setHotelAnchorBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[var(--ios-card)] border border-[var(--ios-separator)] text-[11px] font-semibold text-[var(--ios-label)] active:opacity-70">
+          <button id="setHotelAnchorBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[var(--ios-glass)] backdrop-blur-md border border-[var(--ios-glass-border)] text-[11px] font-semibold text-[var(--ios-label)] active:opacity-70">
             <svg class="w-3 h-3 text-[var(--ios-blue)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
               <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
             <span>設為秝芯旅店六合館</span>
           </button>
-          <button id="planNextMorningBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[var(--ios-card)] border border-[var(--ios-separator)] text-[11px] font-semibold text-[var(--ios-orange)] active:opacity-70">
+          <button id="planNextMorningBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[var(--ios-glass)] backdrop-blur-md border border-[var(--ios-glass-border)] text-[11px] font-semibold text-[var(--ios-orange)] active:opacity-70">
             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -360,7 +224,7 @@
         </div>
 
         <!-- 自動補全建議清單 (可即時顯示高鐵站、台鐵站、捷運站、量販店、連鎖店、商圈與餐廳店名) -->
-        <div id="anchorSuggestions" class="hidden absolute left-0 right-0 mt-1.5 rounded-2xl bg-[var(--ios-card)] border border-[var(--ios-separator)] shadow-xl overflow-hidden z-40 max-h-72 overflow-y-auto divide-y divide-[var(--ios-separator)]">
+        <div id="anchorSuggestions" class="hidden absolute left-0 right-0 mt-1.5 rounded-2xl ios-glass-popover overflow-hidden z-40 max-h-72 overflow-y-auto divide-y divide-[var(--ios-separator)]">
         </div>
       </div>
 
@@ -413,8 +277,8 @@
   </div>
 
   <!-- iOS 原生風格高鐵返程時間警戒視窗 (12/17 17:25 左營發車) -->
-  <div id="hsrAlertModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-6 bg-black/45 backdrop-blur-xs">
-    <div class="ios-alert-box w-full max-w-[300px] rounded-[18px] bg-[var(--ios-card)]/95 backdrop-blur-xl shadow-2xl overflow-hidden border border-[var(--ios-separator)] text-center">
+  <div id="hsrAlertModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-6 bg-black/40 backdrop-blur-md">
+    <div class="ios-alert-box w-full max-w-[300px] rounded-[22px] ios-glass-popover overflow-hidden text-center">
       <div class="p-5 pb-4">
         <div class="w-10 h-10 rounded-full bg-[#FF3B30]/15 text-[#FF3B30] flex items-center justify-center mx-auto mb-2.5">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -441,40 +305,17 @@
   </div>
 
   <!-- 主清單容器 -->
-  <main class="max-w-lg mx-auto px-4 pt-3.5 pb-24 space-y-3.5">
-    <!-- 行程時間軸與高鐵返程狀態橫幅 -->
-    <div id="tripTimelineCard" class="ios-card p-3.5 border border-[var(--ios-separator)]">
-      <div class="flex items-center justify-between gap-2 mb-1">
-        <div class="text-[13px] font-semibold flex items-center gap-1.5 min-w-0">
-          <svg class="w-4 h-4 text-[var(--ios-blue)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="3" width="16" height="16" rx="2"></rect>
-            <path d="M4 11h16"></path>
-            <path d="M12 3v8"></path>
-            <path d="M8 19l-2 3"></path>
-            <path d="M18 22l-2-3"></path>
-            <circle cx="8" cy="15" r="1"></circle>
-            <circle cx="16" cy="15" r="1"></circle>
-          </svg>
-          <span id="tripPhaseTitle" class="truncate">行程軸：12/15 09:01 台北南下 → 12/17 17:25 左營北上</span>
+  <main class="max-w-lg mx-auto px-4 pt-3.5 pb-24 space-y-3">
+    <!-- 返程警戒提示（僅於最後一天 12/17 中午 12:00 過後顯示） -->
+    <div id="tripTimelineCard" class="hidden ios-card px-3.5 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-[var(--ios-orange)] shrink-0"></span>
+          <span id="tripPhaseTitle" class="text-[13px] font-semibold truncate">17:25 左營高鐵返程</span>
         </div>
+        <span id="transitBadgePill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ios-fill)] text-[var(--ios-blue)] whitespace-nowrap shrink-0"></span>
       </div>
-      <p id="transitEstimateText" class="text-[12px] text-[var(--ios-secondary-label)] leading-relaxed">
-        住宿據點：秝芯旅店六合館（近捷運市議會站 / 美麗島站）。設定目前位置後，系統將自動計算轉乘捷運至高鐵左營站所需時間。
-      </p>
-    </div>
-
-    <!-- 批次資料進度提示 (iOS Inset Grouped Callout) -->
-    <div class="ios-card p-3.5 border border-[var(--ios-separator)]">
-      <div class="text-[13px] font-semibold flex items-center gap-1.5 mb-1">
-        <svg class="w-4 h-4 text-[var(--ios-green)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
-        <span id="dbStatusTitle">已完整收錄全部 188 間高雄美食（支援離線秒開）</span>
-      </div>
-      <p class="text-[12px] text-[var(--ios-secondary-label)] leading-relaxed">
-        已內建 Service Worker 離線快取與全台鐵、高雄捷運紅橘線、環狀輕軌全線、幹線公車、好市多、家樂福及全部 188 間小店座標，在捷運地下站無網路也能正常運作。
-      </p>
+      <p id="transitEstimateText" class="text-[12px] text-[var(--ios-secondary-label)] mt-1 truncate"></p>
     </div>
 
     <!-- 營業中清單 -->
@@ -482,7 +323,7 @@
 
     <!-- 休息中 / 本日公休 可摺疊區塊 -->
     <section id="closedSection" class="pt-1 space-y-2.5">
-      <button id="toggleRestingBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[var(--ios-card)] border border-[var(--ios-separator)] text-[13px] font-semibold active:opacity-80 transition">
+      <button id="toggleRestingBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl ios-card text-[13px] font-semibold active:opacity-80 transition">
         <span class="flex items-center gap-2 whitespace-nowrap">
           <span class="w-2.5 h-2.5 rounded-full bg-[#007AFF] inline-block shrink-0"></span>
           <span>休息中・今日還有機會 (<span id="restingCount">0</span>)</span>
@@ -493,7 +334,7 @@
       </button>
       <div id="restingList" class="space-y-2.5"></div>
 
-      <button id="toggleDayOffBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[var(--ios-card)] border border-[var(--ios-separator)] text-[13px] font-semibold active:opacity-80 transition">
+      <button id="toggleDayOffBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl ios-card text-[13px] font-semibold active:opacity-80 transition">
         <span class="flex items-center gap-2 whitespace-nowrap">
           <span class="w-2.5 h-2.5 rounded-full bg-[var(--ios-tertiary-label)] inline-block shrink-0"></span>
           <span>本日公休 (<span id="dayOffCount">0</span>)</span>
@@ -3489,278 +3330,91 @@
 
     /**
      * ============================================================================
-     * 10. 互動控制初始化
+     * 7.5 12/17 17:25 高鐵左營北上返程警戒（僅於最後一天 12/17 中午 12:00 過後顯示）
      * ============================================================================
      */
-    document.addEventListener('DOMContentLoaded', () => {
-      // 價位與類別下拉選單
-      const priceSelectEl = document.getElementById('priceSelect');
-      const categorySelectEl = document.getElementById('categorySelect');
-      priceSelectEl.value = state.selectedPrice;
+    function evaluateHsrTransitStatus(evalDate) {
+      const timelineCardEl = document.getElementById('tripTimelineCard');
+      const timelineTitleEl = document.getElementById('tripPhaseTitle');
+      const transitBadgeEl = document.getElementById('transitBadgePill');
+      const transitTextEl = document.getElementById('transitEstimateText');
 
-      priceSelectEl.addEventListener('change', e => {
-        state.selectedPrice = e.target.value;
-        savePrefsState();
-        render();
-      });
+      const yyyy = evalDate.getFullYear();
+      const mm = String(evalDate.getMonth() + 1).padStart(2, '0');
+      const dd = String(evalDate.getDate()).padStart(2, '0');
+      const dateStr = `${yyyy}/${mm}/${dd}`;
+      const currentMins = evalDate.getHours() * 60 + evalDate.getMinutes();
 
-      categorySelectEl.addEventListener('change', e => {
-        state.selectedCategory = e.target.value;
-        savePrefsState();
-        render();
-      });
-
-      // 搜尋框
-      document.getElementById('searchInput').addEventListener('input', e => {
-        state.searchQuery = e.target.value;
-        render();
-      });
-
-      // 基準點輸入框即時自動補全與控制事件
-      const anchorInput = document.getElementById('anchorInput');
-      const anchorSuggestions = document.getElementById('anchorSuggestions');
-
-      anchorInput.addEventListener('focus', () => {
-        renderAnchorSuggestions(anchorInput.value);
-      });
-
-      anchorInput.addEventListener('input', e => {
-        renderAnchorSuggestions(e.target.value);
-      });
-
-      document.getElementById('applyAnchorBtn').addEventListener('click', () => {
-        parseAndApplyAnchorInput(anchorInput.value);
-      });
-
-      anchorInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          parseAndApplyAnchorInput(anchorInput.value);
-        }
-      });
-
-      document.getElementById('clearAnchorBtn').addEventListener('click', () => {
-        state.anchor = null;
-        saveAnchorState();
-        updateAnchorUI();
-        renderAnchorSuggestions('');
-        showToast('已清除位置起點');
-        render();
-      });
-
-      document.addEventListener('click', e => {
-        if (!e.target.closest('#anchorInput') && !e.target.closest('#anchorSuggestions') && !e.target.closest('#applyAnchorBtn')) {
-          anchorSuggestions.classList.add('hidden');
-        }
-      });
-
-      // 排序分段控制器與休息中摺疊按鈕
-      function updateSortUI() {
-        const urgencyBtn = document.getElementById('sortUrgencyBtn');
-        const distanceBtn = document.getElementById('sortDistanceBtn');
-        const isDist = state.sortMode === 'distance';
-
-        urgencyBtn.classList.toggle('active', !isDist);
-        urgencyBtn.classList.toggle('text-[var(--ios-secondary-label)]', isDist);
-
-        distanceBtn.classList.toggle('active', isDist);
-        distanceBtn.classList.toggle('text-[var(--ios-secondary-label)]', !isDist);
+      // 僅在最後一天 2026/12/17 中午 12:00 (720 分) 過後才顯示返程警戒，其餘時間隱藏避免干擾
+      if (dateStr !== '2026/12/17' || currentMins < 12 * 60) {
+        timelineCardEl.classList.add('hidden');
+        return;
       }
 
-      document.getElementById('sortUrgencyBtn').addEventListener('click', () => {
-        state.sortMode = 'urgency';
-        savePrefsState();
-        updateSortUI();
-        render();
-      });
+      timelineCardEl.classList.remove('hidden');
 
-      document.getElementById('sortDistanceBtn').addEventListener('click', () => {
-        if (!state.anchor) {
-          showToast('請先設定位置起點再依距離排序');
-          anchorInput.focus();
-          renderAnchorSuggestions(anchorInput.value);
-          return;
+      const refPoint = state.anchor || HOTEL_LIXIN;
+      const refLabel = refPoint.label || refPoint.name || '秝芯旅店六合館';
+      let nearestMrt = KAOHSIUNG_MRT_STATIONS[0];
+      let minMrtDist = Infinity;
+
+      for (const st of KAOHSIUNG_MRT_STATIONS) {
+        const d = calculateDistanceMeters(refPoint.lat, refPoint.lng, st.lat, st.lng);
+        if (d < minMrtDist) {
+          minMrtDist = d;
+          nearestMrt = st;
         }
-        state.sortMode = 'distance';
-        savePrefsState();
-        updateSortUI();
-        render();
-      });
+      }
 
-      document.getElementById('sortDistanceBtn').addEventListener('click', () => {
-        if (!state.anchor) {
-          showToast('請先設定位置起點再依距離排序');
-          anchorInput.focus();
-          renderAnchorSuggestions(anchorInput.value);
-          return;
-        }
-        state.sortMode = 'distance';
-        updateSortUI();
-        render();
-      });
+      const isQijin = refPoint.lat < 22.617 && refPoint.lng < 120.275;
+      const walkToMrtMins = Math.max(3, Math.ceil(minMrtDist / 80)) + (isQijin ? 15 : 0);
+      const totalMinutesNeeded = walkToMrtMins + nearestMrt.minsToHsr + 26;
+      const directDistToHsrKm = (calculateDistanceMeters(refPoint.lat, refPoint.lng, HSR_ZUOYING.lat, HSR_ZUOYING.lng) / 1000).toFixed(1);
 
-      document.getElementById('toggleRestingBtn').addEventListener('click', () => {
-        state.restingCollapsed = !state.restingCollapsed;
-        document.getElementById('restingChevron').style.transform = state.restingCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
-        render();
-      });
+      // 12/17 返程高鐵 17:25 = 1045 分鐘
+      const departMins = 17 * 60 + 25;
+      const minsLeftUntilTrain = departMins - currentMins;
+      const slackMins = minsLeftUntilTrain - totalMinutesNeeded;
 
-      document.getElementById('toggleDayOffBtn').addEventListener('click', () => {
-        state.dayOffCollapsed = !state.dayOffCollapsed;
-        document.getElementById('dayOffChevron').style.transform = state.dayOffCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
-        render();
-      });
+      timelineTitleEl.textContent = `17:25 左營高鐵返程`;
+      transitBadgeEl.textContent = `需預留 ${totalMinutesNeeded} 分`;
+      transitTextEl.textContent = `${refLabel} → ${nearestMrt.name.replace(/ \([A-Z0-9/]+\)/, '')}轉乘 · 距左營 ${directDistToHsrKm} km`;
 
-      // 時間模擬器開關與 iPhone 鬧鐘滾輪選擇器
-      const simPanel = document.getElementById('simPanel');
-      const hourWheel = document.getElementById('hourWheel');
-      const minuteWheel = document.getElementById('minuteWheel');
-      const ITEM_HEIGHT = 36;
-
-      function buildWheel(wheelEl, count, onSelectValue) {
-        wheelEl.innerHTML = '';
-        const topPad = document.createElement('div');
-        topPad.className = 'ios-wheel-pad';
-        wheelEl.appendChild(topPad);
-
-        const items = [];
-        for (let i = 0; i < count; i++) {
-          const valStr = String(i).padStart(2, '0');
-          const el = document.createElement('div');
-          el.className = 'ios-wheel-item';
-          el.dataset.value = valStr;
-          el.textContent = `${valStr}`;
-          el.addEventListener('click', () => {
-            wheelEl.scrollTo({ top: i * ITEM_HEIGHT, behavior: 'smooth' });
-          });
-          wheelEl.appendChild(el);
-          items.push(el);
-        }
-
-        const botPad = document.createElement('div');
-        botPad.className = 'ios-wheel-pad';
-        wheelEl.appendChild(botPad);
-
-        let scrollTimer = null;
-        function syncHighlight(commitChange) {
-          const idx = Math.max(0, Math.min(count - 1, Math.round(wheelEl.scrollTop / ITEM_HEIGHT)));
-          items.forEach((item, i) => {
-            item.classList.toggle('is-selected', i === idx);
-          });
-          if (commitChange) {
-            onSelectValue(String(idx).padStart(2, '0'));
+      if (!isNaN(minsLeftUntilTrain) && minsLeftUntilTrain > 0 && slackMins <= 20) {
+        const alertKey = `${dateStr}-${Math.floor(currentMins / 10)}-${refLabel}`;
+        if (state.hsrAlertDismissedKey !== alertKey) {
+          const modal = document.getElementById('hsrAlertModal');
+          const msgEl = document.getElementById('hsrAlertMessage');
+          if (slackMins < 0) {
+            msgEl.innerHTML = `距 17:25 發車僅剩 <strong>${minsLeftUntilTrain} 分</strong>！從「${refLabel}」轉乘捷運至左營站需 <strong>${totalMinutesNeeded} 分</strong>，請立即出發！`;
+          } else {
+            msgEl.innerHTML = `距 17:25 發車剩 <strong>${minsLeftUntilTrain} 分</strong>，從「${refLabel}」至左營站約需 <strong>${totalMinutesNeeded} 分</strong>（緩衝 ${slackMins} 分），建議準備前往車站。`;
           }
+          modal.classList.remove('hidden');
+          state.hsrAlertDismissedKey = alertKey;
         }
-
-        wheelEl.addEventListener('scroll', () => {
-          syncHighlight(false);
-          clearTimeout(scrollTimer);
-          scrollTimer = setTimeout(() => {
-            syncHighlight(true);
-          }, 90);
-        }, { passive: true });
-
-        return {
-          setValue(valStr) {
-            const parsed = parseInt(valStr, 10);
-            const idx = isNaN(parsed) ? 0 : Math.max(0, Math.min(count - 1, parsed));
-            wheelEl.scrollTop = idx * ITEM_HEIGHT;
-            syncHighlight(false);
-          }
-        };
       }
+    }
+/* ... existing code ... -->
+    function createCardHTML(item) {
+      const isEaten = state.eatenIds.has(item.id);
+      const { status, distanceMeters } = item;
 
-      function applySimulatedTimeStr(newTimeStr) {
-        state.simTime = newTimeStr;
-        if (state.simDate === 'real') {
-          state.simDate = '2026/12/15';
-          document.getElementById('simDateSelect').value = '2026/12/15';
-        }
-        render();
+      let statusTextColor = 'text-[var(--ios-secondary-label)]';
+      let ringStyle = '';
+
+      if (status.level === 1) {
+        statusTextColor = 'text-[#FF3B30] dark:text-[#FF453A] font-semibold';
+        ringStyle = '!border-[#FF3B30]/45';
+      } else if (status.level === 2) {
+        statusTextColor = 'text-[#FF9500] dark:text-[#FF9F0A] font-semibold';
+        ringStyle = '!border-[#FF9500]/45';
+      } else if (status.level === 3) {
+        statusTextColor = 'text-[#34C759] dark:text-[#30D158] font-semibold';
       }
-
-      const hourController = buildWheel(hourWheel, 24, hh => {
-        const [, mm] = (state.simTime || '12:30').split(':');
-        applySimulatedTimeStr(`${hh}:${mm}`);
-      });
-
-      const minuteController = buildWheel(minuteWheel, 60, mm => {
-        const [hh] = (state.simTime || '12:30').split(':');
-        applySimulatedTimeStr(`${hh}:${mm}`);
-      });
-
-      function syncWheelsFromState() {
-        const [hh, mm] = (state.simTime || '12:30').split(':');
-        hourController.setValue(hh);
-        minuteController.setValue(mm);
-      }
-
-      document.getElementById('toggleSimBtn').addEventListener('click', () => {
-        simPanel.classList.toggle('hidden');
-        if (!simPanel.classList.contains('hidden')) {
-          syncWheelsFromState();
-        }
-      });
-
-      document.getElementById('simDateSelect').addEventListener('change', e => {
-        state.simDate = e.target.value;
-        render();
-      });
-
-      document.getElementById('resetRealTimeBtn').addEventListener('click', () => {
-        state.simDate = 'real';
-        document.getElementById('simDateSelect').value = 'real';
-        const now = new Date();
-        const nowTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        state.simTime = nowTimeStr;
-        syncWheelsFromState();
-        render();
-        showToast('已恢復使用手機系統時間');
-      });
-
-      // 快捷按鈕：一鍵設為「秝芯旅店六合館」
-      document.getElementById('setHotelAnchorBtn').addEventListener('click', () => {
-        setAnchorPoint(HOTEL_LIXIN.name, HOTEL_LIXIN.lat, HOTEL_LIXIN.lng);
-      });
-
-      // 快捷按鈕：每晚回飯店規劃隔天一早 08:30 早餐路線
-      document.getElementById('planNextMorningBtn').addEventListener('click', () => {
-        setAnchorPoint(HOTEL_LIXIN.name, HOTEL_LIXIN.lat, HOTEL_LIXIN.lng);
-        const currentSim = normalizeSlashDate(document.getElementById('simDateSelect').value);
-        const nextDay = currentSim === '2026/12/16' ? '2026/12/17' : '2026/12/16';
-        state.simDate = nextDay;
-        state.simTime = '08:30';
-        state.sortMode = 'distance';
-        savePrefsState();
-        document.getElementById('simDateSelect').value = nextDay;
-        document.getElementById('simPanel').classList.remove('hidden');
-        syncWheelsFromState();
-        updateSortUI();
-        render();
-        showToast(`已切換為 ${nextDay.slice(5)} 08:30 從秝芯旅店出發（依距離排序）`);
-      });
-
-      // 關閉高鐵返程警示視窗
-      document.getElementById('dismissHsrAlertBtn').addEventListener('click', () => {
-        document.getElementById('hsrAlertModal').classList.add('hidden');
-      });
-
+/* ... existing code ... -->
       // 還原上次儲存的基準點並初始化渲染
-      const dbStatusTitle = document.getElementById('dbStatusTitle');
-      if (dbStatusTitle) {
-        dbStatusTitle.textContent = `已完整收錄全部 ${RESTAURANTS_DATA.length} 間高雄美食（支援離線秒開）`;
-      }
       updateAnchorUI();
       initCategoryDropdown();
       categorySelectEl.value = state.selectedCategory;
-      if (!state.anchor && state.sortMode === 'distance') {
-        state.sortMode = 'urgency';
-      }
-      updateSortUI();
-      render();
-
-      setInterval(render, 60000);
-    });
-  </script>
-</body>
-</html>
+/* ... existing code ... -->

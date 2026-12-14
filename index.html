@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="高雄美食雷達" />
-  <meta name="theme-color" content="#007AFF" />
+  <meta name="theme-color" content="#4A6B82" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,40 +21,44 @@
 
   <style>
     :root {
-      --ios-bg: #EEF2F6;
-      --ios-glass: rgba(255, 255, 255, 0.72);
-      --ios-glass-elevated: rgba(255, 255, 255, 0.86);
-      --ios-card-secondary: rgba(242, 244, 248, 0.75);
-      --ios-label: #0B0F19;
-      --ios-secondary-label: #5C6470;
-      --ios-tertiary-label: #8A93A0;
-      --ios-separator: rgba(15, 23, 42, 0.08);
-      --ios-glass-border: rgba(255, 255, 255, 0.78);
-      --ios-glass-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-      --ios-fill: rgba(120, 130, 145, 0.12);
-      --ios-blue: #007AFF;
-      --ios-red: #FF3B30;
-      --ios-orange: #FF9500;
-      --ios-green: #34C759;
+      --ios-bg: #F7F8FA;
+      --ios-glass: rgba(255, 255, 255, 0.80);
+      --ios-glass-elevated: rgba(255, 255, 255, 0.90);
+      --ios-card-secondary: rgba(242, 244, 247, 0.88);
+      --ios-label: #1C1C1E;
+      --ios-secondary-label: #636366;
+      --ios-tertiary-label: #8E8E93;
+      --ios-separator: rgba(0, 0, 0, 0.07);
+      --ios-glass-border: rgba(0, 0, 0, 0.06);
+      --ios-glass-shadow: 0 6px 22px -4px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --ios-fill: rgba(118, 118, 128, 0.10);
+      --ios-blue: #4A6B82;
+      --ios-accent-gradient: linear-gradient(135deg, #4A6B82 0%, #5F829B 100%);
+      --ios-accent-soft: rgba(74, 107, 130, 0.11);
+      --ios-red: #D94B43;
+      --ios-orange: #D9822B;
+      --ios-green: #2E9E5B;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --ios-bg: #07090D;
-        --ios-glass: rgba(28, 30, 36, 0.68);
-        --ios-glass-elevated: rgba(38, 41, 49, 0.84);
-        --ios-card-secondary: rgba(44, 47, 56, 0.68);
-        --ios-label: #F8FAFC;
-        --ios-secondary-label: #9CA3AF;
-        --ios-tertiary-label: #6B7280;
-        --ios-separator: rgba(255, 255, 255, 0.1);
-        --ios-glass-border: rgba(255, 255, 255, 0.14);
-        --ios-glass-shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-        --ios-fill: rgba(148, 163, 184, 0.16);
-        --ios-blue: #0A84FF;
-        --ios-red: #FF453A;
-        --ios-orange: #FF9F0A;
-        --ios-green: #30D158;
+        --ios-bg: #111214;
+        --ios-glass: rgba(28, 29, 33, 0.78);
+        --ios-glass-elevated: rgba(36, 38, 43, 0.90);
+        --ios-card-secondary: rgba(44, 46, 52, 0.80);
+        --ios-label: #F2F2F7;
+        --ios-secondary-label: #98989F;
+        --ios-tertiary-label: #636366;
+        --ios-separator: rgba(255, 255, 255, 0.10);
+        --ios-glass-border: rgba(255, 255, 255, 0.10);
+        --ios-glass-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.55), inset 0 0.5px 0 0 rgba(255, 255, 255, 0.10);
+        --ios-fill: rgba(118, 118, 128, 0.22);
+        --ios-blue: #7BA1BD;
+        --ios-accent-gradient: linear-gradient(135deg, #5C839E 0%, #7BA1BD 100%);
+        --ios-accent-soft: rgba(123, 161, 189, 0.18);
+        --ios-red: #E5645C;
+        --ios-orange: #E59A4C;
+        --ios-green: #48B874;
       }
     }
 
@@ -62,14 +66,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans TC", sans-serif;
       background-color: var(--ios-bg);
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(0, 122, 255, 0.08), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(52, 199, 89, 0.06), transparent 40%);
+        radial-gradient(ellipse at 20% -5%, rgba(74, 107, 130, 0.08), transparent 50%),
+        radial-gradient(ellipse at 85% 15%, rgba(123, 161, 189, 0.06), transparent 45%);
       background-attachment: fixed;
       color: var(--ios-label);
       -webkit-tap-highlight-color: transparent;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
       overflow-x: hidden;
+    }
+
+    /* 柔和低飽和主強調按鈕 */
+    .am-accent-btn {
+      background: var(--ios-accent-gradient);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(74, 107, 130, 0.22);
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -275,26 +286,26 @@
       <!-- 標題列：主標題 + 已吃過計數 + 模擬時間按鈕 -->
       <div class="flex items-center justify-between gap-2 mb-2.5">
         <div class="min-w-0 flex items-baseline gap-2">
-          <h1 class="text-[20px] font-bold tracking-tight truncate">高雄三日美食雷達</h1>
-          <span class="text-[12px] font-medium text-[var(--ios-secondary-label)] whitespace-nowrap shrink-0">
+          <h1 class="text-[22px] font-extrabold tracking-tight truncate">高雄三日美食雷達</h1>
+          <span class="text-[12px] font-semibold text-[var(--ios-secondary-label)] whitespace-nowrap shrink-0">
             已吃 <strong id="eatenCount" class="text-[var(--ios-blue)]">0</strong>/<span id="totalCount">0</span>
           </span>
         </div>
 
-        <button id="toggleSimBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-[var(--ios-fill)] text-[12px] font-semibold text-[var(--ios-orange)] active:opacity-70 transition">
+        <button id="toggleSimBtn" type="button" class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-[var(--ios-accent-soft)] text-[12px] font-semibold text-[var(--ios-blue)] active:opacity-70 transition">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
-          <span>模擬時間</span>
+          <span id="simBtnLabel">模擬時間</span>
         </button>
       </div>
 
       <!-- 隱藏的旅程時間模擬器 -->
       <div id="simPanel" class="hidden mb-2.5 p-3 rounded-2xl ios-glass-popover text-xs space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-semibold text-[var(--ios-orange)] whitespace-nowrap">旅程時間模擬</span>
-          <button id="resetRealTimeBtn" type="button" class="text-[12px] font-medium text-[var(--ios-blue)] whitespace-nowrap active:opacity-70">恢復手機時間</button>
+          <span class="font-semibold text-[var(--ios-blue)] whitespace-nowrap">旅程時間模擬</span>
+          <button id="resetRealTimeBtn" type="button" class="text-[12px] font-semibold text-[var(--ios-blue)] whitespace-nowrap active:opacity-70">恢復手機時間</button>
         </div>
         <div class="grid grid-cols-1 gap-2">
           <select id="simDateSelect" class="ios-select px-3 py-2 text-[13px] font-medium focus:outline-none">
@@ -341,7 +352,7 @@
               <line x1="9" y1="9" x2="15" y2="15"></line>
             </svg>
           </button>
-          <button id="applyAnchorBtn" type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[var(--ios-blue)] text-white text-[12px] font-semibold active:opacity-80 transition">
+          <button id="applyAnchorBtn" type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg am-accent-btn text-[12px] font-semibold active:opacity-80 transition">
             設定起點
           </button>
         </div>
@@ -355,7 +366,7 @@
             </svg>
             <span>設為秝芯旅店六合館</span>
           </button>
-          <button id="planNextMorningBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[var(--ios-glass)] backdrop-blur-md border border-[var(--ios-glass-border)] text-[11px] font-semibold text-[var(--ios-orange)] active:opacity-70">
+          <button id="planNextMorningBtn" type="button" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full bg-[var(--ios-accent-soft)] text-[11px] font-semibold text-[var(--ios-blue)] active:opacity-70">
             <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -381,11 +392,14 @@
         </div>
 
         <div class="ios-segmented flex shrink-0">
-          <button id="sortUrgencyBtn" type="button" class="ios-segment-btn active px-3 py-1 text-[12px] font-semibold">
+          <button id="sortUrgencyBtn" type="button" class="ios-segment-btn active px-2.5 py-1 text-[11px] font-semibold">
             緊急度
           </button>
-          <button id="sortDistanceBtn" type="button" class="ios-segment-btn px-3 py-1 text-[12px] font-semibold text-[var(--ios-secondary-label)]">
+          <button id="sortDistanceBtn" type="button" class="ios-segment-btn px-2.5 py-1 text-[11px] font-semibold text-[var(--ios-secondary-label)]">
             距離最近
+          </button>
+          <button id="sortFarthestBtn" type="button" class="ios-segment-btn px-2.5 py-1 text-[11px] font-semibold text-[var(--ios-secondary-label)]">
+            距離最遠
           </button>
         </div>
       </div>
@@ -469,7 +483,7 @@
     <section id="closedSection" class="pt-1 space-y-2.5">
       <button id="toggleRestingBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl ios-card text-[13px] font-semibold active:opacity-80 transition">
         <span class="flex items-center gap-2 whitespace-nowrap">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#007AFF] inline-block shrink-0"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[var(--ios-blue)] inline-block shrink-0"></span>
           <span>休息中・今日還有機會 (<span id="restingCount">0</span>)</span>
         </span>
         <svg id="restingChevron" class="w-4 h-4 text-[var(--ios-tertiary-label)] transition-transform duration-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -503,7 +517,7 @@
 
   <script>
     (function setupPWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#007AFF"/><circle cx="256" cy="256" r="165" fill="none" stroke="#FFFFFF" stroke-width="22" opacity="0.35"/><circle cx="256" cy="256" r="105" fill="none" stroke="#FFFFFF" stroke-width="22" opacity="0.65"/><circle cx="256" cy="256" r="38" fill="#FFFFFF"/><path d="M256 256 L375 137" stroke="#FFCC00" stroke-width="22" stroke-linecap="round"/></svg>`;
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4A6B82"/><circle cx="256" cy="256" r="165" fill="none" stroke="#FFFFFF" stroke-width="22" opacity="0.35"/><circle cx="256" cy="256" r="105" fill="none" stroke="#FFFFFF" stroke-width="22" opacity="0.65"/><circle cx="256" cy="256" r="38" fill="#FFFFFF"/><path d="M256 256 L375 137" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/></svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
       const appleIcon = document.createElement('link');
@@ -517,8 +531,8 @@
         description: '2026/12/15-12/17 高雄三日遊即時營業狀態與距離排序雷達',
         start_url: '.',
         display: 'standalone',
-        background_color: '#F2F2F7',
-        theme_color: '#007AFF',
+        background_color: '#F7F8FA',
+        theme_color: '#4A6B82',
         icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
       };
       const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -1166,7 +1180,7 @@
       }
 
       if (opensLaterToday) {
-        return { level: 4, badgeText: '休息中・今日稍後營業', dotColor: 'bg-[#007AFF]', todayHoursText: `今日 ${todayDisplay}`, nextOpenText, minsToClose: Infinity };
+        return { level: 4, badgeText: '休息中・今日稍後營業', dotColor: 'bg-[var(--ios-blue)]', todayHoursText: `今日 ${todayDisplay}`, nextOpenText, minsToClose: Infinity };
       }
       return { level: 5, badgeText: '本日公休', dotColor: 'bg-[#8E8E93]', todayHoursText: `今日 ${todayDisplay}`, nextOpenText, minsToClose: Infinity };
     }
@@ -1358,7 +1372,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-[13px] font-medium truncate">${r.name}</span>
-                <span class="px-1.5 py-0.5 rounded bg-[#007AFF]/10 text-[10px] font-medium text-[var(--ios-blue)] shrink-0">${r.category}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--ios-accent-soft)] text-[10px] font-medium text-[var(--ios-blue)] shrink-0">${r.category}</span>
               </div>
               <div class="text-[11px] text-[var(--ios-secondary-label)] truncate mt-0.5">${r.address}</div>
             </div>
@@ -1444,7 +1458,7 @@
               <span class="px-2 py-0.5 rounded-md bg-[var(--ios-fill)] text-[11px] font-medium text-[var(--ios-secondary-label)] whitespace-nowrap">
                 ${formatPriceLabel(item.price)}
               </span>
-              <span class="px-2 py-0.5 rounded-md bg-[#007AFF]/10 text-[var(--ios-blue)] text-[11px] font-semibold whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md bg-[var(--ios-accent-soft)] text-[var(--ios-blue)] text-[11px] font-semibold whitespace-nowrap">
                 ${item.category}
               </span>
             </div>
@@ -1461,7 +1475,7 @@
             </label>
 
             <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full bg-[var(--ios-blue)] text-white text-[13px] font-semibold active:opacity-75 transition">
+               class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full am-accent-btn text-[13px] font-semibold active:opacity-75 transition">
               <span>開啟地圖</span>
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -1473,9 +1487,25 @@
       `;
     }
 
+    function updateSimButtonUI() {
+      const labelEl = document.getElementById('simBtnLabel');
+      const btnEl = document.getElementById('toggleSimBtn');
+      if (state.simDate === 'real') {
+        labelEl.textContent = '模擬時間';
+        btnEl.classList.remove('am-accent-btn');
+        btnEl.classList.add('bg-[var(--ios-accent-soft)]', 'text-[var(--ios-blue)]');
+      } else {
+        const shortDate = state.simDate.slice(5);
+        labelEl.textContent = `${shortDate} ${state.simTime}`;
+        btnEl.classList.remove('bg-[var(--ios-accent-soft)]', 'text-[var(--ios-blue)]');
+        btnEl.classList.add('am-accent-btn');
+      }
+    }
+
     function render() {
       const evalDate = getEvaluationDateTime();
       evaluateHsrTransitStatus(evalDate);
+      updateSimButtonUI();
 
       document.getElementById('eatenCount').textContent = state.eatenIds.size;
       document.getElementById('totalCount').textContent = RESTAURANTS_DATA.length;
@@ -1506,6 +1536,9 @@
         if (state.sortMode === 'distance' && a.distanceMeters !== null && b.distanceMeters !== null) {
           return a.distanceMeters - b.distanceMeters;
         }
+        if (state.sortMode === 'farthest' && a.distanceMeters !== null && b.distanceMeters !== null) {
+          return b.distanceMeters - a.distanceMeters;
+        }
         if (a.status.level !== b.status.level) return a.status.level - b.status.level;
         if (a.status.minsToClose !== b.status.minsToClose) return a.status.minsToClose - b.status.minsToClose;
         if (a.distanceMeters !== null && b.distanceMeters !== null) return a.distanceMeters - b.distanceMeters;
@@ -1515,6 +1548,9 @@
       const secondarySortFn = (a, b) => {
         if (state.sortMode === 'distance' && a.distanceMeters !== null && b.distanceMeters !== null) {
           return a.distanceMeters - b.distanceMeters;
+        }
+        if (state.sortMode === 'farthest' && a.distanceMeters !== null && b.distanceMeters !== null) {
+          return b.distanceMeters - a.distanceMeters;
         }
         return 0;
       };
@@ -1695,7 +1731,7 @@
         saveAnchorState();
         updateAnchorUI();
         suggestionsBox.classList.add('hidden');
-        if (state.sortMode === 'distance') {
+        if (state.sortMode === 'distance' || state.sortMode === 'farthest') {
           state.sortMode = 'urgency';
           savePrefsState();
           syncSortButtons();
@@ -1745,19 +1781,23 @@
 
       const sortUrgencyBtn = document.getElementById('sortUrgencyBtn');
       const sortDistanceBtn = document.getElementById('sortDistanceBtn');
+      const sortFarthestBtn = document.getElementById('sortFarthestBtn');
 
       function syncSortButtons() {
-        if (state.sortMode === 'urgency') {
-          sortUrgencyBtn.classList.add('active');
-          sortUrgencyBtn.classList.remove('text-[var(--ios-secondary-label)]');
-          sortDistanceBtn.classList.remove('active');
-          sortDistanceBtn.classList.add('text-[var(--ios-secondary-label)]');
-        } else {
-          sortDistanceBtn.classList.add('active');
-          sortDistanceBtn.classList.remove('text-[var(--ios-secondary-label)]');
-          sortUrgencyBtn.classList.remove('active');
-          sortUrgencyBtn.classList.add('text-[var(--ios-secondary-label)]');
-        }
+        const map = {
+          urgency: sortUrgencyBtn,
+          distance: sortDistanceBtn,
+          farthest: sortFarthestBtn
+        };
+        Object.entries(map).forEach(([mode, btn]) => {
+          if (state.sortMode === mode) {
+            btn.classList.add('active');
+            btn.classList.remove('text-[var(--ios-secondary-label)]');
+          } else {
+            btn.classList.remove('active');
+            btn.classList.add('text-[var(--ios-secondary-label)]');
+          }
+        });
       }
 
       sortUrgencyBtn.addEventListener('click', () => {
@@ -1775,6 +1815,19 @@
           return;
         }
         state.sortMode = 'distance';
+        savePrefsState();
+        syncSortButtons();
+        render();
+      });
+
+      sortFarthestBtn.addEventListener('click', () => {
+        if (!state.anchor) {
+          showToast('請先輸入或選擇位置起點');
+          anchorInput.focus();
+          renderAnchorSuggestions(anchorInput.value);
+          return;
+        }
+        state.sortMode = 'farthest';
         savePrefsState();
         syncSortButtons();
         render();

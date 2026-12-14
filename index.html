@@ -30,6 +30,8 @@
       --ios-green: #2E8B57;
       --ios-orange: #C87A19;
       --ios-red: #C94A4A;
+      --ios-purple: #8B3DFF;
+      --ios-purple-soft: rgba(139, 61, 255, 0.12);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -53,6 +55,8 @@
         --ios-green: #4ADE80;
         --ios-orange: #FBBF24;
         --ios-red: #F87171;
+        --ios-purple: #C084FC;
+        --ios-purple-soft: rgba(192, 132, 252, 0.18);
       }
     }
 
@@ -288,7 +292,7 @@
             id="anchorInput"
             type="text"
             autocomplete="off"
-            placeholder="輸入駁二、衛武營、果嶺公園、捷運、超商或店名..."
+            placeholder="輸入景點、捷運、超商、手搖飲或店名..."
             class="w-full min-w-0 bg-transparent text-[13px] placeholder-[var(--ios-tertiary-label)] focus:outline-none"
           />
           <button
@@ -311,40 +315,43 @@
       <!-- 目前起點狀態膠囊 -->
       <div id="activeAnchorBadge" class="hidden mb-2 flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-[var(--ios-accent-soft)] text-[var(--ios-blue)] text-[11px] font-semibold">
         <span id="activeAnchorText" class="truncate">起點：未設定</span>
-        <button id="removeAnchorBadgeBtn" type="button" class="shrink-0 underline">取消起點</button>
+        <button id="removeAnchorBadgeBtn" type="button" class="shrink-0 underline whitespace-nowrap">取消起點</button>
       </div>
 
-      <!-- 三段式排序與雙下拉篩選列 -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <div class="inline-flex rounded-xl bg-[var(--ios-fill)] p-0.5 shrink-0">
+      <!-- 三段式排序與雙下拉篩選列（針對 iPhone 16e 最佳化，避免不規則斷行） -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1.5">
+        <div class="grid grid-cols-3 sm:inline-flex rounded-xl bg-[var(--ios-fill)] p-0.5 w-full sm:w-auto shrink-0">
           <button
             id="sortUrgencyBtn"
             type="button"
-            class="px-2.5 py-1 rounded-[10px] text-[12px] font-semibold whitespace-nowrap transition-all bg-[var(--ios-glass-strong)] text-[var(--ios-label)] shadow-sm"
+            class="px-2.5 py-1.5 sm:py-1 rounded-[10px] text-[12px] font-semibold whitespace-nowrap text-center transition-all bg-[var(--ios-glass-strong)] text-[var(--ios-label)] shadow-sm"
           >緊急度</button>
           <button
             id="sortDistanceBtn"
             type="button"
-            class="px-2.5 py-1 rounded-[10px] text-[12px] font-semibold whitespace-nowrap transition-all text-[var(--ios-secondary-label)]"
+            class="px-2.5 py-1.5 sm:py-1 rounded-[10px] text-[12px] font-semibold whitespace-nowrap text-center transition-all text-[var(--ios-secondary-label)]"
           >距離最近</button>
           <button
             id="sortFarDistanceBtn"
             type="button"
-            class="px-2.5 py-1 rounded-[10px] text-[12px] font-semibold whitespace-nowrap transition-all text-[var(--ios-secondary-label)]"
+            class="px-2.5 py-1.5 sm:py-1 rounded-[10px] text-[12px] font-semibold whitespace-nowrap text-center transition-all text-[var(--ios-secondary-label)]"
           >距離最遠</button>
         </div>
 
-        <select id="categoryFilterSelect" class="ios-select flex-1 min-w-[100px]">
-          <option value="ALL">全部類別</option>
-        </select>
+        <div class="grid grid-cols-2 sm:flex sm:flex-1 items-center gap-1.5 w-full">
+          <select id="categoryFilterSelect" class="ios-select w-full min-w-0 truncate">
+            <option value="ALL">全部類別</option>
+          </select>
 
-        <select id="priceFilterSelect" class="ios-select shrink-0">
-          <option value="ALL">全部價位</option>
-          <option value="$">$</option>
-          <option value="$$">$$</option>
-          <option value="$$$">$$$</option>
-          <option value="$$$$">$$$$</option>
-        </select>
+          <!-- 顯示實際價格區間的篩選選單 -->
+          <select id="priceFilterSelect" class="ios-select w-full sm:w-auto shrink-0">
+            <option value="ALL">全部價位</option>
+            <option value="$">$1–200</option>
+            <option value="$$">$200–500</option>
+            <option value="$$$">$500–1,000</option>
+            <option value="$$$$">$1,000+</option>
+          </select>
+        </div>
       </div>
     </div>
   </header>
@@ -372,10 +379,36 @@
       <span id="eatenCounterText" class="text-[12px] font-medium text-[var(--ios-tertiary-label)]">已吃過 0 間</span>
     </div>
 
-    <!-- 目前可吃 / 即將營業餐廳卡片列表 -->
+    <!-- 目前可吃 / 即將營業餐廳卡片列表（含最後機會置頂） -->
     <section id="activeCardsContainer" class="space-y-3"></section>
 
-    <!-- 休息中（今日還有後續營業時段）摺疊區塊 -->
+    <!-- 最後機會・稍後營業（錯過接下來的時段，往後幾天就吃不到）摺疊區塊 -->
+    <section id="lastChanceUpcomingSection" class="hidden pt-1">
+      <button
+        id="toggleLastChanceUpcomingBtn"
+        type="button"
+        class="w-full liquid-glass px-4 py-3 flex items-center justify-between gap-2 text-left ring-1 ring-[var(--ios-purple)]/30 active:opacity-80"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-[var(--ios-purple)] shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-[13px] font-bold text-[var(--ios-purple)] leading-snug">最後機會・稍後營業</div>
+            <div class="text-[11px] text-[var(--ios-secondary-label)] leading-tight mt-0.5">錯過接下來的時段，往後幾天就吃不到</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="lastChanceUpcomingCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--ios-purple-soft)] text-[var(--ios-purple)] whitespace-nowrap">
+            0 間
+          </span>
+          <svg id="lastChanceUpcomingChevron" class="w-4 h-4 text-[var(--ios-purple)] shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </button>
+      <div id="lastChanceUpcomingCardsContainer" class="hidden space-y-3 mt-2.5"></div>
+    </section>
+
+    <!-- 休息中（今日還有後續營業時段，且往後仍有其他機會）摺疊區塊 -->
     <section id="restingSection" class="hidden pt-1">
       <button
         id="toggleRestingBtn"
@@ -384,18 +417,23 @@
       >
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-[var(--ios-orange)] shrink-0"></span>
-          <span id="restingTitleText" class="text-[13px] font-semibold text-[var(--ios-secondary-label)] truncate">
-            休息中・今日還有機會 (0 間)
+          <span class="text-[13px] font-semibold text-[var(--ios-secondary-label)] leading-snug">
+            休息中・今日還有機會
           </span>
         </div>
-        <svg id="restingChevron" class="w-4 h-4 text-[var(--ios-tertiary-label)] shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="restingCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ios-fill)] text-[var(--ios-secondary-label)] whitespace-nowrap">
+            0 間
+          </span>
+          <svg id="restingChevron" class="w-4 h-4 text-[var(--ios-tertiary-label)] shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
       </button>
       <div id="restingCardsContainer" class="hidden space-y-3 mt-2.5"></div>
     </section>
 
-    <!-- 本日公休（當天已無任何營業時段）摺疊區塊 -->
+    <!-- 本日公休 / 今日已打烊 摺疊區塊 -->
     <section id="closedTodaySection" class="hidden pt-1">
       <button
         id="toggleClosedTodayBtn"
@@ -404,13 +442,18 @@
       >
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2 h-2 rounded-full bg-gray-400 shrink-0"></span>
-          <span id="closedTodayTitleText" class="text-[13px] font-semibold text-[var(--ios-secondary-label)] truncate">
-            本日公休 (0 間)
+          <span class="text-[13px] font-semibold text-[var(--ios-secondary-label)] leading-snug">
+            本日公休 / 今日已打烊
           </span>
         </div>
-        <svg id="closedTodayChevron" class="w-4 h-4 text-[var(--ios-tertiary-label)] shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="closedTodayCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--ios-fill)] text-[var(--ios-secondary-label)] whitespace-nowrap">
+            0 間
+          </span>
+          <svg id="closedTodayChevron" class="w-4 h-4 text-[var(--ios-tertiary-label)] shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
       </button>
       <div id="closedTodayCardsContainer" class="hidden space-y-3 mt-2.5"></div>
     </section>
@@ -445,6 +488,17 @@
       lat: 22.6873,
       lng: 120.3075
     };
+
+    // 實際價位區間對照表（保留原始價位代碼以相容既有篩選與儲存偏好）
+    const PRICE_RANGE_MAP = {
+      '$': '$1–200',
+      '$$': '$200–500',
+      '$$$': '$500–1,000',
+      '$$$$': '$1,000+'
+    };
+
+    // Day 3 (12/17) 17:55 高鐵返程前的最後可用餐開門門檻（17:00）
+    const DAY3_LAST_EAT_CUTOFF_MINS = 17 * 60;
 
     const KAOHSIUNG_MRT_STATIONS = [
       { name: '捷運左營站 (R16)', lat: 22.6876, lng: 120.3078 },
@@ -807,6 +861,7 @@
       categoryFilter: saved.prefs.category,
       priceFilter: saved.prefs.price,
       eatenIds: saved.eatenSet,
+      lastChanceUpcomingExpanded: true,
       restingExpanded: false,
       closedTodayExpanded: false
     };
@@ -832,7 +887,7 @@
       try {
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
           const swCode = `
-            const CACHE_NAME = 'kh-food-radar-v3';
+            const CACHE_NAME = 'kh-food-radar-v4';
             self.addEventListener('install', (e) => {
               self.skipWaiting();
             });
@@ -864,7 +919,7 @@
     }
 
     // =========================================================================
-    // 4. iOS Safari 相容時間與營業狀態計算引擎
+    // 4. iOS Safari 相容時間與營業狀態計算引擎（含「最後機會」判斷）
     // =========================================================================
     function buildLocalDate(dateSlashStr, hour, minute) {
       const parts = dateSlashStr.split('/').map(Number);
@@ -909,6 +964,40 @@
       return idx >= 0 ? idx : 0;
     }
 
+    /**
+     * 檢查在指定的某一天與起始分鐘之後，於本趟三日旅程中（考量 12/17 17:55 高鐵返程）
+     * 是否還有其他「可趕得上」的營業時段。
+     * 若回傳 false，代表目前／接下來這個時段沒吃到，往後幾天就吃不到了。
+     */
+    function hasFutureReachableSlotAfter(restaurant, currentDayIdx, afterStartMins) {
+      // 1. 先檢查當天更晚是否還有可配合的時段
+      const todaySlots = restaurant.hours[currentDayIdx] || [];
+      for (const slot of todaySlots) {
+        const [startStr] = slot.split('-');
+        const stMins = parseTimeToMins(startStr);
+        if (stMins > afterStartMins) {
+          if (currentDayIdx < 2 || stMins < DAY3_LAST_EAT_CUTOFF_MINS) {
+            return true;
+          }
+        }
+      }
+
+      // 2. 再檢查往後幾天（直至 12/17）是否還有可配合的時段
+      for (let d = currentDayIdx + 1; d < TRIP_DATES.length; d++) {
+        const futureSlots = restaurant.hours[d] || [];
+        for (const slot of futureSlots) {
+          const [startStr] = slot.split('-');
+          const stMins = parseTimeToMins(startStr);
+          // 12/17 17:55 搭高鐵，17:00 以後才開門的時段視為來不及用餐
+          if (d < 2 || stMins < DAY3_LAST_EAT_CUTOFF_MINS) {
+            return true;
+          }
+        }
+      }
+
+      return false;
+    }
+
     function evaluateRestaurantStatus(restaurant, evalDate) {
       const dayIdx = getDayIndexFromDate(evalDate);
       const nowMins = evalDate.getHours() * 60 + evalDate.getMinutes();
@@ -924,12 +1013,42 @@
 
         if (nowMins >= startMins && nowMins < endMins) {
           const remainMins = endMins - nowMins;
+          const isLastChance = !hasFutureReachableSlotAfter(restaurant, dayIdx, startMins);
+
+          if (isLastChance) {
+            if (remainMins <= 45) {
+              return {
+                level: 0.5,
+                group: 'active',
+                isLastChance: true,
+                urgencyMins: remainMins,
+                badgeText: `最後機會・快打烊 · 剩 ${remainMins} 分`,
+                dotColor: 'bg-[var(--ios-purple)]',
+                todayHoursText,
+                nextOpenText: ''
+              };
+            }
+            return {
+              level: 1.5,
+              group: 'active',
+              isLastChance: true,
+              urgencyMins: remainMins,
+              badgeText: remainMins <= 120
+                ? `最後機會・營業中 · 剩 ${formatMinsToDuration(remainMins)}`
+                : `最後機會・營業中 · 至 ${endStr}`,
+              dotColor: 'bg-[var(--ios-purple)]',
+              todayHoursText,
+              nextOpenText: ''
+            };
+          }
+
           if (remainMins <= 45) {
             return {
               level: 1,
               group: 'active',
+              isLastChance: false,
               urgencyMins: remainMins,
-              badgeText: `快打烊 · 剩 ${remainMins} 分 (${endStr} 關)`,
+              badgeText: `快打烊 · 剩 ${remainMins} 分`,
               dotColor: 'bg-[var(--ios-red)]',
               todayHoursText,
               nextOpenText: ''
@@ -939,6 +1058,7 @@
             return {
               level: 2,
               group: 'active',
+              isLastChance: false,
               urgencyMins: remainMins,
               badgeText: `營業中 · 剩 ${formatMinsToDuration(remainMins)}`,
               dotColor: 'bg-[var(--ios-orange)]',
@@ -949,6 +1069,7 @@
           return {
             level: 3,
             group: 'active',
+            isLastChance: false,
             urgencyMins: remainMins,
             badgeText: `營業中 · 至 ${endStr}`,
             dotColor: 'bg-[var(--ios-green)]',
@@ -967,11 +1088,25 @@
           const endMins = parseTimeToMins(endStr);
           if (endMins <= startMins && nowMins < endMins) {
             const remainMins = endMins - nowMins;
+            const isLastChance = !hasFutureReachableSlotAfter(restaurant, dayIdx, -1);
+            if (isLastChance) {
+              return {
+                level: remainMins <= 45 ? 0.5 : 1.5,
+                group: 'active',
+                isLastChance: true,
+                urgencyMins: remainMins,
+                badgeText: `最後機會・跨夜營業 · 剩 ${formatMinsToDuration(remainMins)}`,
+                dotColor: 'bg-[var(--ios-purple)]',
+                todayHoursText,
+                nextOpenText: ''
+              };
+            }
             return {
               level: remainMins <= 45 ? 1 : 2,
               group: 'active',
+              isLastChance: false,
               urgencyMins: remainMins,
-              badgeText: `跨夜營業中 · 剩 ${formatMinsToDuration(remainMins)}`,
+              badgeText: `跨夜營業 · 剩 ${formatMinsToDuration(remainMins)}`,
               dotColor: remainMins <= 45 ? 'bg-[var(--ios-red)]' : 'bg-[var(--ios-orange)]',
               todayHoursText,
               nextOpenText: ''
@@ -992,34 +1127,64 @@
       if (upcomingToday.length > 0) {
         const nextSlot = upcomingToday[0];
         const waitMins = nextSlot.mins - nowMins;
-        if (waitMins <= 45) {
+        // 若是最後一天 12/17 且開門時間已晚於返程門檻，則無法趕上
+        const isUnreachableOnDay3 = dayIdx === 2 && nextSlot.mins >= DAY3_LAST_EAT_CUTOFF_MINS;
+
+        if (!isUnreachableOnDay3) {
+          const isLastChance = !hasFutureReachableSlotAfter(restaurant, dayIdx, nextSlot.mins);
+
+          if (waitMins <= 45) {
+            return {
+              level: isLastChance ? 2.5 : 3.5,
+              group: 'active',
+              isLastChance,
+              urgencyMins: (isLastChance ? 500 : 1000) + waitMins,
+              badgeText: isLastChance
+                ? `最後機會・即將營業 · ${waitMins} 分後開門`
+                : `即將營業 · ${waitMins} 分後開門`,
+              dotColor: isLastChance ? 'bg-[var(--ios-purple)]' : 'bg-[var(--ios-blue)]',
+              todayHoursText,
+              nextOpenText: `今日 ${nextSlot.str}`
+            };
+          }
+
+          if (isLastChance) {
+            return {
+              level: 3.8,
+              group: 'lastChanceUpcoming',
+              isLastChance: true,
+              urgencyMins: 1500 + waitMins,
+              badgeText: `最後機會・今日 ${nextSlot.str} 開門`,
+              dotColor: 'bg-[var(--ios-purple)]',
+              todayHoursText,
+              nextOpenText: `今日 ${nextSlot.str}（錯過往後吃不到）`
+            };
+          }
+
           return {
-            level: 3.5,
-            group: 'active',
-            urgencyMins: 1000 + waitMins,
-            badgeText: `即將營業 · ${waitMins} 分後開門 (${nextSlot.str})`,
-            dotColor: 'bg-[var(--ios-blue)]',
+            level: 4,
+            group: 'resting',
+            isLastChance: false,
+            urgencyMins: 2000 + waitMins,
+            badgeText: `休息中 · ${nextSlot.str} 開門`,
+            dotColor: 'bg-[var(--ios-orange)]',
             todayHoursText,
             nextOpenText: `今日 ${nextSlot.str}`
           };
         }
-        return {
-          level: 4,
-          group: 'resting',
-          urgencyMins: 2000 + waitMins,
-          badgeText: `休息中 · ${nextSlot.str} 開門`,
-          dotColor: 'bg-[var(--ios-orange)]',
-          todayHoursText,
-          nextOpenText: `今日 ${nextSlot.str}`
-        };
       }
 
-      // 4. 搜尋隔日或後日的下次開門時間（歸類為本日公休或今日已打烊）
-      let nextOpenLabel = '旅程結束後';
+      // 4. 搜尋隔日或後日的下次可配合開門時間（歸類為本日公休或今日已打烊）
+      let nextOpenLabel = '本趟行程已無可配合時段';
       for (let d = dayIdx + 1; d < TRIP_DATES.length; d++) {
         const futureSlots = restaurant.hours[d] || [];
-        if (futureSlots.length > 0) {
-          const [firstStart] = futureSlots[0].split('-');
+        const reachableSlot = futureSlots.find(slot => {
+          const [st] = slot.split('-');
+          const stMins = parseTimeToMins(st);
+          return d < 2 || stMins < DAY3_LAST_EAT_CUTOFF_MINS;
+        });
+        if (reachableSlot) {
+          const [firstStart] = reachableSlot.split('-');
           const dayTag = d === dayIdx + 1 ? '明日' : TRIP_DATES[d].slice(5);
           nextOpenLabel = `${dayTag} ${firstStart}`;
           break;
@@ -1027,11 +1192,13 @@
       }
 
       const isClosedAllDay = todaySlots.length === 0;
+      const isDay3AfterCutoff = dayIdx === 2 && upcomingToday.length > 0 && upcomingToday[0].mins >= DAY3_LAST_EAT_CUTOFF_MINS;
       return {
         level: 5,
         group: 'closedToday',
+        isLastChance: false,
         urgencyMins: 9999,
-        badgeText: isClosedAllDay ? '本日公休' : '今日已打烊',
+        badgeText: isClosedAllDay ? '本日公休' : (isDay3AfterCutoff ? '晚間營業（返程來不及）' : '今日已打烊'),
         dotColor: 'bg-gray-400',
         todayHoursText,
         nextOpenText: nextOpenLabel
@@ -1142,13 +1309,12 @@
       };
     }
 
-    function buildGoogleMapsNavUrl(item) {
-      const destQuery = encodeURIComponent(`${item.name} ${item.address} 高雄`);
-      let url = `https://www.google.com/maps/dir/?api=1&destination=${destQuery}&travelmode=transit`;
-      if (state.anchor && state.anchor.lat && state.anchor.lng) {
-        url += `&origin=${state.anchor.lat},${state.anchor.lng}`;
-      }
-      return url;
+    /**
+     * 直接開啟店家的 Google Maps 地點頁面（不進入路線導航與圖釘放置模式）
+     */
+    function buildGoogleMapsPlaceUrl(item) {
+      const placeQuery = encodeURIComponent(`${item.name} 高雄${item.address}`);
+      return `https://www.google.com/maps/search/?api=1&query=${placeQuery}`;
     }
 
     // =========================================================================
@@ -1186,15 +1352,21 @@
       eatenCounterText: document.getElementById('eatenCounterText'),
       activeCardsContainer: document.getElementById('activeCardsContainer'),
 
+      lastChanceUpcomingSection: document.getElementById('lastChanceUpcomingSection'),
+      toggleLastChanceUpcomingBtn: document.getElementById('toggleLastChanceUpcomingBtn'),
+      lastChanceUpcomingCountBadge: document.getElementById('lastChanceUpcomingCountBadge'),
+      lastChanceUpcomingChevron: document.getElementById('lastChanceUpcomingChevron'),
+      lastChanceUpcomingCardsContainer: document.getElementById('lastChanceUpcomingCardsContainer'),
+
       restingSection: document.getElementById('restingSection'),
       toggleRestingBtn: document.getElementById('toggleRestingBtn'),
-      restingTitleText: document.getElementById('restingTitleText'),
+      restingCountBadge: document.getElementById('restingCountBadge'),
       restingChevron: document.getElementById('restingChevron'),
       restingCardsContainer: document.getElementById('restingCardsContainer'),
 
       closedTodaySection: document.getElementById('closedTodaySection'),
       toggleClosedTodayBtn: document.getElementById('toggleClosedTodayBtn'),
-      closedTodayTitleText: document.getElementById('closedTodayTitleText'),
+      closedTodayCountBadge: document.getElementById('closedTodayCountBadge'),
       closedTodayChevron: document.getElementById('closedTodayChevron'),
       closedTodayCardsContainer: document.getElementById('closedTodayCardsContainer'),
 
@@ -1203,7 +1375,7 @@
     };
 
     function formatPriceLabel(price) {
-      return price || '';
+      return PRICE_RANGE_MAP[price] || price || '';
     }
 
     function initCategoryOptions() {
@@ -1271,7 +1443,11 @@
     function renderCard(item, status, distanceMeters, isEaten) {
       let statusTextColor = 'text-[var(--ios-green)] font-semibold';
       let ringStyle = '';
-      if (status.level === 1) {
+
+      if (status.isLastChance) {
+        statusTextColor = 'text-[var(--ios-purple)] font-bold';
+        ringStyle = 'ring-1 ring-[var(--ios-purple)]/40';
+      } else if (status.level === 1) {
         statusTextColor = 'text-[var(--ios-red)] font-bold';
         ringStyle = 'ring-1 ring-[var(--ios-red)]/35';
       } else if (status.level === 2) {
@@ -1284,49 +1460,55 @@
 
       const distText = formatDistance(distanceMeters);
       const travelInfo = estimateTravelModes(distanceMeters);
-      const subTimeText = status.level >= 4
+      const subTimeText = status.level >= 3.8
         ? `<span class="text-[var(--ios-secondary-label)]">下次開門：${status.nextOpenText}</span>`
         : `<span class="text-[var(--ios-secondary-label)]">${status.todayHoursText}</span>`;
 
-      const mapsUrl = buildGoogleMapsNavUrl(item);
+      const lastChanceHint = status.isLastChance && status.group === 'active'
+        ? `<span class="inline-block ml-1.5 px-1.5 py-0.5 rounded bg-[var(--ios-purple-soft)] text-[var(--ios-purple)] text-[10px] font-bold whitespace-nowrap align-middle">錯過往後吃不到</span>`
+        : '';
+
+      const mapsUrl = buildGoogleMapsPlaceUrl(item);
 
       return `
         <article class="ios-card p-4 ${ringStyle} ${isEaten ? 'opacity-50' : ''}">
+          <!-- 第一列：營業緊急度（左）與直線距離（右），保留充足水平寬度絕不互撞 -->
           <div class="flex items-center justify-between gap-2 mb-1.5">
             <div class="inline-flex items-center gap-1.5 text-[12px] min-w-0 ${statusTextColor}">
               <span class="w-2 h-2 rounded-full shrink-0 ${status.dotColor}"></span>
-              <span class="truncate">${status.badgeText}</span>
+              <span class="leading-tight">${status.badgeText}</span>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              ${travelInfo ? `
-                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-[var(--ios-fill)] text-[var(--ios-secondary-label)] whitespace-nowrap">
-                  ${travelInfo.walkText} · ${travelInfo.transitText}
-                </span>
-              ` : ''}
-              <span class="text-[12px] font-semibold px-2 py-0.5 rounded-md bg-[var(--ios-fill)] whitespace-nowrap ${distanceMeters !== null ? 'text-[var(--ios-label)]' : 'text-[var(--ios-tertiary-label)]'}">
-                ${distText}
-              </span>
-            </div>
+            <span class="shrink-0 text-[12px] font-semibold px-2 py-0.5 rounded-md bg-[var(--ios-fill)] whitespace-nowrap ${distanceMeters !== null ? 'text-[var(--ios-label)]' : 'text-[var(--ios-tertiary-label)]'}">
+              ${distText}
+            </span>
           </div>
 
-          <div class="flex items-start justify-between gap-2 mb-1">
-            <h2 class="text-[17px] font-bold tracking-tight leading-snug ${isEaten ? 'line-through text-[var(--ios-tertiary-label)]' : ''}">
-              ${item.name}
-            </h2>
-            <div class="flex items-center gap-1 shrink-0 mt-0.5">
-              ${item.price ? `
-                <span class="px-2 py-0.5 rounded-md bg-[var(--ios-fill)] text-[11px] font-semibold text-[var(--ios-secondary-label)] whitespace-nowrap">
-                  ${formatPriceLabel(item.price)}
-                </span>
-              ` : ''}
-              <span class="px-2 py-0.5 rounded-md bg-[var(--ios-accent-soft)] text-[var(--ios-blue)] text-[11px] font-semibold whitespace-nowrap">
-                ${item.category}
+          <!-- 第二列：完整店名獨享整列寬度，避免在手機上突然斷行 -->
+          <h2 class="text-[17px] font-bold tracking-tight leading-snug mb-1.5 ${isEaten ? 'line-through text-[var(--ios-tertiary-label)]' : ''}">
+            ${item.name}
+          </h2>
+
+          <!-- 第三列：類別、實際價位區間與步行/大眾運輸時間標籤 -->
+          <div class="flex flex-wrap items-center gap-1.5 mb-2">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--ios-accent-soft)] text-[var(--ios-blue)] text-[11px] font-semibold whitespace-nowrap">
+              ${item.category}
+            </span>
+            ${item.price ? `
+              <span class="px-2 py-0.5 rounded-md bg-[var(--ios-fill)] text-[11px] font-semibold text-[var(--ios-secondary-label)] whitespace-nowrap">
+                ${formatPriceLabel(item.price)}
               </span>
-            </div>
+            ` : ''}
+            ${travelInfo ? `
+              <span class="px-2 py-0.5 rounded-md bg-[var(--ios-fill)] text-[11px] font-medium text-[var(--ios-secondary-label)] whitespace-nowrap">
+                ${travelInfo.walkText} · ${travelInfo.transitText}
+              </span>
+            ` : ''}
           </div>
 
-          <div class="text-[13px] mb-3.5">${subTimeText}</div>
+          <!-- 第四列：今日完整營業時間或下次開門提示 -->
+          <div class="text-[13px] leading-relaxed mb-3.5">${subTimeText}${lastChanceHint}</div>
 
+          <!-- 第五列：底部操作列 -->
           <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--ios-separator)]">
             <label class="inline-flex items-center gap-2 cursor-pointer select-none py-1 pr-2">
               <input
@@ -1345,7 +1527,8 @@
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full accent-pill text-white text-[12px] font-semibold whitespace-nowrap active:opacity-80"
             >
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
               </svg>
               <span>開啟地圖</span>
             </a>
@@ -1407,15 +1590,20 @@
       });
 
       const activeList = filtered.filter(x => x.status.group === 'active');
+      const lastChanceUpcomingList = filtered.filter(x => x.status.group === 'lastChanceUpcoming');
       const restingList = filtered.filter(x => x.status.group === 'resting');
       const closedTodayList = filtered.filter(x => x.status.group === 'closedToday');
+      const lastChanceActiveCount = activeList.filter(x => x.status.isLastChance && !x.isEaten).length;
 
-      els.listSummaryText.textContent = `目前可吃 ${activeList.length} 間 · 共篩選 ${filtered.length} 間`;
+      els.listSummaryText.textContent = lastChanceActiveCount > 0
+        ? `目前可吃 ${activeList.length} 間（含最後機會 ${lastChanceActiveCount} 間）· 共 ${filtered.length} 間`
+        : `目前可吃 ${activeList.length} 間 · 共篩選 ${filtered.length} 間`;
       els.eatenCounterText.textContent = `已吃過 ${state.eatenIds.size} 間`;
 
       if (filtered.length === 0) {
         els.emptyStateBox.classList.remove('hidden');
         els.activeCardsContainer.innerHTML = '';
+        els.lastChanceUpcomingSection.classList.add('hidden');
         els.restingSection.classList.add('hidden');
         els.closedTodaySection.classList.add('hidden');
         return;
@@ -1426,10 +1614,23 @@
         .map(x => renderCard(x.item, x.status, x.distanceMeters, x.isEaten))
         .join('');
 
+      // 最後機會・稍後營業（錯過往後吃不到）
+      if (lastChanceUpcomingList.length > 0) {
+        els.lastChanceUpcomingSection.classList.remove('hidden');
+        els.lastChanceUpcomingCountBadge.textContent = `${lastChanceUpcomingList.length} 間`;
+        els.lastChanceUpcomingCardsContainer.innerHTML = lastChanceUpcomingList
+          .map(x => renderCard(x.item, x.status, x.distanceMeters, x.isEaten))
+          .join('');
+        els.lastChanceUpcomingCardsContainer.classList.toggle('hidden', !state.lastChanceUpcomingExpanded);
+        els.lastChanceUpcomingChevron.style.transform = state.lastChanceUpcomingExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      } else {
+        els.lastChanceUpcomingSection.classList.add('hidden');
+      }
+
       // 休息中（今日還有機會）
       if (restingList.length > 0) {
         els.restingSection.classList.remove('hidden');
-        els.restingTitleText.textContent = `休息中・今日還有機會 (${restingList.length} 間)`;
+        els.restingCountBadge.textContent = `${restingList.length} 間`;
         els.restingCardsContainer.innerHTML = restingList
           .map(x => renderCard(x.item, x.status, x.distanceMeters, x.isEaten))
           .join('');
@@ -1442,7 +1643,7 @@
       // 本日公休 / 今日已打烊
       if (closedTodayList.length > 0) {
         els.closedTodaySection.classList.remove('hidden');
-        els.closedTodayTitleText.textContent = `本日公休 / 今日已打烊 (${closedTodayList.length} 間)`;
+        els.closedTodayCountBadge.textContent = `${closedTodayList.length} 間`;
         els.closedTodayCardsContainer.innerHTML = closedTodayList
           .map(x => renderCard(x.item, x.status, x.distanceMeters, x.isEaten))
           .join('');
@@ -1716,7 +1917,12 @@
         renderApp();
       });
 
-      // 休息中與本日公休摺疊切換
+      // 最後機會（稍後營業）、休息中與本日公休摺疊切換
+      els.toggleLastChanceUpcomingBtn.addEventListener('click', () => {
+        state.lastChanceUpcomingExpanded = !state.lastChanceUpcomingExpanded;
+        renderApp();
+      });
+
       els.toggleRestingBtn.addEventListener('click', () => {
         state.restingExpanded = !state.restingExpanded;
         renderApp();
